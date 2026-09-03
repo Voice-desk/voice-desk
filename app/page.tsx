@@ -290,6 +290,8 @@ export default function PublicConversionHomepage() {
   const [testimonialOpen, setTestimonialOpen] = useState(true);
   const callsDirection = useRef(1);
   const valueDirection = useRef(-1);
+  const [dialogueStep, setDialogueStep] = useState(0);
+  const [dialogueText, setDialogueText] = useState("");
 
   // Derived active assistant details
   const selectedAssistant = AI_ASSISTANTS.find((a) => a.id === activeAssistant) || AI_ASSISTANTS[0];
@@ -313,6 +315,36 @@ export default function PublicConversionHomepage() {
     window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
+
+  useEffect(() => {
+    setDialogueStep(0);
+    setDialogueText("");
+  }, [activeAssistant]);
+
+  useEffect(() => {
+    const dialogue = selectedAssistant.dialogue;
+    const currentItem = dialogue[dialogueStep];
+    if (!currentItem) {
+      const restartTimer = window.setTimeout(() => {
+        setDialogueStep(0);
+        setDialogueText("");
+      }, 2200);
+      return () => window.clearTimeout(restartTimer);
+    }
+
+    const isComplete = dialogueText.length >= currentItem.text.length;
+    const delay = isComplete ? (currentItem.action ? 1300 : 700) : 32;
+    const timer = window.setTimeout(() => {
+      if (isComplete) {
+        setDialogueStep((step) => step + 1);
+        setDialogueText("");
+      } else {
+        setDialogueText(currentItem.text.slice(0, dialogueText.length + 1));
+      }
+    }, delay);
+
+    return () => window.clearTimeout(timer);
+  }, [activeAssistant, dialogueStep, dialogueText, selectedAssistant.dialogue]);
 
   useEffect(() => {
     const timer = window.setInterval(() => {
@@ -520,10 +552,15 @@ export default function PublicConversionHomepage() {
                     </span>
 
                     <div className="space-y-3">
-                      {selectedAssistant.dialogue.map((item, idx) => (
+                      {selectedAssistant.dialogue.map((item, idx) => {
+                        if (idx > dialogueStep) return null;
+                        const isTyping = idx === dialogueStep;
+                        const visibleText = isTyping ? dialogueText : item.text;
+
+                        return (
                         <div
                           key={idx}
-                          className={`p-3.5 rounded-xl text-xs sm:text-sm leading-relaxed ${
+                          className={`conversation-line p-3.5 rounded-xl text-xs sm:text-sm leading-relaxed ${
                             item.speaker === "guest"
                               ? "bg-slate-100 text-slate-800 ml-0 mr-8 font-medium"
                               : "bg-indigo-50 border border-indigo-100 text-slate-900 mr-0 ml-4 font-normal shadow-xs"
@@ -534,16 +571,17 @@ export default function PublicConversionHomepage() {
                               {item.speaker === "guest" ? "Caller (Guest)" : "Voice Desk AI"}
                             </span>
                           </div>
-                          <p>{item.text}</p>
+                          <p>{visibleText}{isTyping && <span className="typing-caret" aria-hidden="true" />}</p>
 
-                          {item.action && (
+                          {item.action && (!isTyping || visibleText.length === item.text.length) && (
                             <div className="mt-2 pt-2 border-t border-indigo-100/80 flex items-center space-x-1.5 text-[11px] font-bold text-emerald-700">
                               <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" />
                               <span>{item.action}</span>
                             </div>
                           )}
                         </div>
-                      ))}
+                        );
+                      })}
                     </div>
                   </div>
                 </div>

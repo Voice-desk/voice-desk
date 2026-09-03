@@ -18,6 +18,7 @@
 - Animated hospitality hero with slow camera drift, ambient glow, particles, and a seamless editorial feel.
 - Live revenue recovery calculator with continuously moving ranges, animated handles, and real-time calculations.
 - Horizontal testimonial rail that moves left and right with scroll direction and pauses for focused reading.
+- Live assistant console with interactive department states, readable caller and AI bubbles, live status pulse, and sequential typewriter phone conversations that loop from start to finish.
 - Animated feature cards, metric tiles, setup cards, FAQ states, footer orbit, and consistent purple hover interactions.
 - Responsive authentication pages at `/login` and `/signup` with Google auth actions and accessible form controls.
 
