@@ -1,6 +1,6 @@
 # Voice Desk AI — Autonomous Hospitality Voice Receptionist SaaS
 
-> **Voice Desk AI** is an enterprise-grade, multi-tenant AI voice receptionist platform built for hotels, luxury resorts, and fine dining establishments.
+> **Voice Desk AI** is an enterprise-grade, multi-tenant AI voice receptionist platform built for hotels, luxury resorts, Apartments, Restaurants and or fine dining establishments.
 
 ---
 
