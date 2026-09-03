@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { SYSTEM_BRAND_CONFIG } from "@/lib/brand-config";
 import {
   PhoneCall,
@@ -241,6 +241,18 @@ const TESTIMONIALS = [
     name: "Sarah Okafor",
     title: "Operations Lead · Cedar & Co Dining",
     initials: "SO"
+  },
+  {
+    quote: "Our evening calls are finally handled with the same warmth as our day team. Guests get answers immediately, and our staff gets their focus back.",
+    name: "Amara Mensah",
+    title: "General Manager · Coastline House",
+    initials: "AM"
+  },
+  {
+    quote: "The live call summaries make handoffs effortless. We know exactly what each guest needs before the phone reaches the front desk.",
+    name: "Julian Carter",
+    title: "Guest Experience Lead · Northstar Hotels",
+    initials: "JC"
   }
 ];
 
@@ -275,6 +287,9 @@ export default function PublicConversionHomepage() {
   // State for ROI Calculator
   const [monthlyCalls, setMonthlyCalls] = useState(650);
   const [avgBookingValue, setAvgBookingValue] = useState(120);
+  const [testimonialOpen, setTestimonialOpen] = useState(true);
+  const callsDirection = useRef(1);
+  const valueDirection = useRef(-1);
 
   // Derived active assistant details
   const selectedAssistant = AI_ASSISTANTS.find((a) => a.id === activeAssistant) || AI_ASSISTANTS[0];
@@ -284,8 +299,42 @@ export default function PublicConversionHomepage() {
   const recoveredBookings = Math.round(missedCallsSaved * 0.25); // Estimated 25% conversion
   const estimatedRevenueSaved = recoveredBookings * avgBookingValue;
 
+  useEffect(() => {
+    let previousScrollY = window.scrollY;
+
+    const handleScroll = () => {
+      const currentScrollY = window.scrollY;
+      if (Math.abs(currentScrollY - previousScrollY) > 8) {
+        setTestimonialOpen(currentScrollY > previousScrollY);
+        previousScrollY = currentScrollY;
+      }
+    };
+
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
+
+  useEffect(() => {
+    const timer = window.setInterval(() => {
+      setMonthlyCalls((current) => {
+        const next = current + callsDirection.current * 25;
+        if (next >= 3000) callsDirection.current = -1;
+        if (next <= 100) callsDirection.current = 1;
+        return Math.min(3000, Math.max(100, next));
+      });
+      setAvgBookingValue((current) => {
+        const next = current + valueDirection.current * 5;
+        if (next >= 500) valueDirection.current = -1;
+        if (next <= 30) valueDirection.current = 1;
+        return Math.min(500, Math.max(30, next));
+      });
+    }, 90);
+
+    return () => window.clearInterval(timer);
+  }, []);
+
   return (
-    <div className="min-h-screen bg-slate-50 text-slate-900 font-sans selection:bg-indigo-500 selection:text-white flex flex-col justify-between">
+    <div className="framer-home min-h-screen bg-slate-50 text-slate-900 font-sans selection:bg-indigo-500 selection:text-white flex flex-col justify-between">
       {/* Sticky Header Navigation */}
       <Navbar />
 
@@ -342,20 +391,20 @@ export default function PublicConversionHomepage() {
 
           {/* Key Statistics Cards Grid */}
           <div className="mt-16 grid grid-cols-2 gap-4 sm:grid-cols-4 max-w-5xl mx-auto">
-            <div className="rounded-2xl border border-slate-200/80 bg-white p-6 text-center shadow-md shadow-slate-200/50 hover:border-indigo-300 transition-all">
-              <p className="text-3xl font-black text-indigo-600 tracking-tight sm:text-4xl">98.4%</p>
+            <div className="metric-tile rounded-2xl border border-slate-200/80 bg-white p-6 text-center shadow-md shadow-slate-200/50 hover:border-indigo-300 transition-all">
+              <p className="metric-value text-3xl font-black text-indigo-600 tracking-tight sm:text-4xl">98.4%</p>
               <p className="mt-1 text-xs text-slate-500 font-semibold sm:text-sm">Calls Answered</p>
             </div>
-            <div className="rounded-2xl border border-slate-200/80 bg-white p-6 text-center shadow-md shadow-slate-200/50 hover:border-indigo-300 transition-all">
-              <p className="text-3xl font-black text-indigo-600 tracking-tight sm:text-4xl">24/7</p>
+            <div className="metric-tile rounded-2xl border border-slate-200/80 bg-white p-6 text-center shadow-md shadow-slate-200/50 hover:border-indigo-300 transition-all">
+              <p className="metric-value text-3xl font-black text-indigo-600 tracking-tight sm:text-4xl">24/7</p>
               <p className="mt-1 text-xs text-slate-500 font-semibold sm:text-sm">Availability</p>
             </div>
-            <div className="rounded-2xl border border-slate-200/80 bg-white p-6 text-center shadow-md shadow-slate-200/50 hover:border-indigo-300 transition-all">
-              <p className="text-3xl font-black text-indigo-600 tracking-tight sm:text-4xl">14,200+</p>
+            <div className="metric-tile rounded-2xl border border-slate-200/80 bg-white p-6 text-center shadow-md shadow-slate-200/50 hover:border-indigo-300 transition-all">
+              <p className="metric-value text-3xl font-black text-indigo-600 tracking-tight sm:text-4xl">14,200+</p>
               <p className="mt-1 text-xs text-slate-500 font-semibold sm:text-sm">Monthly Calls Handled</p>
             </div>
-            <div className="rounded-2xl border border-slate-200/80 bg-white p-6 text-center shadow-md shadow-slate-200/50 hover:border-indigo-300 transition-all">
-              <p className="text-3xl font-black text-indigo-600 tracking-tight sm:text-4xl">30+</p>
+            <div className="metric-tile rounded-2xl border border-slate-200/80 bg-white p-6 text-center shadow-md shadow-slate-200/50 hover:border-indigo-300 transition-all">
+              <p className="metric-value text-3xl font-black text-indigo-600 tracking-tight sm:text-4xl">30+</p>
               <p className="mt-1 text-xs text-slate-500 font-semibold sm:text-sm">Global Languages</p>
             </div>
           </div>
@@ -530,7 +579,7 @@ export default function PublicConversionHomepage() {
             </p>
           </div>
 
-          <div className="max-w-4xl mx-auto bg-white rounded-3xl border border-slate-200/90 p-6 sm:p-10 shadow-xl grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+          <div className="roi-calculator max-w-4xl mx-auto bg-white rounded-3xl border border-slate-200/90 p-6 sm:p-10 shadow-xl grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
             {/* Sliders Input */}
             <div className="space-y-6">
               <div>
@@ -549,7 +598,8 @@ export default function PublicConversionHomepage() {
                   step="50"
                   value={monthlyCalls}
                   onChange={(e) => setMonthlyCalls(Number(e.target.value))}
-                  className="w-full h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-indigo-600"
+                  style={{ background: `linear-gradient(to right, var(--accent) ${((monthlyCalls - 100) / 2900) * 100}%, rgba(246, 244, 255, 0.2) ${((monthlyCalls - 100) / 2900) * 100}%)` }}
+                  className="roi-slider w-full h-2 rounded-lg appearance-none cursor-pointer accent-indigo-600"
                 />
               </div>
 
@@ -569,7 +619,8 @@ export default function PublicConversionHomepage() {
                   step="10"
                   value={avgBookingValue}
                   onChange={(e) => setAvgBookingValue(Number(e.target.value))}
-                  className="w-full h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-indigo-600"
+                  style={{ background: `linear-gradient(to right, var(--accent) ${((avgBookingValue - 30) / 470) * 100}%, rgba(246, 244, 255, 0.2) ${((avgBookingValue - 30) / 470) * 100}%)` }}
+                  className="roi-slider w-full h-2 rounded-lg appearance-none cursor-pointer accent-indigo-600"
                 />
               </div>
 
@@ -585,7 +636,7 @@ export default function PublicConversionHomepage() {
                 <span className="text-xs font-bold uppercase tracking-wider text-indigo-200 block">
                   Estimated Monthly Recovered Revenue
                 </span>
-                <p className="text-4xl sm:text-5xl font-black tracking-tight mt-2 text-white">
+                <p key={estimatedRevenueSaved} className="roi-result text-4xl sm:text-5xl font-black tracking-tight mt-2 text-white">
                   ${estimatedRevenueSaved.toLocaleString()}
                 </p>
                 <p className="text-xs text-indigo-200 mt-1">per month in extra direct bookings</p>
@@ -672,7 +723,7 @@ export default function PublicConversionHomepage() {
             {HOW_IT_WORKS_STEPS.map((step, idx) => (
               <div
                 key={idx}
-                className="bg-white border border-slate-200/90 rounded-3xl p-8 space-y-4 shadow-lg shadow-slate-200/50 relative overflow-hidden"
+                className={`setup-card setup-card-${idx + 1} bg-white border border-slate-200/90 rounded-3xl p-8 space-y-4 shadow-lg shadow-slate-200/50 relative overflow-hidden`}
               >
                 <span className="text-6xl font-black text-indigo-100 absolute -right-2 -top-2 select-none pointer-events-none">
                   {step.step}
@@ -691,7 +742,7 @@ export default function PublicConversionHomepage() {
       {/* ============================================================================
           SECTION 6: HOSPITALITY TEAM TESTIMONIALS
           ============================================================================ */}
-      <section className="py-20 lg:py-24 bg-white border-b border-slate-200/80">
+      <section className={`testimonials-section py-20 lg:py-24 bg-white border-b border-slate-200/80 ${testimonialOpen ? "is-open" : "is-closed"}`}>
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-2xl mx-auto mb-16">
             <h2 className="text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">
@@ -699,9 +750,10 @@ export default function PublicConversionHomepage() {
             </h2>
           </div>
 
-          <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
-            {TESTIMONIALS.map((item, idx) => (
-              <figure key={idx} className="flex flex-col justify-between rounded-2xl border border-slate-200/80 bg-slate-50/60 p-6 shadow-sm">
+          <div className="testimonials-viewport">
+            <div className="testimonials-rail">
+              {[...TESTIMONIALS, ...TESTIMONIALS].map((item, idx) => (
+              <figure key={`${item.initials}-${idx}`} className={`testimonial-card testimonial-card-${(idx % TESTIMONIALS.length) + 1} flex flex-col justify-between rounded-2xl border border-slate-200/80 bg-slate-50/60 p-6 shadow-sm`}>
                 <div>
                   <div className="flex gap-1 text-amber-400">
                     {[...Array(5)].map((_, i) => (
@@ -722,7 +774,8 @@ export default function PublicConversionHomepage() {
                   </div>
                 </figcaption>
               </figure>
-            ))}
+              ))}
+            </div>
           </div>
         </div>
       </section>
@@ -836,7 +889,7 @@ export default function PublicConversionHomepage() {
 
           <div className="space-y-4">
             {FAQ_ITEMS.map((faq, idx) => (
-              <details key={idx} className="group rounded-2xl border border-slate-200 bg-slate-50/60 shadow-xs transition-all">
+              <details key={idx} className="faq-item group rounded-2xl border border-slate-200 bg-slate-50/60 shadow-xs transition-all">
                 <summary className="flex cursor-pointer list-none items-center justify-between gap-4 p-5 text-base font-semibold text-slate-900">
                   <span>{faq.question}</span>
                   <ChevronDown className="size-5 text-slate-400 transition-transform group-open:rotate-180 flex-shrink-0" />

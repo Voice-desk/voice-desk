@@ -13,7 +13,7 @@ export default function Footer() {
           {/* Brand Info */}
           <div className="space-y-4 col-span-2 md:col-span-1">
             <div className="flex items-center space-x-3">
-              <div className="w-9 h-9 rounded-xl bg-gradient-to-tr from-indigo-600 to-blue-600 text-white flex items-center justify-center shadow-md shadow-indigo-500/20">
+              <div className="footer-orbit w-9 h-9 rounded-xl bg-gradient-to-tr from-indigo-600 to-blue-600 text-white flex items-center justify-center shadow-md shadow-indigo-500/20">
                 <PhoneCall className="w-5 h-5" />
               </div>
               <span className="text-xl font-extrabold text-slate-900 tracking-tight">

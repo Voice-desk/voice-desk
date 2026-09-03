@@ -31,7 +31,7 @@ export default function SignupPage() {
   };
 
   return (
-    <div className="flex min-h-screen bg-slate-50 font-sans text-slate-900 selection:bg-indigo-500 selection:text-white">
+    <div className="auth-page flex min-h-screen bg-slate-50 font-sans text-slate-900 selection:bg-indigo-500 selection:text-white">
       {/* Left Sidebar Pane (Desktop) */}
       <div className="hidden lg:flex lg:w-1/2 flex-col justify-between bg-gradient-to-br from-indigo-700 via-indigo-600 to-blue-700 border-r border-indigo-500/30 p-12 text-white relative overflow-hidden">
         {/* Subtle Background Glow Decorative Pattern */}
@@ -292,7 +292,7 @@ export default function SignupPage() {
           <button
             type="button"
             onClick={handleSignup}
-            className="w-full h-10 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-xs font-bold transition-colors flex items-center justify-center gap-2 shadow-xs"
+            className="google-auth-button w-full h-10 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-xs font-bold transition-colors flex items-center justify-center gap-2 shadow-xs"
           >
             <svg className="size-4" viewBox="0 0 24 24">
               <path

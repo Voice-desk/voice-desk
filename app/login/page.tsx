@@ -9,7 +9,6 @@ import {
   Headphones,
   BarChart3,
   ArrowLeft,
-  Sparkles,
   Shield,
   Eye,
   EyeOff
@@ -26,13 +25,8 @@ export default function LoginPage() {
     window.location.href = "/dashboard";
   };
 
-  const handleFillDemo = () => {
-    setEmail("demo@voicedesk.ai");
-    setPassword("demo1234");
-  };
-
   return (
-    <div className="flex min-h-screen bg-slate-50 font-sans text-slate-900 selection:bg-indigo-500 selection:text-white">
+    <div className="auth-page flex min-h-screen bg-slate-50 font-sans text-slate-900 selection:bg-indigo-500 selection:text-white">
       {/* Left Sidebar Pane (Desktop) */}
       <div className="hidden lg:flex lg:w-1/2 flex-col justify-between bg-gradient-to-br from-indigo-700 via-indigo-600 to-blue-700 border-r border-indigo-500/30 p-12 text-white relative overflow-hidden">
         {/* Subtle Background Decorative Pattern */}
@@ -135,19 +129,6 @@ export default function LoginPage() {
             </div>
           </div>
 
-          {/* Demo Account Banner */}
-          <div className="flex items-start gap-3 rounded-xl border border-dashed border-indigo-200 bg-indigo-50/70 p-3.5">
-            <Sparkles className="mt-0.5 size-4 shrink-0 text-indigo-600" />
-            <div className="text-xs text-slate-600 leading-relaxed">
-              <p className="font-bold text-indigo-950">Demo account</p>
-              <p className="mt-0.5 font-medium">
-                Email: <span className="font-mono text-indigo-700">demo@voicedesk.ai</span>
-                <br />
-                Password: <span className="font-mono text-indigo-700">demo1234</span>
-              </p>
-            </div>
-          </div>
-
           {/* Form */}
           <form onSubmit={handleLogin} className="space-y-4">
             <div className="space-y-1.5">
@@ -223,16 +204,6 @@ export default function LoginPage() {
             </button>
           </form>
 
-          {/* Quick Demo Button */}
-          <button
-            type="button"
-            onClick={handleFillDemo}
-            className="w-full h-10 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-700 text-xs font-bold transition-colors flex items-center justify-center gap-2"
-          >
-            <Sparkles className="size-4 text-indigo-600" />
-            Fill demo account
-          </button>
-
           {/* Divider */}
           <div className="relative py-1">
             <div className="absolute inset-0 flex items-center">
@@ -247,7 +218,7 @@ export default function LoginPage() {
           <button
             type="button"
             onClick={handleLogin}
-            className="w-full h-10 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-xs font-bold transition-colors flex items-center justify-center gap-2 shadow-xs"
+            className="google-auth-button w-full h-10 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-xs font-bold transition-colors flex items-center justify-center gap-2 shadow-xs"
           >
             <svg className="size-4" viewBox="0 0 24 24">
               <path
