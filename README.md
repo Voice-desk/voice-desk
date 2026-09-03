@@ -12,6 +12,26 @@
 - 💳 **Stripe Metered Billing**: Tiered plans (Starter $49, Growth $99, Enterprise $199) with 1 Month Free Trial and minute overage tracking.
 - 🔑 **Oracle Opera PMS Integration**: Direct room inventory locks and automated guest reservation sync.
 
+### Frontend Experience
+
+- Framer-inspired dark violet visual system with responsive layouts for desktop, tablet, and mobile.
+- Animated hospitality hero with slow camera drift, ambient glow, particles, and a seamless editorial feel.
+- Live revenue recovery calculator with continuously moving ranges, animated handles, and real-time calculations.
+- Horizontal testimonial rail that moves left and right with scroll direction and pauses for focused reading.
+- Animated feature cards, metric tiles, setup cards, FAQ states, footer orbit, and consistent purple hover interactions.
+- Responsive authentication pages at `/login` and `/signup` with Google auth actions and accessible form controls.
+
+### Main Routes
+
+- `/` - Public Voice Desk AI homepage
+- `/login` - Customer sign in
+- `/signup` - Business registration
+- `/onboarding` - Seven-step setup wizard
+- `/dashboard` - Property manager console
+- `/admin` - Super-admin operations console
+
+The homepage uses a remote Unsplash hospitality image for its animated hero background. An internet connection is required for that image and the Google Fonts used by the interface.
+
 ---
 
 ## 🚀 Getting Started for Developers & Contributors
@@ -41,7 +61,7 @@ Open [http://localhost:3000](http://localhost:3000).
 npx tsc --noEmit
 ```
 
-For detailed contribution guidelines, see [CONTRIBUTING.md](file:///c:/Users/bello/Desktop/ai/CONTRIBUTING.md).
+For detailed contribution guidelines, see [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ---
 
