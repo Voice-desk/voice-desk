@@ -113,7 +113,7 @@ export const SYSTEM_BRAND_CONFIG: SystemBrandConfig = {
         "Real-time Dashboard & Call Logs",
         "Email Support"
       ],
-      cta: "Start 14-Day Free Trial"
+      cta: "Start 1 Month Free Trial"
     },
     {
       id: "growth",

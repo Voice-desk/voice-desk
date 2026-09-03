@@ -59,9 +59,9 @@ export default function ForgotPasswordPage() {
               <div className="pt-4">
                 <a
                   href="/login"
-                  className="w-full py-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs block text-center shadow-md"
+                  className="w-full py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs block text-center shadow-md shadow-indigo-500/25"
                 >
-                  Return to Console Login
+                  Return to Sign in
                 </a>
               </div>
             </div>

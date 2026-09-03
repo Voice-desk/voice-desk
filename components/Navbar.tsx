@@ -11,18 +11,25 @@ import {
   ArrowRight
 } from "lucide-react";
 
+/**
+ * Navbar Component
+ * Primary sticky application header featuring brand logo, desktop navigation links,
+ * section anchor triggers (#features, #how-it-works, #pricing, #faq), and mobile drawer toggle.
+ * 
+ * @ui_engineer_notes
+ * - Backdrop filter applies backdrop-blur-xl with semi-transparent white (90% opacity).
+ * - Sticky position ensures persistent navigation during scrolling.
+ */
 export default function Navbar() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const pathname = usePathname();
 
+  // Navigation Links & Section Anchor IDs
   const navLinks = [
-    { href: "/hotels", label: "Hotels" },
-    { href: "/restaurants", label: "Restaurants" },
-    { href: "/pricing", label: "Pricing" },
-    { href: "/demo", label: "Live Demo" },
-    { href: "/about", label: "About" },
-    { href: "/company", label: "Company" },
-    { href: "/contact", label: "Contact" },
+    { href: "/#features", label: "Features" },
+    { href: "/#how-it-works", label: "How it Works" },
+    { href: "/#pricing", label: "Pricing" },
+    { href: "/#faq", label: "FAQ" },
   ];
 
   return (
@@ -68,19 +75,19 @@ export default function Navbar() {
         <div className="hidden md:flex items-center space-x-2.5 flex-shrink-0">
           <a
             href="/login"
-            className="px-3 py-2 rounded-lg text-sm font-semibold text-slate-700 hover:text-indigo-600 hover:bg-slate-100 transition-all whitespace-nowrap"
-          >
-            Login
-          </a>
-          <a
-            href="/demo"
-            className="px-3.5 py-2 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-700 text-xs sm:text-sm font-bold border border-indigo-200/80 transition-all flex items-center space-x-1.5 shadow-sm whitespace-nowrap"
+            className="px-3.5 py-2 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-700 text-xs sm:text-sm font-bold border border-indigo-200/80 transition-all flex items-center space-x-1.5 shadow-xs whitespace-nowrap"
           >
             <PhoneIncoming className="w-3.5 h-3.5 text-indigo-600" />
-            <span>Call Demo</span>
+            <span>Try Live Demo</span>
           </a>
           <a
-            href="/pricing"
+            href="/login"
+            className="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-700 hover:text-indigo-600 hover:bg-slate-100 transition-all whitespace-nowrap"
+          >
+            Sign in
+          </a>
+          <a
+            href="/signup"
             className="px-4 py-2 rounded-xl bg-gradient-to-r from-indigo-600 via-blue-600 to-indigo-700 hover:from-indigo-700 hover:to-blue-800 text-white text-xs sm:text-sm font-bold shadow-md shadow-indigo-500/25 transition-all hover:scale-[1.02] active:scale-[0.98] flex items-center space-x-1.5 whitespace-nowrap"
           >
             <span>Get Started</span>
@@ -117,19 +124,19 @@ export default function Navbar() {
           </div>
           <div className="pt-3 space-y-2.5 border-t border-slate-100">
             <a
-              href="/demo"
+              href="/login"
               onClick={() => setMobileMenuOpen(false)}
               className="w-full py-2.5 rounded-xl bg-indigo-50 text-indigo-700 text-center font-bold border border-indigo-200 flex items-center justify-center space-x-2 text-sm"
             >
               <PhoneIncoming className="w-4 h-4 text-indigo-600" />
-              <span>Call Live AI Demo</span>
+              <span>Try Live Demo</span>
             </a>
             <a
               href="/login"
               onClick={() => setMobileMenuOpen(false)}
-              className="w-full py-2.5 rounded-xl bg-slate-900 text-white text-center font-bold text-sm block"
+              className="w-full py-2.5 rounded-xl bg-indigo-600 text-white text-center font-bold text-sm block"
             >
-              Login to Console
+              Sign in
             </a>
           </div>
         </div>
