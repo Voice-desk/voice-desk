@@ -1,5 +1,7 @@
 import "./globals.css";
 import { SYSTEM_BRAND_CONFIG } from "@/lib/brand-config";
+import PageLoader from "@/components/PageLoader";
+import ScrollToTop from "@/components/ScrollToTop";
 
 export const metadata = {
   title: `${SYSTEM_BRAND_CONFIG.name} — #1 Award-Winning Hospitality Voice Receptionist`,
@@ -16,10 +18,11 @@ export default function RootLayout({
       <head>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
       </head>
       <body className="font-sans bg-slate-50 text-slate-900 antialiased selection:bg-indigo-600 selection:text-white">
+        <PageLoader />
         {children}
+        <ScrollToTop />
       </body>
     </html>
   );
