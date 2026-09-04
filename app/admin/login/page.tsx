@@ -3,12 +3,12 @@
 import React, { useState } from "react";
 import { SYSTEM_BRAND_CONFIG } from "@/lib/brand-config";
 import { createClient } from "@/lib/supabase/client";
-import { ShieldAlert, Lock, ArrowRight, ShieldCheck, KeyRound, ArrowLeft, AlertCircle, Loader2, Sparkles, Zap } from "lucide-react";
+import { ShieldAlert, Lock, ArrowRight, ShieldCheck, KeyRound, ArrowLeft, AlertCircle, Loader2, Zap } from "lucide-react";
 
 export default function SignatureSuperAdminLoginPage() {
-  const [email, setEmail] = useState("admin@voicedesk.ai");
-  const [password, setPassword] = useState("admin123456");
-  const [securityPin, setSecurityPin] = useState("894210");
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [securityPin, setSecurityPin] = useState("");
   const [loading, setLoading] = useState(false);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
 
@@ -35,12 +35,6 @@ export default function SignatureSuperAdminLoginPage() {
   const handleAdminBypass = () => {
     setLoading(true);
     window.location.href = "/admin";
-  };
-
-  const handleFillDemoAdmin = () => {
-    setEmail("admin@voicedesk.ai");
-    setPassword("admin123456");
-    setSecurityPin("894210");
   };
 
   return (
@@ -146,21 +140,6 @@ export default function SignatureSuperAdminLoginPage() {
               Bypass ⚡
             </span>
           </button>
-
-          {/* Quick Demo Pre-fill Pill */}
-          <div className="p-3.5 rounded-2xl bg-indigo-950/60 border border-indigo-800/60 flex items-center justify-between text-xs">
-            <div className="flex items-center space-x-2 text-indigo-300">
-              <Sparkles className="w-4 h-4 text-indigo-400 shrink-0" />
-              <span>Demo Clearance Pre-filled</span>
-            </div>
-            <button
-              type="button"
-              onClick={handleFillDemoAdmin}
-              className="px-2.5 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-[11px] transition-colors"
-            >
-              Fill Credentials
-            </button>
-          </div>
 
           {errorMessage && (
             <div className="p-3.5 rounded-xl bg-rose-500/10 border border-rose-500/20 text-rose-300 text-xs font-semibold flex items-start gap-2 animate-fadeIn">
