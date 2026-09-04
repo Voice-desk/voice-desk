@@ -121,14 +121,14 @@ export default function SignatureDashboardOverview() {
 
           <a
             href="/dashboard/knowledge"
-            className="px-4 py-2.5 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-200 font-bold text-xs transition-all flex items-center space-x-2"
+            className="px-4 py-2.5 rounded-2xl bg-slate-800/80 hover:bg-slate-700/80 text-slate-100 border border-slate-700/60 font-bold text-xs transition-all flex items-center space-x-2 shadow-sm"
           >
-            <Sparkles className="w-4 h-4 text-indigo-600" />
+            <Sparkles className="w-4 h-4 text-indigo-400" />
             <span>Knowledge Base</span>
           </a>
 
-          <button className="p-2.5 rounded-2xl border border-slate-200/90 bg-white hover:bg-slate-50 text-slate-700 font-bold text-xs shadow-2xs transition-colors" title="Export CSV Report">
-            <Download className="w-4 h-4 text-slate-500" />
+          <button className="p-2.5 rounded-2xl border border-slate-700/60 bg-slate-800/80 hover:bg-slate-700/80 text-slate-200 font-bold text-xs shadow-sm transition-colors" title="Export CSV Report">
+            <Download className="w-4 h-4 text-slate-300" />
           </button>
         </div>
       </div>
@@ -138,13 +138,13 @@ export default function SignatureDashboardOverview() {
           ============================================================================ */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
         {/* Metric 1 */}
-        <div className="bg-white rounded-2xl p-6 border border-slate-200/80 shadow-xs space-y-4 hover:border-indigo-300 transition-all">
+        <div className="bg-white/90 backdrop-blur-xl rounded-3xl p-6 border border-slate-200/80 shadow-xl shadow-slate-200/40 space-y-4 hover:shadow-2xl hover:border-indigo-300/80 transition-all duration-300 group">
           <div className="flex items-center justify-between">
-            <div className="w-9 h-9 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center border border-indigo-100">
-              <PhoneCall className="w-4.5 h-4.5" />
+            <div className="w-10 h-10 rounded-2xl bg-indigo-50 text-indigo-600 flex items-center justify-center border border-indigo-100/80 group-hover:scale-110 transition-transform">
+              <PhoneCall className="w-5 h-5 text-indigo-600" />
             </div>
-            <span className="inline-flex items-center space-x-1 px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 text-[11px] font-bold">
-              <TrendingUp className="w-3 h-3 mr-0.5 text-emerald-600" />
+            <span className="inline-flex items-center space-x-1 px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200/80 text-xs font-bold">
+              <TrendingUp className="w-3.5 h-3.5 mr-0.5 text-emerald-600" />
               <span>+12.8%</span>
             </span>
           </div>
@@ -156,13 +156,13 @@ export default function SignatureDashboardOverview() {
         </div>
 
         {/* Metric 2 */}
-        <div className="bg-white rounded-2xl p-6 border border-slate-200/80 shadow-xs space-y-4 hover:border-indigo-300 transition-all">
+        <div className="bg-white/90 backdrop-blur-xl rounded-3xl p-6 border border-slate-200/80 shadow-xl shadow-slate-200/40 space-y-4 hover:shadow-2xl hover:border-indigo-300/80 transition-all duration-300 group">
           <div className="flex items-center justify-between">
-            <div className="w-9 h-9 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center border border-indigo-100">
-              <Calendar className="w-4.5 h-4.5" />
+            <div className="w-10 h-10 rounded-2xl bg-indigo-50 text-indigo-600 flex items-center justify-center border border-indigo-100/80 group-hover:scale-110 transition-transform">
+              <Calendar className="w-5 h-5 text-indigo-600" />
             </div>
-            <span className="inline-flex items-center space-x-1 px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 text-[11px] font-bold">
-              <TrendingUp className="w-3 h-3 mr-0.5 text-emerald-600" />
+            <span className="inline-flex items-center space-x-1 px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200/80 text-xs font-bold">
+              <TrendingUp className="w-3.5 h-3.5 mr-0.5 text-emerald-600" />
               <span>+18.4%</span>
             </span>
           </div>
@@ -174,13 +174,13 @@ export default function SignatureDashboardOverview() {
         </div>
 
         {/* Metric 3 */}
-        <div className="bg-white rounded-2xl p-6 border border-slate-200/80 shadow-xs space-y-4 hover:border-indigo-300 transition-all">
+        <div className="bg-white/90 backdrop-blur-xl rounded-3xl p-6 border border-slate-200/80 shadow-xl shadow-slate-200/40 space-y-4 hover:shadow-2xl hover:border-indigo-300/80 transition-all duration-300 group">
           <div className="flex items-center justify-between">
-            <div className="w-9 h-9 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center border border-indigo-100">
-              <Percent className="w-4.5 h-4.5" />
+            <div className="w-10 h-10 rounded-2xl bg-indigo-50 text-indigo-600 flex items-center justify-center border border-indigo-100/80 group-hover:scale-110 transition-transform">
+              <Percent className="w-5 h-5 text-indigo-600" />
             </div>
-            <span className="inline-flex items-center space-x-1 px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 text-[11px] font-bold">
-              <TrendingUp className="w-3 h-3 mr-0.5 text-emerald-600" />
+            <span className="inline-flex items-center space-x-1 px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200/80 text-xs font-bold">
+              <TrendingUp className="w-3.5 h-3.5 mr-0.5 text-emerald-600" />
               <span>+2.1%</span>
             </span>
           </div>
@@ -192,17 +192,18 @@ export default function SignatureDashboardOverview() {
         </div>
 
         {/* Metric 4: Solid Sapphire Revenue Card */}
-        <div className="bg-gradient-to-br from-indigo-700 via-indigo-800 to-blue-800 rounded-2xl p-6 text-white shadow-lg shadow-indigo-600/20 space-y-4">
-          <div className="flex items-center justify-between">
-            <div className="w-9 h-9 rounded-xl bg-white/20 text-white flex items-center justify-center">
-              <FileText className="w-4.5 h-4.5" />
+        <div className="bg-gradient-to-br from-indigo-700 via-indigo-800 to-blue-800 rounded-3xl p-6 text-white shadow-xl shadow-indigo-600/25 space-y-4 relative overflow-hidden">
+          <div className="pointer-events-none absolute -right-12 -top-12 w-40 h-40 bg-white/10 rounded-full blur-xl" />
+          <div className="flex items-center justify-between relative z-10">
+            <div className="w-10 h-10 rounded-2xl bg-white/20 text-white flex items-center justify-center backdrop-blur-md">
+              <FileText className="w-5 h-5" />
             </div>
-            <span className="inline-flex items-center space-x-1 px-2 py-0.5 rounded-full bg-white/20 text-white text-[11px] font-bold backdrop-blur-xs">
-              <TrendingUp className="w-3 h-3 mr-0.5 text-white" />
+            <span className="inline-flex items-center space-x-1 px-2.5 py-1 rounded-full bg-white/20 text-white text-xs font-bold backdrop-blur-md">
+              <TrendingUp className="w-3.5 h-3.5 mr-0.5 text-white" />
               <span>+16.7%</span>
             </span>
           </div>
-          <div>
+          <div className="relative z-10">
             <span className="text-xs font-semibold text-indigo-200 block">Direct Revenue Secured</span>
             <p className="text-3xl font-black text-white font-mono tracking-tight mt-1">
               {SYSTEM_BRAND_CONFIG.currency}4,820,000.00
@@ -220,7 +221,7 @@ export default function SignatureDashboardOverview() {
           <VoicePreviewer />
         </div>
 
-        <div className="lg:col-span-5 bg-white rounded-3xl p-6 sm:p-8 border border-slate-200/90 shadow-sm flex flex-col justify-between space-y-4">
+        <div className="lg:col-span-5 bg-white/90 backdrop-blur-xl rounded-3xl p-6 sm:p-8 border border-slate-200/80 shadow-xl shadow-slate-200/40 flex flex-col justify-between space-y-4">
           <div className="space-y-3">
             <div className="flex items-center justify-between pb-3 border-b border-slate-100">
               <span className="text-xs font-bold uppercase tracking-wider text-slate-700">
@@ -235,21 +236,21 @@ export default function SignatureDashboardOverview() {
                   <span className="text-slate-700">Automated Containment Rate</span>
                   <span className="text-indigo-600 font-mono">94.8%</span>
                 </div>
-                <div className="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
-                  <div className="h-full bg-indigo-600 rounded-full" style={{ width: "94.8%" }} />
+                <div className="w-full h-2.5 bg-slate-800/80 rounded-full overflow-hidden border border-slate-700/50">
+                  <div className="h-full bg-indigo-500 rounded-full" style={{ width: "94.8%" }} />
                 </div>
-                <p className="text-[11px] text-slate-400 mt-1">Only 5.2% transferred to front desk staff.</p>
+                <p className="text-[11px] text-slate-300 mt-1 font-medium">Only 5.2% transferred to front desk staff.</p>
               </div>
 
               <div>
                 <div className="flex justify-between text-xs font-bold mb-1">
                   <span className="text-slate-700">Average Speech Latency</span>
-                  <span className="text-emerald-600 font-mono">280ms</span>
+                  <span className="text-emerald-500 font-mono">280ms</span>
                 </div>
-                <div className="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
+                <div className="w-full h-2.5 bg-slate-800/80 rounded-full overflow-hidden border border-slate-700/50">
                   <div className="h-full bg-emerald-500 rounded-full" style={{ width: "92%" }} />
                 </div>
-                <p className="text-[11px] text-slate-400 mt-1">Sub-300ms conversational response speed.</p>
+                <p className="text-[11px] text-slate-300 mt-1 font-medium">Sub-300ms conversational response speed.</p>
               </div>
             </div>
           </div>
@@ -266,7 +267,7 @@ export default function SignatureDashboardOverview() {
       {/* ============================================================================
           4. LIVE GUEST CALLS MONITOR
           ============================================================================ */}
-      <div className="bg-white rounded-3xl border border-slate-200/90 shadow-sm p-6 sm:p-8 space-y-6">
+      <div className="bg-white/90 backdrop-blur-xl rounded-3xl border border-slate-200/80 shadow-xl shadow-slate-200/40 p-6 sm:p-8 space-y-6">
         <div className="flex items-center justify-between pb-4 border-b border-slate-100">
           <div className="flex items-center space-x-2">
             <span className="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-ping" />
@@ -278,7 +279,7 @@ export default function SignatureDashboardOverview() {
 
           <a
             href="/dashboard/live"
-            className="text-xs font-bold text-indigo-600 hover:text-indigo-800 flex items-center space-x-1"
+            className="text-xs font-bold text-indigo-600 hover:text-indigo-800 flex items-center space-x-1 hover:translate-x-0.5 transition-transform"
           >
             <span>View All Live Operations</span>
             <ArrowRight className="w-3.5 h-3.5" />
@@ -298,7 +299,7 @@ export default function SignatureDashboardOverview() {
             </thead>
             <tbody className="divide-y divide-slate-100">
               {activeGuestCalls.map((call) => (
-                <tr key={call.id} className="hover:bg-slate-50/70 transition-colors">
+                <tr key={call.id} className="hover:bg-indigo-50/30 transition-colors">
                   <td className="py-3 px-3 font-bold text-slate-900">
                     <span className="block">{call.callerName}</span>
                     <span className="text-[11px] text-slate-400 font-mono">{call.phoneNumber}</span>

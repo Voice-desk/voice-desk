@@ -14,7 +14,7 @@ export default function SignatureConversationsCallsPage() {
 
   return (
     <div className="space-y-8">
-      <div className="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200/90 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-4">
+      <div className="bg-white/90 backdrop-blur-xl rounded-3xl p-6 sm:p-8 border border-slate-200/80 shadow-xl shadow-slate-200/40 flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
           <div className="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-indigo-50 border border-indigo-200 text-indigo-700 text-xs font-bold mb-2">
             <MessageSquare className="w-3.5 h-3.5" />
@@ -25,7 +25,7 @@ export default function SignatureConversationsCallsPage() {
         </div>
       </div>
 
-      <div className="bg-white rounded-3xl border border-slate-200/90 shadow-sm p-6 sm:p-8 space-y-6">
+      <div className="bg-white/90 backdrop-blur-xl rounded-3xl border border-slate-200/80 shadow-xl shadow-slate-200/40 p-6 sm:p-8 space-y-6">
         <div className="flex items-center justify-between pb-4 border-b border-slate-100">
           <h2 className="text-base font-extrabold text-slate-900">Recorded Calls &amp; Intent Summaries</h2>
           <span className="text-xs font-bold text-slate-500">Showing 3,420 total conversations</span>

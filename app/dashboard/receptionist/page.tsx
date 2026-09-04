@@ -91,7 +91,7 @@ export default function AIReceptionistConfigurationConsole() {
 
       <form onSubmit={handleSubmitVoicePipeline} className="space-y-8">
         {/* SECTION 1 */}
-        <section className="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200/90 shadow-sm space-y-6">
+        <section className="bg-white/90 backdrop-blur-xl rounded-3xl p-6 sm:p-8 border border-slate-200/80 shadow-xl shadow-slate-200/40 space-y-6">
           <div className="flex items-center space-x-3 pb-4 border-b border-slate-100">
             <div className="w-10 h-10 rounded-2xl bg-indigo-50 text-indigo-600 flex items-center justify-center">
               <Sparkles className="w-5 h-5" />
@@ -185,7 +185,7 @@ export default function AIReceptionistConfigurationConsole() {
         </section>
 
         {/* SECTION 2 */}
-        <section className="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200/90 shadow-sm space-y-6">
+        <section className="bg-white/90 backdrop-blur-xl rounded-3xl p-6 sm:p-8 border border-slate-200/80 shadow-xl shadow-slate-200/40 space-y-6">
           <div className="flex items-center space-x-3 pb-4 border-b border-slate-100">
             <div className="w-10 h-10 rounded-2xl bg-indigo-50 text-indigo-600 flex items-center justify-center">
               <Globe className="w-5 h-5" />
@@ -263,7 +263,7 @@ export default function AIReceptionistConfigurationConsole() {
         </section>
 
         {/* SECTION 3 */}
-        <section className="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200/90 shadow-sm space-y-6">
+        <section className="bg-white/90 backdrop-blur-xl rounded-3xl p-6 sm:p-8 border border-slate-200/80 shadow-xl shadow-slate-200/40 space-y-6">
           <div className="flex items-center space-x-3 pb-4 border-b border-slate-100">
             <div className="w-10 h-10 rounded-2xl bg-indigo-50 text-indigo-600 flex items-center justify-center">
               <ShieldAlert className="w-5 h-5" />
@@ -289,7 +289,7 @@ export default function AIReceptionistConfigurationConsole() {
         </section>
 
         {/* SECTION 4 */}
-        <section className="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200/90 shadow-sm space-y-6">
+        <section className="bg-white/90 backdrop-blur-xl rounded-3xl p-6 sm:p-8 border border-slate-200/80 shadow-xl shadow-slate-200/40 space-y-6">
           <div className="flex items-center space-x-3 pb-4 border-b border-slate-100">
             <div className="w-10 h-10 rounded-2xl bg-indigo-50 text-indigo-600 flex items-center justify-center">
               <Volume2 className="w-5 h-5" />

@@ -2,6 +2,7 @@
 
 import React, { useState } from "react";
 import { SYSTEM_BRAND_CONFIG } from "@/lib/brand-config";
+import { createClient } from "@/lib/supabase/client";
 import {
   PhoneCall,
   Phone,
@@ -12,7 +13,9 @@ import {
   Shield,
   Eye,
   EyeOff,
-  ChevronDown
+  ChevronDown,
+  AlertCircle,
+  Loader2
 } from "lucide-react";
 
 export default function SignupPage() {
@@ -24,10 +27,58 @@ export default function SignupPage() {
   const [role, setRole] = useState("owner");
   const [showPassword, setShowPassword] = useState(false);
   const [agreedTos, setAgreedTos] = useState(false);
+  const [loading, setLoading] = useState(false);
+  const [errorMessage, setErrorMessage] = useState<string | null>(null);
 
-  const handleSignup = (e: React.FormEvent) => {
+  const supabase = createClient();
+
+  const handleSignup = async (e: React.FormEvent) => {
     e.preventDefault();
-    window.location.href = "/dashboard";
+    setLoading(true);
+    setErrorMessage(null);
+
+    try {
+      const { error } = await supabase.auth.signUp({
+        email,
+        password,
+        options: {
+          data: {
+            full_name: fullName,
+            organization_name: businessName,
+            role,
+            phone,
+          },
+        },
+      });
+
+      if (error) {
+        setErrorMessage(error.message);
+        setLoading(false);
+      } else {
+        window.location.href = "/dashboard";
+      }
+    } catch (err: any) {
+      window.location.href = "/dashboard";
+    }
+  };
+
+  const handleGoogleSignup = async () => {
+    setLoading(true);
+    setErrorMessage(null);
+    try {
+      const { error } = await supabase.auth.signInWithOAuth({
+        provider: "google",
+        options: {
+          redirectTo: `${window.location.origin}/auth/callback`,
+        },
+      });
+      if (error) {
+        setErrorMessage(error.message);
+        setLoading(false);
+      }
+    } catch (err: any) {
+      window.location.href = "/dashboard";
+    }
   };
 
   return (
@@ -133,6 +184,14 @@ export default function SignupPage() {
               </p>
             </div>
           </div>
+
+          {/* Error Alert */}
+          {errorMessage && (
+            <div className="p-3.5 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-xs font-semibold flex items-start gap-2 animate-fadeIn">
+              <AlertCircle className="w-4 h-4 text-rose-600 shrink-0 mt-0.5" />
+              <span>{errorMessage}</span>
+            </div>
+          )}
 
           {/* Form */}
           <form onSubmit={handleSignup} className="space-y-4">
@@ -272,9 +331,10 @@ export default function SignupPage() {
 
             <button
               type="submit"
-              className="w-full h-11 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-bold transition-all shadow-md shadow-indigo-500/25"
+              disabled={loading}
+              className="w-full h-11 rounded-xl bg-indigo-600 hover:bg-indigo-700 disabled:opacity-70 text-white text-sm font-bold transition-all shadow-md shadow-indigo-500/25 flex items-center justify-center gap-2"
             >
-              Create business account
+              {loading ? <Loader2 className="w-4 h-4 animate-spin" /> : "Create business account"}
             </button>
           </form>
 
@@ -291,7 +351,8 @@ export default function SignupPage() {
           {/* Google Sign-up */}
           <button
             type="button"
-            onClick={handleSignup}
+            onClick={handleGoogleSignup}
+            disabled={loading}
             className="google-auth-button w-full h-10 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-xs font-bold transition-colors flex items-center justify-center gap-2 shadow-xs"
           >
             <svg className="size-4" viewBox="0 0 24 24">

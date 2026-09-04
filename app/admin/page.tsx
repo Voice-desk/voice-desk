@@ -20,13 +20,13 @@ export default function SignatureMasterPlatformOverview() {
   return (
     <div className="space-y-8">
       {/* Header Banner */}
-      <div className="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200/90 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-6">
+      <div className="bg-white/90 backdrop-blur-xl rounded-3xl p-6 sm:p-8 border border-slate-200/80 shadow-xl shadow-slate-200/40 flex flex-col md:flex-row md:items-center justify-between gap-6">
         <div className="space-y-2">
-          <div className="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-indigo-50 border border-indigo-200 text-indigo-700 text-xs font-bold">
-            <Radio className="w-3.5 h-3.5 text-indigo-600" />
+          <div className="inline-flex items-center space-x-2 px-4 py-1.5 rounded-full bg-indigo-50 border border-indigo-200/80 shadow-xs text-indigo-700 text-xs font-semibold">
+            <Radio className="w-4 h-4 text-indigo-600 animate-pulse" />
             <span>Master NOC &amp; Platform Controller</span>
           </div>
-          <h1 className="text-2xl sm:text-4xl font-black tracking-tight text-slate-900">
+          <h1 className="text-2xl sm:text-4xl font-extrabold tracking-tight text-slate-900">
             Super-Admin Platform Operations
           </h1>
           <p className="text-xs sm:text-sm text-slate-600 max-w-2xl leading-relaxed">
@@ -36,7 +36,7 @@ export default function SignatureMasterPlatformOverview() {
 
         <a
           href="/admin/properties"
-          className="px-5 py-3 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs shadow-md shadow-indigo-500/20 flex items-center space-x-2 transition-all self-start md:self-auto"
+          className="px-5 py-3 rounded-2xl bg-gradient-to-r from-indigo-600 via-blue-600 to-indigo-700 hover:from-indigo-700 hover:to-blue-800 text-white font-bold text-xs shadow-xl shadow-indigo-500/25 flex items-center space-x-2 transition-all hover:scale-[1.02] active:scale-[0.98] self-start md:self-auto"
         >
           <Plus className="w-4 h-4" />
           <span>Provision Tenant Property</span>
@@ -46,13 +46,13 @@ export default function SignatureMasterPlatformOverview() {
       {/* Primary KPI Cards Grid */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
         {/* Card 1: MRR */}
-        <div className="bg-white rounded-2xl p-6 border border-slate-200/80 shadow-xs space-y-4 hover:border-indigo-300 transition-all">
+        <div className="bg-white/90 backdrop-blur-xl rounded-3xl p-6 border border-slate-200/80 shadow-xl shadow-slate-200/40 space-y-4 hover:shadow-2xl hover:border-indigo-300/80 transition-all duration-300 group">
           <div className="flex items-center justify-between">
-            <div className="w-9 h-9 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center border border-indigo-100">
-              <CreditCard className="w-4.5 h-4.5" />
+            <div className="w-10 h-10 rounded-2xl bg-indigo-50 text-indigo-600 flex items-center justify-center border border-indigo-100/80 group-hover:scale-110 transition-transform">
+              <CreditCard className="w-5 h-5 text-indigo-600" />
             </div>
-            <span className="inline-flex items-center space-x-1 px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 text-[11px] font-bold">
-              <TrendingUp className="w-3 h-3 mr-0.5 text-emerald-600" />
+            <span className="inline-flex items-center space-x-1 px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200/80 text-xs font-bold">
+              <TrendingUp className="w-3.5 h-3.5 mr-0.5 text-emerald-600" />
               <span>+14.2%</span>
             </span>
           </div>
@@ -64,13 +64,13 @@ export default function SignatureMasterPlatformOverview() {
         </div>
 
         {/* Card 2: Active Properties */}
-        <div className="bg-white rounded-2xl p-6 border border-slate-200/80 shadow-xs space-y-4 hover:border-indigo-300 transition-all">
+        <div className="bg-white/90 backdrop-blur-xl rounded-3xl p-6 border border-slate-200/80 shadow-xl shadow-slate-200/40 space-y-4 hover:shadow-2xl hover:border-indigo-300/80 transition-all duration-300 group">
           <div className="flex items-center justify-between">
-            <div className="w-9 h-9 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center border border-indigo-100">
-              <Building2 className="w-4.5 h-4.5" />
+            <div className="w-10 h-10 rounded-2xl bg-indigo-50 text-indigo-600 flex items-center justify-center border border-indigo-100/80 group-hover:scale-110 transition-transform">
+              <Building2 className="w-5 h-5 text-indigo-600" />
             </div>
-            <span className="inline-flex items-center space-x-1 px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 text-[11px] font-bold">
-              <TrendingUp className="w-3 h-3 mr-0.5 text-emerald-600" />
+            <span className="inline-flex items-center space-x-1 px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200/80 text-xs font-bold">
+              <TrendingUp className="w-3.5 h-3.5 mr-0.5 text-emerald-600" />
               <span>+12 New</span>
             </span>
           </div>
@@ -82,13 +82,13 @@ export default function SignatureMasterPlatformOverview() {
         </div>
 
         {/* Card 3: Total Voice Minutes */}
-        <div className="bg-white rounded-2xl p-6 border border-slate-200/80 shadow-xs space-y-4 hover:border-indigo-300 transition-all">
+        <div className="bg-white/90 backdrop-blur-xl rounded-3xl p-6 border border-slate-200/80 shadow-xl shadow-slate-200/40 space-y-4 hover:shadow-2xl hover:border-indigo-300/80 transition-all duration-300 group">
           <div className="flex items-center justify-between">
-            <div className="w-9 h-9 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center border border-indigo-100">
-              <PhoneCall className="w-4.5 h-4.5" />
+            <div className="w-10 h-10 rounded-2xl bg-indigo-50 text-indigo-600 flex items-center justify-center border border-indigo-100/80 group-hover:scale-110 transition-transform">
+              <PhoneCall className="w-5 h-5 text-indigo-600" />
             </div>
-            <span className="inline-flex items-center space-x-1 px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 text-[11px] font-bold">
-              <TrendingUp className="w-3 h-3 mr-0.5 text-emerald-600" />
+            <span className="inline-flex items-center space-x-1 px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200/80 text-xs font-bold">
+              <TrendingUp className="w-3.5 h-3.5 mr-0.5 text-emerald-600" />
               <span>+28.4%</span>
             </span>
           </div>
@@ -100,16 +100,17 @@ export default function SignatureMasterPlatformOverview() {
         </div>
 
         {/* Card 4: Solid Sapphire Revenue Card */}
-        <div className="bg-gradient-to-br from-indigo-700 via-indigo-800 to-blue-800 rounded-2xl p-6 text-white shadow-lg shadow-indigo-600/20 space-y-4">
-          <div className="flex items-center justify-between">
-            <div className="w-9 h-9 rounded-xl bg-white/20 text-white flex items-center justify-center">
-              <ShieldCheck className="w-4.5 h-4.5" />
+        <div className="bg-gradient-to-br from-indigo-700 via-indigo-800 to-blue-800 rounded-3xl p-6 text-white shadow-xl shadow-indigo-600/25 space-y-4 relative overflow-hidden">
+          <div className="pointer-events-none absolute -right-12 -top-12 w-40 h-40 bg-white/10 rounded-full blur-xl" />
+          <div className="flex items-center justify-between relative z-10">
+            <div className="w-10 h-10 rounded-2xl bg-white/20 text-white flex items-center justify-center backdrop-blur-md">
+              <ShieldCheck className="w-5 h-5" />
             </div>
-            <span className="inline-flex items-center space-x-1 px-2 py-0.5 rounded-full bg-white/20 text-white text-[11px] font-bold backdrop-blur-xs">
+            <span className="inline-flex items-center space-x-1 px-2.5 py-1 rounded-full bg-white/20 text-white text-xs font-bold backdrop-blur-md">
               <span>Target Met</span>
             </span>
           </div>
-          <div>
+          <div className="relative z-10">
             <span className="text-xs font-semibold text-indigo-200 block">AI Containment Rate</span>
             <p className="text-3xl font-black text-white font-mono tracking-tight mt-1">94.8%</p>
             <p className="text-xs text-indigo-200 mt-1">Zero human staff intervention</p>
@@ -118,13 +119,13 @@ export default function SignatureMasterPlatformOverview() {
       </div>
 
       {/* Tenant Directory Overview */}
-      <div className="bg-white rounded-3xl border border-slate-200/90 p-6 sm:p-8 space-y-4 shadow-sm">
+      <div className="bg-white/90 backdrop-blur-xl rounded-3xl border border-slate-200/80 p-6 sm:p-8 space-y-4 shadow-xl shadow-slate-200/40">
         <div className="flex items-center justify-between pb-4 border-b border-slate-100">
           <div>
             <h2 className="text-base font-extrabold text-slate-900">Recent Hospitality Tenant Onboardings</h2>
             <p className="text-xs text-slate-500 mt-0.5">Latest properties provisioned on the platform.</p>
           </div>
-          <a href="/admin/properties" className="text-xs font-bold text-indigo-600 hover:underline flex items-center space-x-1">
+          <a href="/admin/properties" className="text-xs font-bold text-indigo-600 hover:underline flex items-center space-x-1 hover:translate-x-0.5 transition-transform">
             <span>View All 142 Properties</span>
             <ArrowRight className="w-3.5 h-3.5" />
           </a>
@@ -147,7 +148,7 @@ export default function SignatureMasterPlatformOverview() {
                 { name: "Danube Boutique Hotel", loc: "Vienna, Austria", plan: "Growth ($99/mo)", volume: "742 min", status: "Active" },
                 { name: "Cedar & Co Fine Dining", loc: "Lagos, Nigeria", plan: "Starter ($49/mo)", volume: "420 min", status: "Active" }
               ].map((p, i) => (
-                <tr key={i} className="hover:bg-slate-50/70 transition-colors">
+                <tr key={i} className="hover:bg-indigo-50/30 transition-colors">
                   <td className="py-3 px-3 font-bold text-slate-900">{p.name}</td>
                   <td className="py-3 px-3 text-slate-600 font-mono">{p.loc}</td>
                   <td className="py-3 px-3 text-indigo-600 font-bold">{p.plan}</td>

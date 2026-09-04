@@ -4,7 +4,7 @@ import React, { useState, useEffect } from "react";
 import { useSearchParams } from "next/navigation";
 import { BrainCircuit, Mic, ShieldCheck, Play, Sparkles, Volume2, CheckCircle2, Save } from "lucide-react";
 
-export default function SignatureAIReceptionistPage() {
+function SignatureAIContent() {
   const searchParams = useSearchParams();
   const tabParam = searchParams.get("tab");
   const [activeTab, setActiveTab] = useState<"persona" | "voice" | "tools">("persona");
@@ -24,7 +24,7 @@ export default function SignatureAIReceptionistPage() {
   return (
     <div className="space-y-8">
       {/* Top Header */}
-      <div className="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200/90 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-4">
+      <div className="bg-white/90 backdrop-blur-xl rounded-3xl p-6 sm:p-8 border border-slate-200/80 shadow-xl shadow-slate-200/40 flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
           <div className="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-indigo-50 border border-indigo-200 text-indigo-700 text-xs font-bold mb-2">
             <BrainCircuit className="w-3.5 h-3.5" />
@@ -63,21 +63,21 @@ export default function SignatureAIReceptionistPage() {
             }`}
           >
             <ShieldCheck className="w-3.5 h-3.5" />
-            <span>Tools &amp; Permissions</span>
+            <span>Tool Permissions</span>
           </button>
         </div>
       </div>
 
       {saved && (
-        <div className="p-4 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-900 text-xs font-bold flex items-center space-x-2 shadow-xs">
+        <div className="p-4 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-bold flex items-center space-x-2">
           <CheckCircle2 className="w-4 h-4 text-emerald-600" />
-          <span>AI Persona configurations updated across active SIP lines!</span>
+          <span>AI receptionist voice persona and system settings updated successfully!</span>
         </div>
       )}
 
       {/* Tab 1: Persona */}
       {activeTab === "persona" && (
-        <div className="bg-white rounded-3xl border border-slate-200/90 shadow-sm p-6 sm:p-8 space-y-6">
+        <div className="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200/90 shadow-sm space-y-6">
           <div className="flex items-center justify-between pb-4 border-b border-slate-100">
             <div>
               <h2 className="text-base font-extrabold text-slate-900">Active Persona: Victoria (Warm Luxury Hospitality)</h2>
@@ -162,5 +162,13 @@ export default function SignatureAIReceptionistPage() {
         </div>
       )}
     </div>
+  );
+}
+
+export default function SignatureAIReceptionistPage() {
+  return (
+    <React.Suspense fallback={<div className="p-8 text-center text-xs text-slate-500">Loading voice console...</div>}>
+      <SignatureAIContent />
+    </React.Suspense>
   );
 }

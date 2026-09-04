@@ -1,10 +1,10 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, Suspense } from "react";
 import { useSearchParams } from "next/navigation";
 import { Radio, Clock, PhoneForwarded, PhoneCall, CheckCircle2, User, ChevronRight, Play, ArrowRight } from "lucide-react";
 
-export default function SignatureLiveOperationsPage() {
+function SignatureLiveOperationsContent() {
   const searchParams = useSearchParams();
   const tabParam = searchParams.get("tab");
   const [activeTab, setActiveTab] = useState<"live" | "queue" | "callbacks">("live");
@@ -18,7 +18,7 @@ export default function SignatureLiveOperationsPage() {
   return (
     <div className="space-y-8">
       {/* Top Header */}
-      <div className="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200/90 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-4">
+      <div className="bg-white/90 backdrop-blur-xl rounded-3xl p-6 sm:p-8 border border-slate-200/80 shadow-xl shadow-slate-200/40 flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
           <div className="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 text-xs font-bold mb-2">
             <span className="w-2 h-2 rounded-full bg-emerald-500 animate-ping" />
@@ -179,5 +179,13 @@ export default function SignatureLiveOperationsPage() {
         </div>
       )}
     </div>
+  );
+}
+
+export default function SignatureLiveOperationsPage() {
+  return (
+    <Suspense fallback={<div className="p-8 text-center text-xs text-slate-500">Loading operations console...</div>}>
+      <SignatureLiveOperationsContent />
+    </Suspense>
   );
 }

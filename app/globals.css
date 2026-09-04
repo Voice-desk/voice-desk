@@ -291,8 +291,23 @@
 .framer-home .bg-white,
 .framer-home .bg-slate-50,
 .framer-home .bg-slate-50\/70,
+.framer-home .bg-slate-50\/80,
+.framer-home .bg-slate-50\/60,
+.framer-home .bg-slate-100,
+.framer-home .bg-slate-100\/80,
+.framer-home .bg-slate-200,
+.framer-home .bg-slate-200\/80,
 .framer-home .bg-white\/90 {
   background-color: #171a17;
+}
+
+.framer-home .bg-slate-100,
+.framer-home .bg-slate-200 {
+  background-color: rgba(246, 244, 255, 0.08);
+}
+
+.framer-home .bg-slate-300 {
+  background-color: rgba(246, 244, 255, 0.16);
 }
 
 .framer-home section {
@@ -624,8 +639,9 @@
   -webkit-text-fill-color: currentColor;
 }
 
-.framer-home [class*="text-white"] {
-  color: var(--paper);
+.framer-home [class*="text-white"],
+.framer-home .\!text-white {
+  color: #ffffff !important;
 }
 
 .framer-home [class*="bg-emerald-50"] {
@@ -641,7 +657,7 @@
 .framer-home .text-slate-600,
 .framer-home .text-slate-500,
 .framer-home .text-slate-400 {
-  color: var(--muted);
+  color: #cbd5e1;
 }
 
 .framer-home [class*="border-slate-"],

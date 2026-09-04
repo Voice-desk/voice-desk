@@ -25,6 +25,7 @@ import {
   Sparkles,
   PhoneCall,
   Settings,
+  Megaphone,
   X
 } from "lucide-react";
 
@@ -47,11 +48,14 @@ export default function SignatureSuperAdminLayout({
   };
 
   return (
-    <div className="min-h-screen bg-slate-50/90 text-slate-900 font-sans flex flex-col md:flex-row selection:bg-indigo-600 selection:text-white">
+    <div className="framer-home min-h-screen bg-slate-50/90 text-slate-900 font-sans flex flex-col md:flex-row selection:bg-indigo-600 selection:text-white relative overflow-hidden">
+      {/* Decorative Ambient Lighting Flare */}
+      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_60%_50%_at_50%_-10%,color-mix(in_srgb,var(--tw-gradient-stops)),transparent)] from-indigo-200/50 via-purple-100/30 to-transparent -z-10" />
+
       {/* ============================================================================
           SIGNATURE LUXURY SIDEBAR NAVIGATION
           ============================================================================ */}
-      <aside className="w-full md:w-64 bg-white text-slate-700 flex-shrink-0 flex flex-col justify-between border-r border-slate-200/90 shadow-xs z-20">
+      <aside className="w-full md:w-64 bg-white/90 backdrop-blur-xl text-slate-700 flex-shrink-0 flex flex-col justify-between border-r border-slate-200/80 shadow-lg shadow-slate-200/20 z-20">
         <div>
           {/* Super Admin Brand Badge Header */}
           <div className="p-4 border-b border-slate-100 flex items-center justify-between">
@@ -100,7 +104,7 @@ export default function SignatureSuperAdminLayout({
                 href="/admin"
                 className={`flex items-center space-x-2.5 px-3 py-2.5 rounded-xl transition-all ${
                   pathname === "/admin"
-                    ? "bg-gradient-to-r from-indigo-600 to-blue-600 text-white font-bold shadow-md shadow-indigo-500/20"
+                    ? "bg-gradient-to-r from-indigo-600 via-blue-600 to-indigo-700 text-white font-bold shadow-md shadow-indigo-500/20"
                     : "text-slate-600 hover:bg-slate-50 hover:text-slate-900"
                 }`}
               >
@@ -112,7 +116,7 @@ export default function SignatureSuperAdminLayout({
                 href="/admin/properties"
                 className={`flex items-center space-x-2.5 px-3 py-2.5 rounded-xl transition-all ${
                   pathname === "/admin/properties"
-                    ? "bg-gradient-to-r from-indigo-600 to-blue-600 text-white font-bold shadow-md shadow-indigo-500/20"
+                    ? "bg-gradient-to-r from-indigo-600 via-blue-600 to-indigo-700 text-white font-bold shadow-md shadow-indigo-500/20"
                     : "text-slate-600 hover:bg-slate-50 hover:text-slate-900"
                 }`}
               >
@@ -124,7 +128,7 @@ export default function SignatureSuperAdminLayout({
                 href="/admin/users"
                 className={`flex items-center space-x-2.5 px-3 py-2.5 rounded-xl transition-all ${
                   pathname === "/admin/users"
-                    ? "bg-gradient-to-r from-indigo-600 to-blue-600 text-white font-bold shadow-md shadow-indigo-500/20"
+                    ? "bg-gradient-to-r from-indigo-600 via-blue-600 to-indigo-700 text-white font-bold shadow-md shadow-indigo-500/20"
                     : "text-slate-600 hover:bg-slate-50 hover:text-slate-900"
                 }`}
               >
@@ -136,7 +140,7 @@ export default function SignatureSuperAdminLayout({
                 href="/admin/calls"
                 className={`flex items-center space-x-2.5 px-3 py-2.5 rounded-xl transition-all ${
                   pathname === "/admin/calls"
-                    ? "bg-gradient-to-r from-indigo-600 to-blue-600 text-white font-bold shadow-md shadow-indigo-500/20"
+                    ? "bg-gradient-to-r from-indigo-600 via-blue-600 to-indigo-700 text-white font-bold shadow-md shadow-indigo-500/20"
                     : "text-slate-600 hover:bg-slate-50 hover:text-slate-900"
                 }`}
               >
@@ -148,7 +152,7 @@ export default function SignatureSuperAdminLayout({
                 href="/admin/knowledge"
                 className={`flex items-center space-x-2.5 px-3 py-2.5 rounded-xl transition-all ${
                   pathname === "/admin/knowledge"
-                    ? "bg-gradient-to-r from-indigo-600 to-blue-600 text-white font-bold shadow-md shadow-indigo-500/20"
+                    ? "bg-gradient-to-r from-indigo-600 via-blue-600 to-indigo-700 text-white font-bold shadow-md shadow-indigo-500/20"
                     : "text-slate-600 hover:bg-slate-50 hover:text-slate-900"
                 }`}
               >
@@ -160,7 +164,7 @@ export default function SignatureSuperAdminLayout({
                 href="/admin/network"
                 className={`flex items-center space-x-2.5 px-3 py-2.5 rounded-xl transition-all ${
                   pathname === "/admin/network"
-                    ? "bg-gradient-to-r from-indigo-600 to-blue-600 text-white font-bold shadow-md shadow-indigo-500/20"
+                    ? "bg-gradient-to-r from-indigo-600 via-blue-600 to-indigo-700 text-white font-bold shadow-md shadow-indigo-500/20"
                     : "text-slate-600 hover:bg-slate-50 hover:text-slate-900"
                 }`}
               >
@@ -172,7 +176,7 @@ export default function SignatureSuperAdminLayout({
                 href="/admin/billing"
                 className={`flex items-center space-x-2.5 px-3 py-2.5 rounded-xl transition-all ${
                   pathname === "/admin/billing"
-                    ? "bg-gradient-to-r from-indigo-600 to-blue-600 text-white font-bold shadow-md shadow-indigo-500/20"
+                    ? "bg-gradient-to-r from-indigo-600 via-blue-600 to-indigo-700 text-white font-bold shadow-md shadow-indigo-500/20"
                     : "text-slate-600 hover:bg-slate-50 hover:text-slate-900"
                 }`}
               >
@@ -184,7 +188,7 @@ export default function SignatureSuperAdminLayout({
                 href="/admin/system"
                 className={`flex items-center space-x-2.5 px-3 py-2.5 rounded-xl transition-all ${
                   pathname === "/admin/system"
-                    ? "bg-gradient-to-r from-indigo-600 to-blue-600 text-white font-bold shadow-md shadow-indigo-500/20"
+                    ? "bg-gradient-to-r from-indigo-600 via-blue-600 to-indigo-700 text-white font-bold shadow-md shadow-indigo-500/20"
                     : "text-slate-600 hover:bg-slate-50 hover:text-slate-900"
                 }`}
               >
@@ -196,12 +200,12 @@ export default function SignatureSuperAdminLayout({
                 href="/admin/settings"
                 className={`flex items-center space-x-2.5 px-3 py-2.5 rounded-xl transition-all ${
                   pathname === "/admin/settings"
-                    ? "bg-gradient-to-r from-indigo-600 to-blue-600 text-white font-bold shadow-md shadow-indigo-500/20"
+                    ? "bg-gradient-to-r from-indigo-600 via-blue-600 to-indigo-700 text-white font-bold shadow-md shadow-indigo-500/20"
                     : "text-slate-600 hover:bg-slate-50 hover:text-slate-900"
                 }`}
               >
-                <Settings className="w-4 h-4" />
-                <span>Master Admin Settings</span>
+                <Megaphone className="w-4 h-4 text-indigo-500" />
+                <span>Frontend CMS &amp; Banners</span>
               </a>
             </nav>
           </div>
@@ -211,7 +215,7 @@ export default function SignatureSuperAdminLayout({
         <div className="p-3.5 border-t border-slate-100 bg-slate-50/60">
           <div className="flex items-center justify-between">
             <div className="flex items-center space-x-2.5 overflow-hidden">
-              <div className="w-8 h-8 rounded-full bg-indigo-600 text-white font-black text-xs flex items-center justify-center flex-shrink-0 shadow-xs">
+              <div className="w-8 h-8 rounded-full bg-gradient-to-tr from-indigo-600 to-blue-600 text-white font-black text-xs flex items-center justify-center flex-shrink-0 shadow-xs">
                 SA
               </div>
               <div className="overflow-hidden">
@@ -238,9 +242,9 @@ export default function SignatureSuperAdminLayout({
       {/* Main Content Area */}
       <div className="flex-1 flex flex-col min-w-0">
         {/* Top Header */}
-        <header className="h-16 bg-white border-b border-slate-200/90 px-4 sm:px-8 flex items-center justify-between sticky top-0 z-30 shadow-2xs">
+        <header className="h-16 bg-white/90 backdrop-blur-xl border-b border-slate-200/80 px-4 sm:px-8 flex items-center justify-between sticky top-0 z-30 shadow-2xs">
           <div className="flex items-center space-x-3 text-xs">
-            <span className="px-3.5 py-1 rounded-full bg-indigo-50 text-indigo-700 font-mono font-bold border border-indigo-200">
+            <span className="px-3.5 py-1 rounded-full bg-indigo-50 border border-indigo-200/80 text-indigo-700 font-mono font-bold">
               MRR: $48,250.00 / mo
             </span>
             <span className="hidden sm:inline text-slate-300">|</span>
@@ -250,7 +254,7 @@ export default function SignatureSuperAdminLayout({
           <div className="flex items-center space-x-3">
             <a
               href="/dashboard"
-              className="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs shadow-md shadow-indigo-500/20 transition-all flex items-center space-x-1.5"
+              className="px-4 py-2 rounded-xl bg-gradient-to-r from-indigo-600 via-blue-600 to-indigo-700 hover:from-indigo-700 hover:to-blue-800 text-white font-bold text-xs shadow-md shadow-indigo-500/20 transition-all flex items-center space-x-1.5 hover:scale-[1.02] active:scale-[0.98]"
             >
               <span>Impersonate Tenant Console →</span>
             </a>
@@ -266,7 +270,7 @@ export default function SignatureSuperAdminLayout({
       {/* Logout Modal */}
       {showLogoutModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/40 backdrop-blur-sm animate-fadeIn">
-          <div className="bg-white text-slate-900 w-full max-w-sm rounded-3xl border border-slate-200 shadow-2xl p-6 space-y-5 text-center">
+          <div className="bg-white/95 backdrop-blur-xl text-slate-900 w-full max-w-sm rounded-3xl border border-slate-200/90 shadow-2xl p-6 space-y-5 text-center">
             <div className="w-12 h-12 rounded-2xl bg-rose-50 text-rose-600 border border-rose-100 flex items-center justify-center mx-auto">
               <LogOut className="w-6 h-6" />
             </div>

@@ -22,14 +22,56 @@
 - Animated feature cards, metric tiles, setup cards, FAQ states, footer orbit, and consistent purple hover interactions.
 - Responsive authentication pages at `/login` and `/signup` with Google auth actions and accessible form controls.
 
-### Main Routes
+### Main Application Routes
 
-- `/` - Public Voice Desk AI homepage
-- `/login` - Customer sign in
-- `/signup` - Business registration
-- `/onboarding` - Seven-step setup wizard
-- `/dashboard` - Property manager console
-- `/admin` - Super-admin operations console
+#### 🌐 Public & Marketing Pages
+- `/` - Public Voice Desk AI Homepage
+- `/about` - Corporate Mission & Hospitality Tech Overview
+- `/blog` - Hospitality Voice AI Insights & Product Updates
+- `/demo` - Live Interactive Voice Receptionist Demo
+- `/privacy` - Privacy Policy & Data Protection
+- `/terms` - Terms of Service & SLA Agreements
+
+#### 🔑 Authentication & Onboarding
+- `/login` - Customer Sign In (Supabase Email/Password & Google SSO)
+- `/signup` - Business Registration & 30-Day Free Trial
+- `/forgot-password` - Account Security & Single-Use Password Recovery
+- `/onboarding` - 7-Step Hospitality AI Setup Wizard
+- `/auth/callback` - Supabase PKCE OAuth & Auth Callback Handler
+
+#### 🏨 Organization Dashboard (`/dashboard`)
+- `/dashboard` - Operations Command Center & Primary Metrics
+- `/dashboard/live` - Real-Time Incoming Calls, Queues & Callbacks
+- `/dashboard/analytics` - Monthly Feedback & Problems Solved Engine
+- `/dashboard/ai` - AI Persona Settings & Neural Audio Previewer
+- `/dashboard/receptionist` - Receptionist Prompt Tuning & Voice Studio
+- `/dashboard/knowledge` - Hotel FAQs, Knowledge Base & Policy Index
+- `/dashboard/reservations` - Direct Voice Room Bookings (Oracle Opera PMS)
+- `/dashboard/customers` - Guest CRM Directory & VIP Tier Management
+- `/dashboard/calls` - Audio Transcripts & Voice Recording Playback
+- `/dashboard/quality` - Call Sentiment Audits & AI Handoff Rates
+- `/dashboard/escalation` - Human Front-Desk Transfer & Escalation Rules
+- `/dashboard/outbound` - Automated Guest Outbound Voice Campaigns
+- `/dashboard/billing` - Stripe Metered Plans, Invoices & Minute Usage
+- `/dashboard/integrations` - PMS (Opera, Cloudbeds, Mews) & SIP Gateways
+- `/dashboard/phone-numbers` - Active SIP Phone Lines & Telephony Routing
+- `/dashboard/settings` - Property Configuration & General Settings
+- `/dashboard/team` - Team Members & Role Access Control
+- `/dashboard/notifications` - Operational Alerts & Call Notifications
+- `/dashboard/payments` - Guest Deposit Payments & Transaction Records
+- `/dashboard/audit-logs` - Security Audit Logs & Access Records
+
+#### 🛡️ Super-Admin Governance Portal (`/admin`)
+- `/admin/login` - Executive Clearance Sign In (`admin@voicedesk.ai`)
+- `/admin` - Platform Executive NOC Overview & Global Telemetry
+- `/admin/properties` - Tenant Overrides & 1-Click Console Impersonation
+- `/admin/users` - Global User Directory & Role Governance
+- `/admin/calls` - Cross-Tenant Voice Logs & Audio Playback
+- `/admin/knowledge` - Master Knowledge Index & Platform Policies
+- `/admin/network` - SIP Gateway Telemetry, Call Quality & Latency NOC
+- `/admin/billing` - Global Stripe MRR, Revenue & Metered Usage
+- `/admin/system` - System Credentials & Secret API Key Vault
+- `/admin/settings` - Master Settings, Dynamic Announcement Banners & Frontend CMS Control
 
 The homepage uses a remote Unsplash hospitality image for its animated hero background. An internet connection is required for that image and the Google Fonts used by the interface.
 

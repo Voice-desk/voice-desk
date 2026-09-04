@@ -72,7 +72,15 @@ export default function SignatureCustomersPage() {
                   <td className="py-4 px-3 font-mono text-slate-600 font-semibold">{g.phone}</td>
                   <td className="py-4 px-3 text-slate-700 font-medium">{g.stays}</td>
                   <td className="py-4 px-3">
-                    <span className="px-3 py-1 rounded-full text-[10px] font-bold bg-indigo-50 text-indigo-700 border border-indigo-200">
+                    <span className={`px-3 py-1 rounded-full text-[10px] font-bold border ${
+                      g.vip === "Platinum VIP"
+                        ? "bg-purple-950/90 text-purple-200 border-purple-700/80"
+                        : g.vip === "Gold VIP"
+                        ? "bg-amber-950/90 text-amber-200 border-amber-700/80"
+                        : g.vip === "Silver VIP"
+                        ? "bg-slate-800 text-slate-200 border-slate-700"
+                        : "bg-blue-950/90 text-blue-200 border-blue-700/80"
+                    }`}>
                       {g.vip}
                     </span>
                   </td>
