@@ -30,6 +30,7 @@ export default function SignupPage() {
   const [agreedTos, setAgreedTos] = useState(false);
   const [loading, setLoading] = useState(false);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
+  const [successMessage, setSuccessMessage] = useState<string | null>(null);
 
   const supabase = createClient();
 
@@ -37,28 +38,40 @@ export default function SignupPage() {
     e.preventDefault();
     setLoading(true);
     setErrorMessage(null);
+    setSuccessMessage(null);
 
     try {
-      const { error } = await supabase.auth.signUp({
-        email,
-        password,
-        options: {
-          data: {
-            full_name: fullName,
-            organization_name: businessName,
-            role,
-            phone,
-          },
-          emailRedirectTo: `${window.location.origin}/auth/callback`,
+      const response = await fetch("/api/register", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
         },
+        body: JSON.stringify({
+          businessName,
+          fullName,
+          email,
+          password,
+          phone,
+          role,
+        }),
       });
+      const result = await response.json().catch(() => null);
 
-      if (error) {
-        setErrorMessage(error.message);
+      if (!response.ok) {
+        setErrorMessage(result?.error || "Unable to create your account right now.");
         setLoading(false);
-      } else {
-        window.location.href = "/dashboard";
+        return;
       }
+
+      if (result?.requiresEmailVerification) {
+        setSuccessMessage(
+          result.message || "Account created. Check your email to verify your account."
+        );
+        setLoading(false);
+        return;
+      }
+
+      window.location.href = result?.redirectTo || "/dashboard";
     } catch (err: any) {
       setErrorMessage(err.message || "An unexpected error occurred.");
       setLoading(false);
@@ -68,6 +81,7 @@ export default function SignupPage() {
   const handleGoogleSignup = async () => {
     setLoading(true);
     setErrorMessage(null);
+    setSuccessMessage(null);
     try {
       const { error } = await supabase.auth.signInWithOAuth({
         provider: "google",
@@ -194,6 +208,13 @@ export default function SignupPage() {
             <div className="p-3.5 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-xs font-semibold flex items-start gap-2 animate-fadeIn">
               <AlertCircle className="w-4 h-4 text-rose-600 shrink-0 mt-0.5" />
               <span>{errorMessage}</span>
+            </div>
+          )}
+
+          {successMessage && (
+            <div className="p-3.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-700 text-xs font-semibold flex items-start gap-2 animate-fadeIn">
+              <Shield className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
+              <span>{successMessage}</span>
             </div>
           )}
 
