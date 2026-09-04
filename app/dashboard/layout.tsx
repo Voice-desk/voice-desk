@@ -71,7 +71,7 @@ export default function SignatureDashboardLayout({
   };
 
   return (
-    <div className="framer-home min-h-screen bg-slate-50/90 text-slate-900 font-sans flex flex-col md:flex-row selection:bg-indigo-600 selection:text-white relative overflow-hidden">
+    <div className="min-h-screen bg-slate-50 text-slate-900 font-sans flex flex-col md:flex-row selection:bg-indigo-600 selection:text-white relative overflow-hidden">
       {/* Decorative Ambient Lighting Flare */}
       <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_60%_50%_at_50%_-10%,color-mix(in_srgb,var(--tw-gradient-stops)),transparent)] from-indigo-200/50 via-purple-100/30 to-transparent -z-10" />
 
@@ -79,9 +79,9 @@ export default function SignatureDashboardLayout({
       <LiveCallSimulatorWidget />
 
       {/* ============================================================================
-          LUXURY GLASSMORPHIC SIDEBAR NAVIGATION
+          LUXURY SIDEBAR NAVIGATION
           ============================================================================ */}
-      <aside className="w-full md:w-64 bg-white/90 backdrop-blur-xl text-slate-700 flex-shrink-0 flex flex-col justify-between border-r border-slate-200/80 shadow-lg shadow-slate-200/20 z-20">
+      <aside className="w-full md:w-64 bg-white text-slate-700 flex-shrink-0 flex flex-col justify-between border-r border-slate-200/80 shadow-sm z-20">
         <div>
           {/* Brand Header */}
           <div className="p-4 border-b border-slate-100 flex items-center justify-between">
@@ -114,7 +114,7 @@ export default function SignatureDashboardLayout({
             <div className="p-3.5 border-b border-slate-100 relative">
               <button
                 onClick={() => setPropertyDropdownOpen(!propertyDropdownOpen)}
-                className="w-full p-2.5 rounded-2xl bg-slate-50/80 hover:bg-slate-100/80 border border-slate-200/80 text-left flex items-center justify-between transition-all"
+                className="w-full p-2.5 rounded-2xl bg-slate-50 hover:bg-slate-100 border border-slate-200 text-left flex items-center justify-between transition-all"
               >
                 <div className="flex items-center space-x-2.5 overflow-hidden">
                   <div className="w-7 h-7 rounded-xl bg-indigo-600 text-white flex items-center justify-center flex-shrink-0 font-bold text-xs shadow-xs">
@@ -134,7 +134,7 @@ export default function SignatureDashboardLayout({
 
               {/* Property Switcher Modal Menu */}
               {propertyDropdownOpen && (
-                <div className="absolute left-3.5 right-3.5 top-16 bg-slate-900 text-slate-100 rounded-2xl border border-slate-800 shadow-2xl py-2 z-50 text-xs space-y-1 backdrop-blur-xl">
+                <div className="absolute left-3.5 right-3.5 top-16 bg-white text-slate-900 rounded-2xl border border-slate-200 shadow-2xl py-2 z-50 text-xs space-y-1">
                   <div className="px-3 py-1 text-[10px] font-extrabold text-slate-400 uppercase tracking-wider">
                     Switch Hospitality Property
                   </div>
@@ -145,10 +145,8 @@ export default function SignatureDashboardLayout({
                         setSelectedProperty(p);
                         setPropertyDropdownOpen(false);
                       }}
-                      className={`w-full text-left px-3 py-2.5 transition-colors flex items-center justify-between rounded-xl mx-1 max-w-[calc(100%-8px)] ${
-                        selectedProperty.name === p.name
-                          ? "bg-indigo-950/80 text-indigo-300 font-bold border border-indigo-800/80"
-                          : "text-slate-200 hover:bg-slate-800/80 hover:text-white"
+                      className={`w-full text-left px-3 py-2 hover:bg-slate-50 transition-colors flex items-center justify-between ${
+                        selectedProperty.name === p.name ? "bg-indigo-50 font-bold text-indigo-700" : "text-slate-700"
                       }`}
                     >
                       <div>
@@ -156,7 +154,7 @@ export default function SignatureDashboardLayout({
                         <p className="text-[10px] text-slate-400 font-mono">{p.location}</p>
                       </div>
                       {selectedProperty.name === p.name && (
-                        <span className="w-2 h-2 rounded-full bg-indigo-500 shadow-xs" />
+                        <span className="w-2 h-2 rounded-full bg-indigo-600" />
                       )}
                     </button>
                   ))}
@@ -324,7 +322,7 @@ export default function SignatureDashboardLayout({
           ============================================================================ */}
       <div className="flex-1 flex flex-col min-w-0">
         {/* Top Header Controls Bar */}
-        <header className="h-16 bg-white/90 backdrop-blur-xl border-b border-slate-200/80 px-4 sm:px-8 flex items-center justify-between sticky top-0 z-30 shadow-2xs">
+        <header className="h-16 bg-white border-b border-slate-200/80 px-4 sm:px-8 flex items-center justify-between sticky top-0 z-30 shadow-2xs">
           {/* Search Bar Trigger */}
           <div className="flex items-center space-x-4 flex-1 max-w-md">
             <div
@@ -336,9 +334,9 @@ export default function SignatureDashboardLayout({
                 type="text"
                 readOnly
                 placeholder="Search calls, guests, reservations... (⌘K)"
-                className="w-full pl-9 pr-10 py-1.5 rounded-xl border border-slate-700/60 text-xs text-slate-100 cursor-pointer focus:outline-none bg-slate-800/60 group-hover:bg-slate-800 group-hover:border-indigo-500 transition-all font-medium"
+                className="w-full pl-9 pr-10 py-1.5 rounded-xl border border-slate-200 text-xs text-slate-900 cursor-pointer focus:outline-none bg-slate-50/70 group-hover:bg-white group-hover:border-indigo-300 transition-all font-medium"
               />
-              <span className="absolute right-3 top-2 text-[10px] font-mono text-slate-300 border border-slate-700 px-1.5 py-0.5 rounded bg-slate-800 shadow-2xs">
+              <span className="absolute right-3 top-2 text-[10px] font-mono text-slate-400 border border-slate-200 px-1.5 py-0.5 rounded bg-white shadow-2xs">
                 ⌘K
               </span>
             </div>
@@ -347,7 +345,7 @@ export default function SignatureDashboardLayout({
           {/* Right Controls Bar */}
           <div className="flex items-center space-x-3 ml-4">
             {/* Live SIP Line Status Badge */}
-            <div className="flex items-center space-x-1.5 px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200/80 text-xs font-extrabold text-emerald-700 shadow-2xs">
+            <div className="flex items-center space-x-1.5 px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-xs font-extrabold text-emerald-700 shadow-2xs">
               <span className="w-2 h-2 rounded-full bg-emerald-500 animate-ping" />
               <span>AI Receptionist Online</span>
             </div>
@@ -373,29 +371,29 @@ export default function SignatureDashboardLayout({
 
       {/* Logout Modal */}
       {showLogoutModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/70 backdrop-blur-md animate-fadeIn">
-          <div className="bg-slate-900 text-slate-100 w-full max-w-sm rounded-3xl border border-slate-800 shadow-2xl p-6 space-y-5 text-center">
-            <div className="w-12 h-12 rounded-2xl bg-rose-950/80 text-rose-400 border border-rose-800/60 flex items-center justify-center mx-auto shadow-sm">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/40 backdrop-blur-sm animate-fadeIn">
+          <div className="bg-white text-slate-900 w-full max-w-sm rounded-3xl border border-slate-200 shadow-2xl p-6 space-y-5 text-center">
+            <div className="w-12 h-12 rounded-2xl bg-rose-50 text-rose-600 border border-rose-100 flex items-center justify-center mx-auto">
               <LogOut className="w-6 h-6" />
             </div>
 
-            <div className="space-y-1.5">
-              <h3 className="text-lg font-extrabold text-slate-100">Sign Out?</h3>
-              <p className="text-xs text-slate-300 leading-relaxed">
-                You will be signed out of your Voice Desk AI management session for <strong className="text-slate-100 font-bold">{selectedProperty.name}</strong>.
+            <div className="space-y-1">
+              <h3 className="text-lg font-extrabold text-slate-900">Sign Out?</h3>
+              <p className="text-xs text-slate-500">
+                You will be signed out of your Voice Desk AI management session for {selectedProperty.name}.
               </p>
             </div>
 
             <div className="flex gap-3 pt-2">
               <button
                 onClick={() => setShowLogoutModal(false)}
-                className="flex-1 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold text-xs border border-slate-700/60 transition-all"
+                className="flex-1 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs border border-slate-200"
               >
                 Cancel
               </button>
               <button
                 onClick={handleConfirmLogout}
-                className="flex-1 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-500 text-white font-bold text-xs shadow-md shadow-rose-600/30 transition-all"
+                className="flex-1 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-xs shadow-md shadow-rose-500/20"
               >
                 Sign out
               </button>

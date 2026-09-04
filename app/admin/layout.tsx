@@ -48,14 +48,14 @@ export default function SignatureSuperAdminLayout({
   };
 
   return (
-    <div className="framer-home min-h-screen bg-slate-50/90 text-slate-900 font-sans flex flex-col md:flex-row selection:bg-indigo-600 selection:text-white relative overflow-hidden">
+    <div className="min-h-screen bg-slate-50 text-slate-900 font-sans flex flex-col md:flex-row selection:bg-indigo-600 selection:text-white relative overflow-hidden">
       {/* Decorative Ambient Lighting Flare */}
       <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_60%_50%_at_50%_-10%,color-mix(in_srgb,var(--tw-gradient-stops)),transparent)] from-indigo-200/50 via-purple-100/30 to-transparent -z-10" />
 
       {/* ============================================================================
           SIGNATURE LUXURY SIDEBAR NAVIGATION
           ============================================================================ */}
-      <aside className="w-full md:w-64 bg-white/90 backdrop-blur-xl text-slate-700 flex-shrink-0 flex flex-col justify-between border-r border-slate-200/80 shadow-lg shadow-slate-200/20 z-20">
+      <aside className="w-full md:w-64 bg-white text-slate-700 flex-shrink-0 flex flex-col justify-between border-r border-slate-200/80 shadow-sm z-20">
         <div>
           {/* Super Admin Brand Badge Header */}
           <div className="p-4 border-b border-slate-100 flex items-center justify-between">
@@ -242,7 +242,7 @@ export default function SignatureSuperAdminLayout({
       {/* Main Content Area */}
       <div className="flex-1 flex flex-col min-w-0">
         {/* Top Header */}
-        <header className="h-16 bg-white/90 backdrop-blur-xl border-b border-slate-200/80 px-4 sm:px-8 flex items-center justify-between sticky top-0 z-30 shadow-2xs">
+        <header className="h-16 bg-white border-b border-slate-200/80 px-4 sm:px-8 flex items-center justify-between sticky top-0 z-30 shadow-2xs">
           <div className="flex items-center space-x-3 text-xs">
             <span className="px-3.5 py-1 rounded-full bg-indigo-50 border border-indigo-200/80 text-indigo-700 font-mono font-bold">
               MRR: $48,250.00 / mo
@@ -270,7 +270,7 @@ export default function SignatureSuperAdminLayout({
       {/* Logout Modal */}
       {showLogoutModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/40 backdrop-blur-sm animate-fadeIn">
-          <div className="bg-white/95 backdrop-blur-xl text-slate-900 w-full max-w-sm rounded-3xl border border-slate-200/90 shadow-2xl p-6 space-y-5 text-center">
+          <div className="bg-white text-slate-900 w-full max-w-sm rounded-3xl border border-slate-200 shadow-2xl p-6 space-y-5 text-center">
             <div className="w-12 h-12 rounded-2xl bg-rose-50 text-rose-600 border border-rose-100 flex items-center justify-center mx-auto">
               <LogOut className="w-6 h-6" />
             </div>
