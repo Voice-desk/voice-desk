@@ -11,7 +11,7 @@ export default function ConversationFlowsPage() {
           <h1 className="text-2xl font-extrabold text-slate-900 tracking-tight">Conversation Flow Trees</h1>
           <p className="text-xs text-slate-500 mt-1">Design visual branching logic for caller greetings, booking prompts, and manager transfers.</p>
         </div>
-        <button className="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs shadow-md shadow-indigo-500/20 flex items-center space-x-1.5">
+        <button className="px-4 py-2 rounded-xl bg-[#a855f7] hover:bg-[#9333ea] text-white font-bold text-xs shadow-md shadow-purple-500/20 flex items-center space-x-1.5">
           <Plus className="w-4 h-4" />
           <span>New Flow Tree</span>
         </button>
@@ -27,7 +27,7 @@ export default function ConversationFlowsPage() {
           ].map((f, i) => (
             <div key={i} className="p-4 rounded-xl bg-slate-50/80 border border-slate-200/70 flex items-center justify-between">
               <div className="flex items-center space-x-3">
-                <div className="w-9 h-9 rounded-xl bg-indigo-100 text-indigo-700 flex items-center justify-center font-bold">
+                <div className="w-9 h-9 rounded-xl bg-purple-100 text-purple-700 flex items-center justify-center font-bold">
                   <Workflow className="w-4 h-4" />
                 </div>
                 <div>

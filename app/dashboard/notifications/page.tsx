@@ -37,7 +37,7 @@ export default function NotificationsPage() {
                 type="checkbox"
                 checked={(channels as any)[item.key]}
                 onChange={(e) => setChannels({ ...channels, [item.key]: e.target.checked })}
-                className="w-4 h-4 text-indigo-600 rounded"
+                className="w-4 h-4 text-[#a855f7] rounded"
               />
             </div>
           ))}

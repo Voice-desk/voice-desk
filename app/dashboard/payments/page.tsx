@@ -33,7 +33,7 @@ export default function PaymentsPage() {
                 { ref: "TXN-88422", caller: "Chief Emeka Okafor", gw: "Paystack Local", amt: "₦1,500,000.00", status: "Settled" }
               ].map((p, i) => (
                 <tr key={i} className="hover:bg-slate-50/70">
-                  <td className="py-3 px-3 font-mono font-bold text-indigo-600">{p.ref}</td>
+                  <td className="py-3 px-3 font-mono font-bold text-[#a855f7]">{p.ref}</td>
                   <td className="py-3 px-3 font-bold text-slate-900">{p.caller}</td>
                   <td className="py-3 px-3 text-slate-600">{p.gw}</td>
                   <td className="py-3 px-3 font-mono font-bold text-emerald-600">{p.amt}</td>

@@ -16,7 +16,7 @@ export default function SignatureConversationsCallsPage() {
     <div className="space-y-8">
       <div className="bg-white/90 backdrop-blur-xl rounded-3xl p-6 sm:p-8 border border-slate-200/80 shadow-xl shadow-slate-200/40 flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
-          <div className="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-indigo-50 border border-indigo-200 text-indigo-700 text-xs font-bold mb-2">
+          <div className="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-purple-50 border border-purple-200 text-purple-700 text-xs font-bold mb-2">
             <MessageSquare className="w-3.5 h-3.5" />
             <span>Voice Call Audit Archive</span>
           </div>
@@ -33,9 +33,9 @@ export default function SignatureConversationsCallsPage() {
 
         <div className="space-y-4">
           {callsData.map((c, i) => (
-            <div key={i} className="p-5 rounded-2xl bg-slate-50 border border-slate-200/80 flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:border-indigo-300 transition-all">
+            <div key={i} className="p-5 rounded-2xl bg-slate-50 border border-slate-200/80 flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:border-purple-300 transition-all">
               <div className="flex items-center space-x-3.5">
-                <div className="w-10 h-10 rounded-2xl bg-indigo-600 text-white flex items-center justify-center font-bold text-xs shadow-sm">
+                <div className="w-10 h-10 rounded-2xl bg-[#a855f7] text-white flex items-center justify-center font-bold text-xs shadow-sm">
                   <Bot className="w-5 h-5" />
                 </div>
                 <div>

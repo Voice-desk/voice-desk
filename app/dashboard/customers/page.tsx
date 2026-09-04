@@ -23,7 +23,7 @@ export default function SignatureCustomersPage() {
       {/* Header */}
       <div className="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200/90 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
-          <div className="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-indigo-50 border border-indigo-200 text-indigo-700 text-xs font-bold mb-2">
+          <div className="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-purple-50 border border-purple-200 text-purple-700 text-xs font-bold mb-2">
             <Users className="w-3.5 h-3.5" />
             <span>Multi-Tenant Guest CRM Directory</span>
           </div>
@@ -31,7 +31,7 @@ export default function SignatureCustomersPage() {
           <p className="text-xs sm:text-sm text-slate-500 mt-1">Manage guest call preferences, VIP tiers, direct booking spend, and contact history.</p>
         </div>
 
-        <span className="text-xs font-extrabold text-indigo-600 bg-indigo-50 px-3.5 py-1.5 rounded-2xl border border-indigo-200 self-start sm:self-auto font-mono">
+        <span className="text-xs font-extrabold text-[#a855f7] bg-purple-50 px-3.5 py-1.5 rounded-2xl border border-purple-200 self-start sm:self-auto font-mono">
           1,420 Verified Guest Profiles
         </span>
       </div>
@@ -46,7 +46,7 @@ export default function SignatureCustomersPage() {
               placeholder="Search guest by name or phone..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full pl-9 pr-4 py-2 rounded-xl border border-slate-200 text-xs text-slate-900 bg-slate-50 focus:bg-white focus:outline-none focus:ring-1 focus:ring-indigo-600 font-medium"
+              className="w-full pl-9 pr-4 py-2 rounded-xl border border-slate-200 text-xs text-slate-900 bg-slate-50 focus:bg-white focus:outline-none focus:ring-1 focus:ring-[#a855f7] font-medium"
             />
           </div>
 

@@ -51,7 +51,7 @@ export default function CommandPalette({ isOpen, onClose }: CommandPaletteProps)
         
         {/* Search Bar Input Header */}
         <div className="p-4 border-b border-slate-100 flex items-center space-x-3 bg-slate-50/50">
-          <Search className="w-5 h-5 text-indigo-600 shrink-0" />
+          <Search className="w-5 h-5 text-[#a855f7] shrink-0" />
           <input
             type="text"
             autoFocus
@@ -78,18 +78,18 @@ export default function CommandPalette({ isOpen, onClose }: CommandPaletteProps)
                   key={idx}
                   href={item.href}
                   onClick={onClose}
-                  className="flex items-center justify-between p-3 rounded-xl hover:bg-indigo-50/70 hover:text-indigo-900 transition-colors group text-xs font-semibold text-slate-700"
+                  className="flex items-center justify-between p-3 rounded-xl hover:bg-purple-50/80 hover:text-purple-950 transition-colors group text-xs font-semibold text-slate-700"
                 >
                   <div className="flex items-center space-x-3">
-                    <div className="p-2 rounded-lg bg-slate-100 group-hover:bg-indigo-600 group-hover:text-white transition-colors text-slate-600">
+                    <div className="p-2 rounded-lg bg-slate-100 group-hover:bg-[#a855f7] group-hover:text-white transition-colors text-slate-600">
                       <Icon className="w-4 h-4" />
                     </div>
                     <div>
-                      <span className="block font-bold text-slate-900 group-hover:text-indigo-900">{item.label}</span>
-                      <span className="text-[10px] text-slate-400 group-hover:text-indigo-600">{item.category}</span>
+                      <span className="block font-bold text-slate-900 group-hover:text-purple-950">{item.label}</span>
+                      <span className="text-[10px] text-slate-400 group-hover:text-[#a855f7]">{item.category}</span>
                     </div>
                   </div>
-                  <ArrowRight className="w-4 h-4 text-slate-300 group-hover:text-indigo-600 group-hover:translate-x-1 transition-all" />
+                  <ArrowRight className="w-4 h-4 text-slate-300 group-hover:text-[#a855f7] group-hover:translate-x-1 transition-all" />
                 </a>
               );
             })
@@ -103,7 +103,7 @@ export default function CommandPalette({ isOpen, onClose }: CommandPaletteProps)
         {/* Footer Shortcut Indicator */}
         <div className="p-3 bg-slate-50 border-t border-slate-100 flex items-center justify-between text-[11px] text-slate-400">
           <span>Tip: Press <kbd className="px-1.5 py-0.5 rounded border bg-white font-mono text-slate-600">⌘K</kbd> anywhere to open</span>
-          <span className="font-mono text-indigo-600 font-bold">Voice Desk AI v4.5</span>
+          <span className="font-mono text-[#a855f7] font-bold">Voice Desk AI v4.5</span>
         </div>
       </div>
     </div>

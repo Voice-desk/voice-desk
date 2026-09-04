@@ -21,7 +21,7 @@ export default function MasterSystemSettingsPage() {
       {/* Top Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-slate-200/80">
         <div>
-          <div className="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-indigo-50 border border-indigo-200 text-indigo-700 text-xs font-bold mb-2">
+          <div className="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-purple-50 border border-purple-200 text-purple-700 text-xs font-bold mb-2">
             <KeyRound className="w-3.5 h-3.5" />
             <span>Master Provider Credentials &amp; Engine Controller</span>
           </div>
@@ -51,7 +51,7 @@ export default function MasterSystemSettingsPage() {
           <h2 className="text-base font-extrabold text-slate-900">Platform-Wide Speech Engine &amp; Broadcast Flags</h2>
           <button
             type="submit"
-            className="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs shadow-md shadow-indigo-500/20 flex items-center space-x-1.5"
+            className="px-4 py-2 rounded-xl bg-[#a855f7] hover:bg-purple-700 text-white font-bold text-xs shadow-md shadow-purple-500/20 flex items-center space-x-1.5"
           >
             <Save className="w-4 h-4" />
             <span>Save System Flags</span>
@@ -84,7 +84,7 @@ export default function MasterSystemSettingsPage() {
                   type="checkbox"
                   checked={broadcastActive}
                   onChange={(e) => setBroadcastActive(e.target.checked)}
-                  className="w-4 h-4 text-indigo-600 rounded"
+                  className="w-4 h-4 text-[#a855f7] rounded"
                 />
                 <span>Enable Broadcast Alert to All Dashboards</span>
               </label>

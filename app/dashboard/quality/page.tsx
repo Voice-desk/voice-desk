@@ -14,19 +14,19 @@ export default function QualityAuditPage() {
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-        <div className="bg-white/90 backdrop-blur-xl rounded-3xl border border-slate-200/80 p-6 space-y-2 shadow-xl shadow-slate-200/40 hover:shadow-2xl hover:border-indigo-300/80 transition-all duration-300">
+        <div className="bg-white/90 backdrop-blur-xl rounded-3xl border border-slate-200/80 p-6 space-y-2 shadow-xl shadow-slate-200/40 hover:shadow-2xl hover:border-purple-300/80 transition-all duration-300">
           <span className="text-xs font-semibold text-slate-500 uppercase tracking-wider">Avg Monthly Guest Satisfaction</span>
-          <p className="text-3xl font-black text-indigo-600 font-mono">4.95 / 5.0</p>
+          <p className="text-3xl font-black text-[#a855f7] font-mono">4.95 / 5.0</p>
           <p className="text-xs text-emerald-600 font-bold">Based on 1,482 caller feedback prompts</p>
         </div>
 
-        <div className="bg-white/90 backdrop-blur-xl rounded-3xl border border-slate-200/80 p-6 space-y-2 shadow-xl shadow-slate-200/40 hover:shadow-2xl hover:border-indigo-300/80 transition-all duration-300">
+        <div className="bg-white/90 backdrop-blur-xl rounded-3xl border border-slate-200/80 p-6 space-y-2 shadow-xl shadow-slate-200/40 hover:shadow-2xl hover:border-purple-300/80 transition-all duration-300">
           <span className="text-xs font-semibold text-slate-500 uppercase tracking-wider">Policy Compliance Score</span>
           <p className="text-3xl font-black text-slate-900 font-mono">99.8%</p>
           <p className="text-xs text-emerald-600 font-bold">Zero policy hallucinations detected</p>
         </div>
 
-        <div className="bg-white/90 backdrop-blur-xl rounded-3xl border border-slate-200/80 p-6 space-y-2 shadow-xl shadow-slate-200/40 hover:shadow-2xl hover:border-indigo-300/80 transition-all duration-300">
+        <div className="bg-white/90 backdrop-blur-xl rounded-3xl border border-slate-200/80 p-6 space-y-2 shadow-xl shadow-slate-200/40 hover:shadow-2xl hover:border-purple-300/80 transition-all duration-300">
           <span className="text-xs font-semibold text-slate-500 uppercase tracking-wider">Flagged Calls for Review</span>
           <p className="text-3xl font-black text-amber-600 font-mono">2 Calls</p>
           <p className="text-xs text-slate-500">Pending manager review</p>
@@ -41,7 +41,7 @@ export default function QualityAuditPage() {
             { caller: "+44 20 7946 0912", date: "Today at 11:30 AM", score: "4.9 ★", summary: "International caller assisted in English with room upgrade options." },
             { caller: "+1 (415) 882-9901", date: "Yesterday at 9:45 PM", score: "5.0 ★", summary: "After-hours dining hold locked into system with zero delay." }
           ].map((item, i) => (
-            <div key={i} className="p-4 rounded-2xl bg-slate-50/80 border border-slate-200/70 flex items-center justify-between hover:border-indigo-300/80 transition-colors text-xs">
+            <div key={i} className="p-4 rounded-2xl bg-slate-50/80 border border-slate-200/70 flex items-center justify-between hover:border-purple-300/80 transition-colors text-xs">
               <div>
                 <span className="font-bold text-slate-900 block">{item.caller} · {item.date}</span>
                 <span className="text-slate-500 mt-0.5 block">{item.summary}</span>

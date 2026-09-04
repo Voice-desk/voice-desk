@@ -58,7 +58,7 @@ export default function MasterKnowledgeBasePage() {
       {/* Top Header */}
       <div className="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200/90 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
-          <div className="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-indigo-50 border border-indigo-200 text-indigo-700 text-xs font-bold mb-2">
+          <div className="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-purple-50 border border-purple-200 text-purple-700 text-xs font-bold mb-2">
             <Sparkles className="w-3.5 h-3.5" />
             <span>Master Knowledge Index &amp; AI Prompt Injector</span>
           </div>
@@ -66,7 +66,7 @@ export default function MasterKnowledgeBasePage() {
           <p className="text-xs sm:text-sm text-slate-500 mt-1">Platform-wide AI knowledge repository with real-time Q&amp;A edit controls and global emergency policy injection.</p>
         </div>
 
-        <span className="text-xs font-mono font-bold text-indigo-700 bg-indigo-50 px-3.5 py-1.5 rounded-2xl border border-indigo-200 self-start sm:self-auto">
+        <span className="text-xs font-mono font-bold text-purple-700 bg-purple-50 px-3.5 py-1.5 rounded-2xl border border-purple-200 self-start sm:self-auto">
           142 Tenant Repositories Synced
         </span>
       </div>
@@ -107,14 +107,14 @@ export default function MasterKnowledgeBasePage() {
               placeholder="e.g. Due to regional coastal advisories, late checkout is extended for all guests..."
               value={globalNotice}
               onChange={(e) => setGlobalNotice(e.target.value)}
-              className="w-full p-3.5 rounded-2xl bg-slate-50 border border-slate-200 text-slate-900 font-medium focus:outline-none focus:ring-1 focus:ring-indigo-600"
+              className="w-full p-3.5 rounded-2xl bg-slate-50 border border-slate-200 text-slate-900 font-medium focus:outline-none focus:ring-1 focus:ring-[#a855f7]"
               required
             />
           </div>
 
           <button
             type="submit"
-            className="px-6 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs shadow-md shadow-indigo-500/20 flex items-center space-x-2 transition-all"
+            className="px-6 py-3 rounded-xl bg-[#a855f7] hover:bg-purple-700 text-white font-bold text-xs shadow-md shadow-purple-500/20 flex items-center space-x-2 transition-all"
           >
             <RefreshCw className="w-4 h-4" />
             <span>Inject Global Policy Override</span>
@@ -143,14 +143,14 @@ export default function MasterKnowledgeBasePage() {
           {filtered.map((item) => (
             <div key={item.id} className="p-5 rounded-2xl bg-slate-50 border border-slate-200/80 space-y-2">
               <div className="flex items-center justify-between">
-                <span className="text-[10px] font-bold uppercase tracking-wider text-indigo-600 bg-indigo-100 px-2.5 py-0.5 rounded">
+                <span className="text-[10px] font-bold uppercase tracking-wider text-[#a855f7] bg-purple-100 px-2.5 py-0.5 rounded">
                   {item.property}
                 </span>
 
                 <div className="flex items-center space-x-2">
                   <button
                     onClick={() => setEditingQA(item)}
-                    className="p-1 text-slate-400 hover:text-indigo-600"
+                    className="p-1 text-slate-400 hover:text-[#a855f7]"
                     title="Edit Entry"
                   >
                     <Edit3 className="w-4 h-4" />
@@ -218,7 +218,7 @@ export default function MasterKnowledgeBasePage() {
                 </button>
                 <button
                   type="submit"
-                  className="flex-1 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs shadow-md shadow-indigo-500/20 flex items-center justify-center space-x-1.5"
+                  className="flex-1 py-3 rounded-xl bg-[#a855f7] hover:bg-purple-700 text-white font-bold text-xs shadow-md shadow-purple-500/20 flex items-center justify-center space-x-1.5"
                 >
                   <Save className="w-4 h-4" />
                   <span>Save Entry</span>

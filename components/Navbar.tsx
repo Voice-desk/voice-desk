@@ -38,14 +38,14 @@ export default function Navbar() {
         
         {/* Brand Logo */}
         <a href="/" className="flex items-center space-x-2.5 group flex-shrink-0">
-          <div className="w-9 h-9 rounded-xl bg-gradient-to-tr from-indigo-600 to-blue-600 text-white flex items-center justify-center shadow-md shadow-indigo-500/25 group-hover:scale-105 transition-transform">
+          <div className="w-9 h-9 rounded-xl bg-gradient-to-tr from-[#a855f7] to-blue-600 text-white flex items-center justify-center shadow-md shadow-purple-500/25 group-hover:scale-105 transition-transform">
             <PhoneCall className="w-4 h-4" />
           </div>
           <div className="flex items-center space-x-2">
             <span className="text-lg font-extrabold tracking-tight text-slate-900 whitespace-nowrap">
               {SYSTEM_BRAND_CONFIG.name}
             </span>
-            <span className="hidden sm:inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-indigo-100 text-indigo-700 border border-indigo-200 uppercase tracking-wider">
+            <span className="hidden sm:inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-purple-100 text-purple-700 border border-purple-200 uppercase tracking-wider">
               AI v4.5
             </span>
           </div>
@@ -61,8 +61,8 @@ export default function Navbar() {
                 href={link.href}
                 className={`px-3 py-1.5 rounded-lg transition-all whitespace-nowrap ${
                   isActive
-                    ? "bg-indigo-50 text-indigo-600 font-bold"
-                    : "hover:text-indigo-600 hover:bg-slate-50"
+                    ? "bg-purple-50 text-[#a855f7] font-bold"
+                    : "hover:text-[#a855f7] hover:bg-slate-50"
                 }`}
               >
                 {link.label}
@@ -75,20 +75,20 @@ export default function Navbar() {
         <div className="hidden lg:flex items-center space-x-2.5 flex-shrink-0">
           <a
             href="/login"
-            className="navbar-demo px-3.5 py-2 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-700 text-xs sm:text-sm font-bold border border-indigo-200/80 transition-all flex items-center space-x-1.5 shadow-xs whitespace-nowrap"
+            className="navbar-demo px-3.5 py-2 rounded-xl bg-purple-50 hover:bg-purple-100 text-purple-700 text-xs sm:text-sm font-bold border border-purple-200/80 transition-all flex items-center space-x-1.5 shadow-xs whitespace-nowrap"
           >
-            <PhoneIncoming className="w-3.5 h-3.5 text-indigo-600" />
+            <PhoneIncoming className="w-3.5 h-3.5 text-[#a855f7]" />
             <span>Try Live Demo</span>
           </a>
           <a
             href="/login"
-            className="navbar-signin px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-700 hover:text-indigo-600 hover:bg-slate-100 transition-all whitespace-nowrap"
+            className="navbar-signin px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-700 hover:text-[#a855f7] hover:bg-slate-100 transition-all whitespace-nowrap"
           >
             Sign in
           </a>
           <a
             href="/signup"
-            className="px-4 py-2 rounded-xl bg-gradient-to-r from-indigo-600 via-blue-600 to-indigo-700 hover:from-indigo-700 hover:to-blue-800 text-white text-xs sm:text-sm font-bold shadow-md shadow-indigo-500/25 transition-all hover:scale-[1.02] active:scale-[0.98] flex items-center space-x-1.5 whitespace-nowrap"
+            className="px-4 py-2 rounded-xl bg-gradient-to-r from-[#a855f7] via-blue-600 to-purple-700 hover:from-purple-700 hover:to-blue-800 text-white text-xs sm:text-sm font-bold shadow-md shadow-purple-500/25 transition-all hover:scale-[1.02] active:scale-[0.98] flex items-center space-x-1.5 whitespace-nowrap"
           >
             <span>Get Started</span>
             <ArrowRight className="w-3.5 h-3.5" />
@@ -115,7 +115,7 @@ export default function Navbar() {
                 href={link.href}
                 onClick={() => setMobileMenuOpen(false)}
                 className={`navbar-mobile-link py-2 px-3 rounded-lg text-sm font-semibold transition-colors ${
-                  pathname === link.href ? "bg-indigo-50 text-indigo-600 font-bold" : "text-slate-700 hover:bg-slate-50"
+                  pathname === link.href ? "bg-purple-50 text-[#a855f7] font-bold" : "text-slate-700 hover:bg-slate-50"
                 }`}
               >
                 {link.label}
@@ -126,15 +126,15 @@ export default function Navbar() {
             <a
               href="/login"
               onClick={() => setMobileMenuOpen(false)}
-              className="navbar-demo w-full py-2.5 rounded-xl bg-indigo-50 text-indigo-700 text-center font-bold border border-indigo-200 flex items-center justify-center space-x-2 text-sm"
+              className="navbar-demo w-full py-2.5 rounded-xl bg-purple-50 text-purple-700 text-center font-bold border border-purple-200 flex items-center justify-center space-x-2 text-sm"
             >
-              <PhoneIncoming className="w-4 h-4 text-indigo-600" />
+              <PhoneIncoming className="w-4 h-4 text-[#a855f7]" />
               <span>Try Live Demo</span>
             </a>
             <a
               href="/login"
               onClick={() => setMobileMenuOpen(false)}
-              className="navbar-signin w-full py-2.5 rounded-xl bg-indigo-600 text-white text-center font-bold text-sm block"
+              className="navbar-signin w-full py-2.5 rounded-xl bg-[#a855f7] text-white text-center font-bold text-sm block"
             >
               Sign in
             </a>

@@ -11,7 +11,7 @@ export default function TeamPage() {
           <h1 className="text-2xl font-extrabold text-slate-900 tracking-tight">Team Members &amp; Access Control</h1>
           <p className="text-xs text-slate-500 mt-1">Manage staff users, manager roles, and permission levels.</p>
         </div>
-        <button className="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs shadow-md shadow-indigo-500/20 flex items-center space-x-1.5">
+        <button className="px-4 py-2 rounded-xl bg-[#a855f7] hover:bg-[#9333ea] text-white font-bold text-xs shadow-md shadow-purple-500/20 flex items-center space-x-1.5">
           <Plus className="w-4 h-4" />
           <span>Invite Staff Member</span>
         </button>
@@ -29,7 +29,7 @@ export default function TeamPage() {
                 <span className="font-bold text-slate-900 text-xs block">{user.name}</span>
                 <span className="text-[11px] text-slate-500 font-mono">{user.email} • {user.role}</span>
               </div>
-              <span className="text-xs font-bold text-indigo-700 bg-indigo-50 border border-indigo-200 px-3 py-1 rounded-full">
+              <span className="text-xs font-bold text-purple-700 bg-purple-50 border border-purple-200 px-3 py-1 rounded-full">
                 {user.status}
               </span>
             </div>

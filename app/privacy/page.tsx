@@ -12,12 +12,12 @@ export default function PrivacyPage() {
       <Navbar />
 
       {/* Decorative Background Ambient Lighting Flare */}
-      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_60%_50%_at_50%_-10%,color-mix(in_srgb,var(--tw-gradient-stops)),transparent)] from-indigo-200/50 via-purple-100/30 to-transparent -z-10" />
+      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_60%_50%_at_50%_-10%,color-mix(in_srgb,var(--tw-gradient-stops)),transparent)] from-purple-200/50 via-purple-100/30 to-transparent -z-10" />
 
       <main className="flex-1 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 lg:py-24 space-y-8 sm:space-y-10 w-full">
         <div className="space-y-4 border-b border-slate-200/80 pb-8">
-          <div className="inline-flex items-center space-x-2 px-4 py-1.5 rounded-full bg-emerald-50 border border-emerald-200/80 shadow-xs text-emerald-700 text-xs sm:text-sm font-semibold">
-            <ShieldCheck className="w-4 h-4 text-emerald-600" />
+          <div className="inline-flex items-center space-x-2 px-4 py-1.5 rounded-full bg-purple-50 border border-purple-200/80 shadow-xs text-purple-700 text-xs sm:text-sm font-semibold">
+            <ShieldCheck className="w-4 h-4 text-[#a855f7]" />
             <span>Privacy Policy</span>
           </div>
           <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-slate-900">
@@ -52,8 +52,8 @@ export default function PrivacyPage() {
             <h2 className="text-lg sm:text-xl font-extrabold text-slate-900">4. Contact Us</h2>
             <p>
               If you have questions regarding your data privacy, contact our Compliance Officer at{" "}
-              <a href="mailto:privacy@voicedesk.ai" className="text-indigo-600 font-bold hover:underline">
-                privacy@voicedesk.ai
+              <a href={`mailto:${SYSTEM_BRAND_CONFIG.company.contactEmail}`} className="text-[#a855f7] font-bold hover:underline">
+                {SYSTEM_BRAND_CONFIG.company.contactEmail}
               </a>.
             </p>
           </section>

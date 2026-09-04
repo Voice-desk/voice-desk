@@ -29,7 +29,7 @@ export default function LiveCallSimulatorWidget() {
       {!isOpen ? (
         <button
           onClick={() => setIsOpen(true)}
-          className="px-4 py-3 rounded-full bg-gradient-to-r from-indigo-600 to-blue-600 hover:from-indigo-700 hover:to-blue-700 text-white font-bold text-xs shadow-xl shadow-indigo-500/30 flex items-center space-x-2 transition-all hover:scale-105"
+          className="px-4 py-3 rounded-full bg-gradient-to-r from-[#a855f7] to-purple-700 hover:from-purple-600 hover:to-purple-800 text-white font-bold text-xs shadow-xl shadow-purple-500/30 flex items-center space-x-2 transition-all hover:scale-105"
         >
           <PhoneIncoming className="w-4 h-4 animate-bounce" />
           <span>Quick Test AI Call</span>
@@ -39,12 +39,12 @@ export default function LiveCallSimulatorWidget() {
           {/* Header */}
           <div className="bg-slate-900 text-white p-4 flex items-center justify-between">
             <div className="flex items-center space-x-2.5">
-              <div className="w-8 h-8 rounded-xl bg-indigo-600 flex items-center justify-center">
+              <div className="w-8 h-8 rounded-xl bg-[#a855f7] flex items-center justify-center">
                 <PhoneCall className="w-4 h-4 text-white" />
               </div>
               <div>
                 <h4 className="font-bold text-xs">Simulated Receptionist Line</h4>
-                <p className="text-[10px] text-indigo-300">ElevenLabs Neural v2 · 280ms</p>
+                <p className="text-[10px] text-purple-300">ElevenLabs Neural v2 · 280ms</p>
               </div>
             </div>
 
@@ -68,7 +68,7 @@ export default function LiveCallSimulatorWidget() {
                 </p>
                 <button
                   onClick={handleStartCall}
-                  className="w-full py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs shadow-md shadow-indigo-500/20 flex items-center justify-center space-x-2"
+                  className="w-full py-2.5 rounded-xl bg-[#a855f7] hover:bg-[#9333ea] text-white font-bold text-xs shadow-md shadow-purple-500/20 flex items-center justify-center space-x-2"
                 >
                   <PhoneIncoming className="w-4 h-4" />
                   <span>Dial Test Receptionist</span>
@@ -78,17 +78,17 @@ export default function LiveCallSimulatorWidget() {
 
             {callState === "calling" && (
               <div className="py-6 text-center space-y-2">
-                <div className="w-10 h-10 rounded-full bg-indigo-100 text-indigo-600 mx-auto flex items-center justify-center animate-bounce">
+                <div className="w-10 h-10 rounded-full bg-purple-100 text-[#a855f7] mx-auto flex items-center justify-center animate-bounce">
                   <PhoneCall className="w-5 h-5" />
                 </div>
-                <p className="font-bold text-indigo-700">Connecting to Cloud Gateway...</p>
+                <p className="font-bold text-purple-700">Connecting to Cloud Gateway...</p>
               </div>
             )}
 
             {callState === "active" && (
               <div className="space-y-3">
-                <div className="p-3.5 rounded-xl bg-indigo-50 border border-indigo-100 text-slate-900 space-y-1">
-                  <span className="text-[10px] font-bold text-indigo-600 uppercase block">AI Speech Response</span>
+                <div className="p-3.5 rounded-xl bg-purple-50 border border-purple-100 text-slate-900 space-y-1">
+                  <span className="text-[10px] font-bold text-[#a855f7] uppercase block">AI Speech Response</span>
                   <p className="font-medium leading-relaxed">
                     {[
                       "Good afternoon! Thank you for calling Grand Meridian. I am Victoria, your virtual receptionist. How may I assist your stay?",
@@ -115,7 +115,7 @@ export default function LiveCallSimulatorWidget() {
                 <p className="font-bold text-slate-900">Call Handled Successfully!</p>
                 <button
                   onClick={() => setCallState("idle")}
-                  className="px-4 py-2 rounded-xl bg-indigo-600 text-white font-bold text-xs"
+                  className="px-4 py-2 rounded-xl bg-[#a855f7] hover:bg-[#9333ea] text-white font-bold text-xs"
                 >
                   Test Another Call
                 </button>

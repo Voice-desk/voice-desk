@@ -254,7 +254,7 @@ export default function RealTimeCallLogsView() {
         <div className="bg-white rounded-2xl p-6 border border-slate-200/90 shadow-sm space-y-3">
           <div className="flex items-center justify-between text-slate-500">
             <span className="text-xs font-bold uppercase tracking-wider">Total Calls Today</span>
-            <PhoneCall className="w-4 h-4 text-indigo-600" />
+            <PhoneCall className="w-4 h-4 text-[#a855f7]" />
           </div>
           <div>
             <p className="text-3xl font-black text-slate-900 font-mono">342</p>
@@ -305,7 +305,7 @@ export default function RealTimeCallLogsView() {
                 placeholder="Search token, name, phone..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-full pl-9 pr-3 py-1.5 rounded-xl border border-slate-200 text-xs text-slate-900 focus:ring-1 focus:ring-indigo-600 bg-slate-50"
+                className="w-full pl-9 pr-3 py-1.5 rounded-xl border border-slate-200 text-xs text-slate-900 focus:ring-1 focus:ring-[#a855f7] bg-slate-50"
               />
             </div>
 
@@ -318,7 +318,7 @@ export default function RealTimeCallLogsView() {
               </button>
               <button
                 onClick={() => setFilterOutcome("BOOKINGS")}
-                className={`px-3 py-1 rounded-lg transition-all ${filterOutcome === "BOOKINGS" ? "bg-white text-indigo-600 shadow-xs" : "text-slate-600"}`}
+                className={`px-3 py-1 rounded-lg transition-all ${filterOutcome === "BOOKINGS" ? "bg-white text-[#a855f7] shadow-xs" : "text-slate-600"}`}
               >
                 Bookings
               </button>
@@ -352,7 +352,7 @@ export default function RealTimeCallLogsView() {
                   onClick={() => setSelectedCall(log)}
                   className="hover:bg-slate-50/80 cursor-pointer transition-colors group"
                 >
-                  <td className="py-4 px-4 font-mono font-bold text-xs text-indigo-600">
+                  <td className="py-4 px-4 font-mono font-bold text-xs text-[#a855f7]">
                     {log.trackingToken}
                   </td>
 
@@ -381,7 +381,7 @@ export default function RealTimeCallLogsView() {
                     <span
                       className={`inline-flex items-center space-x-1 px-2.5 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider ${
                         log.outcome.includes("Room")
-                          ? "bg-indigo-50 text-indigo-700 border border-indigo-200"
+                          ? "bg-purple-50 text-purple-700 border border-purple-200"
                           : log.outcome.includes("Outage")
                           ? "bg-amber-50 text-amber-700 border border-amber-200"
                           : log.outcome.includes("Table")
@@ -399,7 +399,7 @@ export default function RealTimeCallLogsView() {
                   </td>
 
                   <td className="py-4 px-4 text-right">
-                    <button className="text-xs font-bold text-indigo-600 hover:text-indigo-800 group-hover:translate-x-0.5 transition-transform flex items-center justify-end space-x-1 ml-auto">
+                    <button className="text-xs font-bold text-[#a855f7] hover:text-purple-800 group-hover:translate-x-0.5 transition-transform flex items-center justify-end space-x-1 ml-auto">
                       <span>View Log</span>
                       <ChevronRight className="w-4 h-4" />
                     </button>
@@ -418,7 +418,7 @@ export default function RealTimeCallLogsView() {
             <div className="p-6 bg-slate-900 text-white border-b border-slate-800 space-y-4">
               <div className="flex items-center justify-between">
                 <div className="flex items-center space-x-3">
-                  <span className="font-mono text-sm font-bold text-indigo-400">{selectedCall.trackingToken}</span>
+                  <span className="font-mono text-sm font-bold text-purple-400">{selectedCall.trackingToken}</span>
                   <span className="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 text-xs font-mono">
                     {selectedCall.status}
                   </span>
@@ -449,7 +449,7 @@ export default function RealTimeCallLogsView() {
                 </div>
                 <div className="p-2.5 rounded-xl bg-slate-800 border border-slate-700">
                   <span className="text-[10px] text-slate-400 block uppercase">Sentiment Score</span>
-                  <span className="font-bold text-indigo-300">{selectedCall.sentiment}</span>
+                  <span className="font-bold text-purple-300">{selectedCall.sentiment}</span>
                 </div>
               </div>
             </div>
@@ -458,7 +458,7 @@ export default function RealTimeCallLogsView() {
               <div className="flex items-center space-x-3">
                 <button
                   onClick={() => setIsPlayingTranscriptAudio(!isPlayingTranscriptAudio)}
-                  className="w-8 h-8 rounded-full bg-indigo-600 text-white flex items-center justify-center hover:bg-indigo-700"
+                  className="w-8 h-8 rounded-full bg-[#a855f7] text-white flex items-center justify-center hover:bg-[#9333ea]"
                 >
                   {isPlayingTranscriptAudio ? <Pause className="w-4 h-4" /> : <Play className="w-4 h-4 ml-0.5" />}
                 </button>
@@ -479,7 +479,7 @@ export default function RealTimeCallLogsView() {
                 >
                   <div className="flex items-center space-x-2 text-[10px] font-bold text-slate-500">
                     {line.speaker === "Bot" ? (
-                      <span className="flex items-center space-x-1 text-indigo-600">
+                      <span className="flex items-center space-x-1 text-[#a855f7]">
                         <Bot className="w-3.5 h-3.5" />
                         <span>AI Receptionist</span>
                       </span>
@@ -496,7 +496,7 @@ export default function RealTimeCallLogsView() {
                     className={`max-w-md p-4 rounded-2xl text-xs leading-relaxed shadow-sm ${
                       line.speaker === "Bot"
                         ? "bg-white border border-slate-200 text-slate-800 rounded-tl-none"
-                        : "bg-indigo-600 text-white rounded-tr-none"
+                        : "bg-[#a855f7] text-white rounded-tr-none"
                     }`}
                   >
                     {line.text}

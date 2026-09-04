@@ -145,7 +145,7 @@ export default function WorkspaceSettingsView() {
 
         <button
           onClick={handleSubmitAllSettings}
-          className="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold shadow-md shadow-indigo-500/20 flex items-center space-x-2 transition-all"
+          className="px-4 py-2 rounded-xl bg-[#a855f7] hover:bg-[#9333ea] text-white text-xs font-bold shadow-md shadow-purple-500/20 flex items-center space-x-2 transition-all"
         >
           <Save className="w-4 h-4" />
           <span>Save & Sync Settings</span>
@@ -166,7 +166,7 @@ export default function WorkspaceSettingsView() {
         {/* SECTION 1 */}
         <section className="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200/90 shadow-sm space-y-6">
           <div className="flex items-center space-x-3 pb-4 border-b border-slate-100">
-            <div className="w-10 h-10 rounded-2xl bg-indigo-50 text-indigo-600 flex items-center justify-center">
+            <div className="w-10 h-10 rounded-2xl bg-purple-50 text-[#a855f7] flex items-center justify-center">
               <FileText className="w-5 h-5" />
             </div>
             <div>
@@ -184,7 +184,7 @@ export default function WorkspaceSettingsView() {
                 type="text"
                 value={registration.legalName}
                 onChange={(e) => setRegistration({ ...registration, legalName: e.target.value })}
-                className="w-full px-4 py-2.5 rounded-xl border border-slate-200 focus:ring-1 focus:ring-indigo-600 text-xs text-slate-900 font-semibold bg-slate-50 focus:bg-white focus:outline-none"
+                className="w-full px-4 py-2.5 rounded-xl border border-slate-200 focus:ring-1 focus:ring-[#a855f7] text-xs text-slate-900 font-semibold bg-slate-50 focus:bg-white focus:outline-none"
                 required
               />
             </div>
@@ -197,7 +197,7 @@ export default function WorkspaceSettingsView() {
                 type="text"
                 value={registration.corporateId}
                 onChange={(e) => setRegistration({ ...registration, corporateId: e.target.value })}
-                className="w-full px-4 py-2.5 rounded-xl border border-slate-200 focus:ring-1 focus:ring-indigo-600 text-xs text-slate-900 font-semibold font-mono bg-slate-50 focus:bg-white focus:outline-none"
+                className="w-full px-4 py-2.5 rounded-xl border border-slate-200 focus:ring-1 focus:ring-[#a855f7] text-xs text-slate-900 font-semibold font-mono bg-slate-50 focus:bg-white focus:outline-none"
                 required
               />
             </div>
@@ -210,7 +210,7 @@ export default function WorkspaceSettingsView() {
                 type="email"
                 value={registration.contactEmail}
                 onChange={(e) => setRegistration({ ...registration, contactEmail: e.target.value })}
-                className="w-full px-4 py-2.5 rounded-xl border border-slate-200 focus:ring-1 focus:ring-indigo-600 text-xs text-slate-900 font-semibold bg-slate-50 focus:bg-white focus:outline-none"
+                className="w-full px-4 py-2.5 rounded-xl border border-slate-200 focus:ring-1 focus:ring-[#a855f7] text-xs text-slate-900 font-semibold bg-slate-50 focus:bg-white focus:outline-none"
                 required
               />
             </div>
@@ -220,7 +220,7 @@ export default function WorkspaceSettingsView() {
         {/* SECTION 2 */}
         <section className="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200/90 shadow-sm space-y-6">
           <div className="flex items-center space-x-3 pb-4 border-b border-slate-100">
-            <div className="w-10 h-10 rounded-2xl bg-indigo-50 text-indigo-600 flex items-center justify-center">
+            <div className="w-10 h-10 rounded-2xl bg-purple-50 text-[#a855f7] flex items-center justify-center">
               <Building className="w-5 h-5" />
             </div>
             <div>
@@ -289,7 +289,7 @@ export default function WorkspaceSettingsView() {
         {/* SECTION 3 */}
         <section className="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200/90 shadow-sm space-y-6">
           <div className="flex items-center space-x-3 pb-4 border-b border-slate-100">
-            <div className="w-10 h-10 rounded-2xl bg-indigo-50 text-indigo-600 flex items-center justify-center">
+            <div className="w-10 h-10 rounded-2xl bg-purple-50 text-[#a855f7] flex items-center justify-center">
               <Clock className="w-5 h-5" />
             </div>
             <div>
@@ -313,7 +313,7 @@ export default function WorkspaceSettingsView() {
                       updated[index].isOpen = e.target.checked;
                       setHours(updated);
                     }}
-                    className="w-4 h-4 text-indigo-600 rounded border-slate-300 focus:ring-indigo-500"
+                    className="w-4 h-4 text-[#a855f7] rounded border-slate-300 focus:ring-[#a855f7]"
                   />
                   <span className="font-bold text-xs text-slate-800">{item.day}</span>
                 </div>
@@ -329,7 +329,7 @@ export default function WorkspaceSettingsView() {
                           updated[index].is24Hours = e.target.checked;
                           setHours(updated);
                         }}
-                        className="w-3.5 h-3.5 text-indigo-600 rounded border-slate-300"
+                        className="w-3.5 h-3.5 text-[#a855f7] rounded border-slate-300"
                       />
                       <span>24 Hours Open</span>
                     </label>
@@ -374,7 +374,7 @@ export default function WorkspaceSettingsView() {
         {/* SECTION 4 */}
         <section className="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200/90 shadow-sm space-y-6">
           <div className="flex items-center space-x-3 pb-4 border-b border-slate-100">
-            <div className="w-10 h-10 rounded-2xl bg-indigo-50 text-indigo-600 flex items-center justify-center">
+            <div className="w-10 h-10 rounded-2xl bg-purple-50 text-[#a855f7] flex items-center justify-center">
               <Briefcase className="w-5 h-5" />
             </div>
             <div>
@@ -392,7 +392,7 @@ export default function WorkspaceSettingsView() {
                 <div className="space-y-1">
                   <div className="flex items-center space-x-2">
                     <span className="font-bold text-xs text-slate-900">{srv.name}</span>
-                    <span className="text-[9px] uppercase font-bold px-2 py-0.5 rounded bg-indigo-100 text-indigo-700">
+                    <span className="text-[9px] uppercase font-bold px-2 py-0.5 rounded bg-purple-100 text-purple-700">
                       {srv.category}
                     </span>
                   </div>
@@ -424,7 +424,7 @@ export default function WorkspaceSettingsView() {
 
           <div className="pt-4 border-t border-slate-100 bg-slate-50/70 p-4 rounded-2xl space-y-4">
             <h3 className="text-xs font-bold text-slate-800 flex items-center space-x-2">
-              <Plus className="w-4 h-4 text-indigo-600" />
+              <Plus className="w-4 h-4 text-[#a855f7]" />
               <span>Add New Corporate Inventory Item</span>
             </h3>
 
@@ -461,7 +461,7 @@ export default function WorkspaceSettingsView() {
               <button
                 type="button"
                 onClick={handleAddService}
-                className="py-2 px-4 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs shadow-md shadow-indigo-500/20 flex items-center justify-center space-x-1 transition-all"
+                className="py-2 px-4 rounded-xl bg-[#a855f7] hover:bg-[#9333ea] text-white font-bold text-xs shadow-md shadow-purple-500/20 flex items-center justify-center space-x-1 transition-all"
               >
                 <Plus className="w-4 h-4" />
                 <span>Add Offering</span>
@@ -473,7 +473,7 @@ export default function WorkspaceSettingsView() {
         {/* SECTION 5 */}
         <section className="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200/90 shadow-sm space-y-6">
           <div className="flex items-center space-x-3 pb-4 border-b border-slate-100">
-            <div className="w-10 h-10 rounded-2xl bg-indigo-50 text-indigo-600 flex items-center justify-center">
+            <div className="w-10 h-10 rounded-2xl bg-purple-50 text-[#a855f7] flex items-center justify-center">
               <Phone className="w-5 h-5" />
             </div>
             <div>
@@ -485,7 +485,7 @@ export default function WorkspaceSettingsView() {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             <div className="p-5 rounded-2xl bg-slate-900 text-white space-y-3">
               <div className="flex justify-between items-center">
-                <span className="text-xs font-bold text-indigo-400 uppercase tracking-wider">Connected Trunk Line</span>
+                <span className="text-xs font-bold text-purple-400 uppercase tracking-wider">Connected Trunk Line</span>
                 <span className="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 text-[10px] font-mono">
                   {phoneConfig.status}
                 </span>
@@ -526,7 +526,7 @@ export default function WorkspaceSettingsView() {
         <div className="flex items-center justify-end">
           <button
             type="submit"
-            className="px-8 py-4 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm shadow-lg shadow-indigo-500/20 flex items-center space-x-3 transition-all"
+            className="px-8 py-4 rounded-xl bg-[#a855f7] hover:bg-[#9333ea] text-white font-bold text-sm shadow-lg shadow-purple-500/20 flex items-center space-x-3 transition-all"
           >
             <Save className="w-5 h-5" />
             <span>Save Workspace Settings</span>

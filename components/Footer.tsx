@@ -13,7 +13,7 @@ export default function Footer() {
           {/* Brand Info */}
           <div className="space-y-4 col-span-2 md:col-span-1">
             <div className="flex items-center space-x-3">
-              <div className="footer-orbit w-9 h-9 rounded-xl bg-gradient-to-tr from-indigo-600 to-blue-600 text-white flex items-center justify-center shadow-md shadow-indigo-500/20">
+              <div className="footer-orbit w-9 h-9 rounded-xl bg-gradient-to-tr from-[#a855f7] to-purple-700 text-white flex items-center justify-center shadow-md shadow-purple-500/20">
                 <PhoneCall className="w-5 h-5" />
               </div>
               <span className="text-xl font-extrabold text-slate-900 tracking-tight">
@@ -21,7 +21,7 @@ export default function Footer() {
               </span>
             </div>
             <p className="text-xs sm:text-sm text-slate-500 leading-relaxed max-w-sm">
-              The 24/7 AI voice receptionist and digital concierge for hospitality.
+              {SYSTEM_BRAND_CONFIG.company.description}
             </p>
           </div>
 
@@ -30,17 +30,17 @@ export default function Footer() {
             <h4 className="text-xs font-bold uppercase tracking-wider text-slate-900">Product</h4>
             <ul className="space-y-2.5 text-xs sm:text-sm font-medium">
               <li>
-                <a href="/#features" className="hover:text-indigo-600 transition-colors">
+                <a href="/#features" className="hover:text-[#a855f7] transition-colors">
                   Features
                 </a>
               </li>
               <li>
-                <a href="/#pricing" className="hover:text-indigo-600 transition-colors">
+                <a href="/#pricing" className="hover:text-[#a855f7] transition-colors">
                   Pricing
                 </a>
               </li>
               <li>
-                <a href="/signup" className="hover:text-indigo-600 transition-colors">
+                <a href="/signup" className="hover:text-[#a855f7] transition-colors">
                   Sign up
                 </a>
               </li>
@@ -52,17 +52,17 @@ export default function Footer() {
             <h4 className="text-xs font-bold uppercase tracking-wider text-slate-900">Company</h4>
             <ul className="space-y-2.5 text-xs sm:text-sm font-medium">
               <li>
-                <a href="/about" className="hover:text-indigo-600 transition-colors">
+                <a href="/about" className="hover:text-[#a855f7] transition-colors">
                   About
                 </a>
               </li>
               <li>
-                <a href="/blog" className="hover:text-indigo-600 transition-colors">
+                <a href="/blog" className="hover:text-[#a855f7] transition-colors">
                   Blog
                 </a>
               </li>
               <li>
-                <a href="mailto:support@voicedesk.ai" className="hover:text-indigo-600 transition-colors">
+                <a href={`mailto:${SYSTEM_BRAND_CONFIG.company.contactEmail}`} className="hover:text-[#a855f7] transition-colors">
                   Contact
                 </a>
               </li>
@@ -74,12 +74,12 @@ export default function Footer() {
             <h4 className="text-xs font-bold uppercase tracking-wider text-slate-900">Legal</h4>
             <ul className="space-y-2.5 text-xs sm:text-sm font-medium">
               <li>
-                <a href="/privacy" className="hover:text-indigo-600 transition-colors">
+                <a href={SYSTEM_BRAND_CONFIG.legal.privacyPolicyUrl} className="hover:text-[#a855f7] transition-colors">
                   Privacy policy
                 </a>
               </li>
               <li>
-                <a href="/terms" className="hover:text-indigo-600 transition-colors">
+                <a href={SYSTEM_BRAND_CONFIG.legal.termsOfServiceUrl} className="hover:text-[#a855f7] transition-colors">
                   Terms of service
                 </a>
               </li>
@@ -90,17 +90,17 @@ export default function Footer() {
 
         {/* Bottom Bar: Copyright & Badges */}
         <div className="pt-8 border-t border-slate-200/80 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-medium text-slate-500">
-          <div className="text-center sm:text-left">
-            © 2026 {SYSTEM_BRAND_CONFIG.name}. All rights reserved.
+          <div className="text-center sm:text-left font-mono">
+            {SYSTEM_BRAND_CONFIG.legal.copyrightNotice}
           </div>
 
           <div className="flex flex-wrap items-center justify-center gap-3">
             <div className="flex items-center space-x-1.5 px-3 py-1 rounded-full bg-white border border-slate-200 text-emerald-700 font-semibold shadow-xs">
               <ShieldCheck className="w-3.5 h-3.5 text-emerald-600" />
-              <span>SOC 2 ready</span>
+              <span>{SYSTEM_BRAND_CONFIG.legal.soc2Status}</span>
             </div>
-            <div className="flex items-center space-x-1.5 px-3 py-1 rounded-full bg-white border border-slate-200 text-indigo-700 font-semibold shadow-xs">
-              <Zap className="w-3.5 h-3.5 text-indigo-600" />
+            <div className="flex items-center space-x-1.5 px-3 py-1 rounded-full bg-white border border-slate-200 text-purple-700 font-semibold shadow-xs">
+              <Zap className="w-3.5 h-3.5 text-[#a855f7]" />
               <span>99.99% uptime</span>
             </div>
           </div>

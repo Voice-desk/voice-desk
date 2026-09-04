@@ -23,7 +23,7 @@ export default function LocationsPage() {
               <span className="text-[10px] font-bold uppercase tracking-wider text-emerald-700 bg-emerald-50 border border-emerald-200 px-2.5 py-0.5 rounded-full">
                 {loc.status}
               </span>
-              <span className="text-xs text-indigo-600 font-mono font-bold">{loc.lines}</span>
+              <span className="text-xs text-[#a855f7] font-mono font-bold">{loc.lines}</span>
             </div>
 
             <div>
@@ -36,7 +36,7 @@ export default function LocationsPage() {
 
             <div className="pt-3 border-t border-slate-100 flex items-center justify-between text-xs">
               <span className="font-mono text-slate-700 font-bold">{loc.phone}</span>
-              <span className="text-xs text-indigo-600 font-bold cursor-pointer hover:underline">Edit Branch Routing</span>
+              <span className="text-xs text-[#a855f7] font-bold cursor-pointer hover:underline">Edit Branch Routing</span>
             </div>
           </div>
         ))}

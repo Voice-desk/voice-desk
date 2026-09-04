@@ -33,7 +33,7 @@ function SignatureLiveOperationsContent() {
           <button
             onClick={() => setActiveTab("live")}
             className={`px-4 py-2 rounded-xl transition-all flex items-center space-x-2 ${
-              activeTab === "live" ? "bg-indigo-600 text-white shadow-md shadow-indigo-500/20 font-bold" : "text-slate-600 hover:text-slate-900"
+              activeTab === "live" ? "bg-[#a855f7] text-white shadow-md shadow-purple-500/20 font-bold" : "text-slate-600 hover:text-slate-900"
             }`}
           >
             <Radio className="w-3.5 h-3.5" />
@@ -43,7 +43,7 @@ function SignatureLiveOperationsContent() {
           <button
             onClick={() => setActiveTab("queue")}
             className={`px-4 py-2 rounded-xl transition-all flex items-center space-x-2 ${
-              activeTab === "queue" ? "bg-indigo-600 text-white shadow-md shadow-indigo-500/20 font-bold" : "text-slate-600 hover:text-slate-900"
+              activeTab === "queue" ? "bg-[#a855f7] text-white shadow-md shadow-purple-500/20 font-bold" : "text-slate-600 hover:text-slate-900"
             }`}
           >
             <Clock className="w-3.5 h-3.5" />
@@ -53,7 +53,7 @@ function SignatureLiveOperationsContent() {
           <button
             onClick={() => setActiveTab("callbacks")}
             className={`px-4 py-2 rounded-xl transition-all flex items-center space-x-2 ${
-              activeTab === "callbacks" ? "bg-indigo-600 text-white shadow-md shadow-indigo-500/20 font-bold" : "text-slate-600 hover:text-slate-900"
+              activeTab === "callbacks" ? "bg-[#a855f7] text-white shadow-md shadow-purple-500/20 font-bold" : "text-slate-600 hover:text-slate-900"
             }`}
           >
             <PhoneForwarded className="w-3.5 h-3.5" />
@@ -81,10 +81,10 @@ function SignatureLiveOperationsContent() {
               { phone: "+234 901 555 1887", guest: "Chief Emeka Okafor", intent: "Penthouse Deposit Link", duration: "04:32", status: "Escalating Handoff", action: "Manager Cell Notified via SMS" },
               { phone: "+234 705 888 2450", guest: "Mrs. Brenda Vance", intent: "Airport Shuttle & Spa FAQ", duration: "01:08", status: "Resolving FAQ", action: "Shuttle Schedule Dispatched" }
             ].map((call, i) => (
-              <div key={i} className="p-5 rounded-2xl bg-slate-50 border border-slate-200/80 space-y-3 hover:border-indigo-300 transition-all">
+              <div key={i} className="p-5 rounded-2xl bg-slate-50 border border-slate-200/80 space-y-3 hover:border-purple-300 transition-all">
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                   <div className="flex items-center space-x-3">
-                    <div className="w-10 h-10 rounded-2xl bg-indigo-600 text-white flex items-center justify-center font-bold text-xs shadow-sm">
+                    <div className="w-10 h-10 rounded-2xl bg-[#a855f7] text-white flex items-center justify-center font-bold text-xs shadow-sm">
                       <PhoneCall className="w-5 h-5" />
                     </div>
                     <div>
@@ -98,7 +98,7 @@ function SignatureLiveOperationsContent() {
                   </span>
                 </div>
 
-                <div className="pt-2 border-t border-slate-200/60 flex items-center justify-between text-xs text-indigo-700 font-semibold">
+                <div className="pt-2 border-t border-slate-200/60 flex items-center justify-between text-xs text-purple-700 font-semibold">
                   <span className="flex items-center space-x-1.5">
                     <CheckCircle2 className="w-4 h-4 text-emerald-600" />
                     <span>Action Payload: {call.action}</span>
@@ -133,7 +133,7 @@ function SignatureLiveOperationsContent() {
             ].map((item, i) => (
               <div key={i} className="p-4 rounded-2xl bg-slate-50 border border-slate-200/80 flex items-center justify-between">
                 <div className="flex items-center space-x-3">
-                  <span className="w-8 h-8 rounded-xl bg-indigo-100 text-indigo-700 font-mono font-black text-xs flex items-center justify-center">
+                  <span className="w-8 h-8 rounded-xl bg-purple-100 text-purple-700 font-mono font-black text-xs flex items-center justify-center">
                     #{item.pos}
                   </span>
                   <div>

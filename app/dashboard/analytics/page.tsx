@@ -54,7 +54,7 @@ function AnalyticsContent() {
           icon: "🌙",
           title: "After-Hours Front Desk Answering",
           badge: "342 Calls Solved",
-          badgeColor: "bg-indigo-50 text-indigo-700 border-indigo-200",
+          badgeColor: "bg-purple-50 text-purple-700 border-purple-200",
           description: "Answered calls after 9:00 PM when human front-desk staff were off duty, securing direct bookings without night staff overhead.",
           stat: "$41,200 Revenue Saved"
         },
@@ -115,7 +115,7 @@ function AnalyticsContent() {
           icon: "🌙",
           title: "After-Hours Front Desk Answering",
           badge: "298 Calls Solved",
-          badgeColor: "bg-indigo-50 text-indigo-700 border-indigo-200",
+          badgeColor: "bg-purple-50 text-purple-700 border-purple-200",
           description: "Handled late-night room inquiries and check-in assistance while front desk staff were unavailable.",
           stat: "$36,400 Revenue Saved"
         },
@@ -184,7 +184,7 @@ function AnalyticsContent() {
             <select
               value={selectedMonth}
               onChange={(e) => setSelectedMonth(e.target.value)}
-              className="bg-transparent text-xs font-bold text-indigo-700 focus:outline-none cursor-pointer"
+              className="bg-transparent text-xs font-bold text-purple-700 focus:outline-none cursor-pointer"
             >
               <option value="September 2026">September 2026 (Current)</option>
               <option value="August 2026">August 2026</option>
@@ -197,7 +197,7 @@ function AnalyticsContent() {
             <button
               onClick={() => setActiveTab("feedback")}
               className={`px-3 py-1.5 rounded-lg transition-all ${
-                activeTab === "feedback" ? "bg-indigo-600 text-white shadow-md shadow-indigo-500/20" : "text-slate-600 hover:text-slate-900"
+                activeTab === "feedback" ? "bg-[#a855f7] text-white shadow-md shadow-purple-500/20" : "text-slate-600 hover:text-slate-900"
               }`}
             >
               Monthly Solved Problems
@@ -242,7 +242,7 @@ function AnalyticsContent() {
 
             <div className="bg-white/90 backdrop-blur-xl rounded-3xl p-6 border border-slate-200/80 shadow-xl shadow-slate-200/40 space-y-2">
               <span className="text-xs font-semibold text-slate-500 uppercase tracking-wider block">Guest Satisfaction Score</span>
-              <p className="text-3xl font-black text-indigo-600 font-mono tracking-tight">{currentMonthData.satisfactionScore}</p>
+              <p className="text-3xl font-black text-[#a855f7] font-mono tracking-tight">{currentMonthData.satisfactionScore}</p>
               <span className="text-xs text-slate-500 font-bold">{currentMonthData.positiveSentiment} Positive Guest Sentiment</span>
             </div>
 
@@ -252,11 +252,11 @@ function AnalyticsContent() {
               <span className="text-xs text-emerald-600 font-bold">Front desk distraction eliminated</span>
             </div>
 
-            <div className="bg-gradient-to-br from-indigo-700 via-indigo-800 to-blue-800 rounded-3xl p-6 text-white shadow-xl shadow-indigo-600/25 space-y-2 relative overflow-hidden">
+            <div className="bg-gradient-to-br from-purple-700 via-purple-800 to-purple-900 rounded-3xl p-6 text-white shadow-xl shadow-purple-600/25 space-y-2 relative overflow-hidden">
               <div className="pointer-events-none absolute -right-12 -top-12 w-40 h-40 bg-white/10 rounded-full blur-xl" />
-              <span className="text-xs font-semibold text-indigo-200 uppercase tracking-wider block relative z-10">Direct Voice Revenue</span>
+              <span className="text-xs font-semibold text-purple-200 uppercase tracking-wider block relative z-10">Direct Voice Revenue</span>
               <p className="text-3xl font-black text-white font-mono tracking-tight relative z-10">{currentMonthData.revenueSecured}</p>
-              <span className="text-xs text-indigo-200 font-bold block relative z-10">Secured for {selectedMonth}</span>
+              <span className="text-xs text-purple-200 font-bold block relative z-10">Secured for {selectedMonth}</span>
             </div>
           </div>
 
@@ -269,7 +269,7 @@ function AnalyticsContent() {
               </div>
               <button
                 onClick={() => alert(`Downloading ${selectedMonth} Monthly Feedback & Impact Summary (PDF/CSV)...`)}
-                className="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs shadow-md shadow-indigo-500/20 transition-all flex items-center space-x-1.5"
+                className="px-4 py-2 rounded-xl bg-[#a855f7] hover:bg-[#9333ea] text-white font-bold text-xs shadow-md shadow-purple-500/20 transition-all flex items-center space-x-1.5"
               >
                 <span>Export Report (PDF)</span>
               </button>
@@ -279,7 +279,7 @@ function AnalyticsContent() {
               {currentMonthData.problemsSolved.map((item, idx) => (
                 <div
                   key={idx}
-                  className="bg-white/90 backdrop-blur-xl rounded-3xl border border-slate-200/80 p-6 shadow-xl shadow-slate-200/40 space-y-3 hover:shadow-2xl hover:border-indigo-300/80 transition-all duration-300 group"
+                  className="bg-white/90 backdrop-blur-xl rounded-3xl border border-slate-200/80 p-6 shadow-xl shadow-slate-200/40 space-y-3 hover:shadow-2xl hover:border-purple-300/80 transition-all duration-300 group"
                 >
                   <div className="flex items-center justify-between">
                     <div className="flex items-center space-x-3">
@@ -297,7 +297,7 @@ function AnalyticsContent() {
 
                   <div className="pt-3 border-t border-slate-100 flex items-center justify-between text-xs">
                     <span className="font-mono font-bold text-emerald-600">{item.stat}</span>
-                    <span className="text-[11px] font-bold text-indigo-600 group-hover:underline">View Transcript Logs →</span>
+                    <span className="text-[11px] font-bold text-[#a855f7] group-hover:underline">View Transcript Logs →</span>
                   </div>
                 </div>
               ))}
@@ -318,7 +318,7 @@ function AnalyticsContent() {
 
             <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
               {currentMonthData.guestFeedbackQuotes.map((q, i) => (
-                <div key={i} className="p-5 rounded-2xl bg-slate-50/80 border border-slate-200/70 space-y-3 hover:border-indigo-300/80 transition-colors flex flex-col justify-between">
+                <div key={i} className="p-5 rounded-2xl bg-slate-50/80 border border-slate-200/70 space-y-3 hover:border-purple-300/80 transition-colors flex flex-col justify-between">
                   <p className="text-xs italic text-slate-700 font-medium leading-relaxed">
                     &quot;{q.quote}&quot;
                   </p>
@@ -342,19 +342,19 @@ function AnalyticsContent() {
       {/* OVERVIEW TAB */}
       {activeTab === "overview" && (
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          <div className="bg-white/90 backdrop-blur-xl rounded-3xl border border-slate-200/80 p-6 space-y-3 shadow-xl shadow-slate-200/40 hover:shadow-2xl hover:border-indigo-300/80 transition-all duration-300">
+          <div className="bg-white/90 backdrop-blur-xl rounded-3xl border border-slate-200/80 p-6 space-y-3 shadow-xl shadow-slate-200/40 hover:shadow-2xl hover:border-purple-300/80 transition-all duration-300">
             <span className="text-xs font-semibold text-slate-500 uppercase tracking-wider">Total Calls Handled</span>
             <p className="text-3xl font-black text-slate-900 font-mono">{currentMonthData.totalCalls}</p>
             <p className="text-xs text-emerald-600 font-bold">+24.5% vs last month</p>
           </div>
 
-          <div className="bg-white/90 backdrop-blur-xl rounded-3xl border border-slate-200/80 p-6 space-y-3 shadow-xl shadow-slate-200/40 hover:shadow-2xl hover:border-indigo-300/80 transition-all duration-300">
+          <div className="bg-white/90 backdrop-blur-xl rounded-3xl border border-slate-200/80 p-6 space-y-3 shadow-xl shadow-slate-200/40 hover:shadow-2xl hover:border-purple-300/80 transition-all duration-300">
             <span className="text-xs font-semibold text-slate-500 uppercase tracking-wider">Direct Voice Revenue</span>
-            <p className="text-3xl font-black text-indigo-600 font-mono">{currentMonthData.revenueSecured}</p>
+            <p className="text-3xl font-black text-[#a855f7] font-mono">{currentMonthData.revenueSecured}</p>
             <p className="text-xs text-emerald-600 font-bold">From direct room reservations</p>
           </div>
 
-          <div className="bg-white/90 backdrop-blur-xl rounded-3xl border border-slate-200/80 p-6 space-y-3 shadow-xl shadow-slate-200/40 hover:shadow-2xl hover:border-indigo-300/80 transition-all duration-300">
+          <div className="bg-white/90 backdrop-blur-xl rounded-3xl border border-slate-200/80 p-6 space-y-3 shadow-xl shadow-slate-200/40 hover:shadow-2xl hover:border-purple-300/80 transition-all duration-300">
             <span className="text-xs font-semibold text-slate-500 uppercase tracking-wider">AI Automated Resolution</span>
             <p className="text-3xl font-black text-slate-900 font-mono">{currentMonthData.positiveSentiment}</p>
             <p className="text-xs text-slate-500">Zero human staff intervention</p>
@@ -372,7 +372,7 @@ function AnalyticsContent() {
               { type: "Penthouse & VIP Bookings", amount: "$14,500.00", count: "12 Reservations" },
               { type: "Dining & Tasting Menu Holds", amount: "$5,350.00", count: "12 Table Bookings" }
             ].map((item, i) => (
-              <div key={i} className="p-4 rounded-2xl bg-slate-50/80 border border-slate-200/70 flex items-center justify-between hover:border-indigo-300/80 transition-colors">
+              <div key={i} className="p-4 rounded-2xl bg-slate-50/80 border border-slate-200/70 flex items-center justify-between hover:border-purple-300/80 transition-colors">
                 <div>
                   <span className="font-bold text-slate-900 text-xs block">{item.type}</span>
                   <span className="text-[11px] text-slate-500">{item.count}</span>

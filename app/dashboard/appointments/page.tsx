@@ -25,7 +25,7 @@ export default function AppointmentsPage() {
                 <span className="font-bold text-slate-900 text-xs block">{item.service}</span>
                 <span className="text-[11px] text-slate-500">Guest: {item.guest} • Assigned to: {item.staff}</span>
               </div>
-              <span className="text-xs font-bold text-indigo-700 bg-indigo-50 border border-indigo-200 px-3 py-1 rounded-full">
+              <span className="text-xs font-bold text-purple-700 bg-purple-50 border border-purple-200 px-3 py-1 rounded-full">
                 {item.time}
               </span>
             </div>

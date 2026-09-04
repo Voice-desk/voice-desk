@@ -48,7 +48,7 @@ export default function VoicePreviewer() {
     <div className="bg-white rounded-3xl border border-slate-200/90 shadow-sm p-6 sm:p-8 space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-slate-100">
         <div className="flex items-center space-x-3">
-          <div className="w-10 h-10 rounded-2xl bg-indigo-50 text-indigo-600 flex items-center justify-center border border-indigo-100">
+          <div className="w-10 h-10 rounded-2xl bg-purple-50 text-[#a855f7] flex items-center justify-center border border-purple-100">
             <Mic className="w-5 h-5" />
           </div>
           <div>
@@ -67,7 +67,7 @@ export default function VoicePreviewer() {
               }}
               className={`px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all ${
                 activeVoice === v.id
-                  ? "bg-indigo-600 text-white shadow-sm"
+                  ? "bg-[#a855f7] text-white shadow-sm"
                   : "bg-slate-100 text-slate-700 hover:bg-slate-200"
               }`}
             >
@@ -81,7 +81,7 @@ export default function VoicePreviewer() {
       <div className="p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-4">
         <div className="flex items-center justify-between">
           <div>
-            <span className="text-[10px] font-bold uppercase tracking-wider text-indigo-600 bg-indigo-100 px-2.5 py-0.5 rounded">
+            <span className="text-[10px] font-bold uppercase tracking-wider text-[#a855f7] bg-purple-100 px-2.5 py-0.5 rounded">
               {selectedVoice.accent}
             </span>
             <h4 className="font-extrabold text-slate-900 text-sm mt-1">{selectedVoice.name} Voice Persona</h4>
@@ -89,7 +89,7 @@ export default function VoicePreviewer() {
 
           <button
             onClick={handleTogglePlay}
-            className="w-10 h-10 rounded-full bg-indigo-600 hover:bg-indigo-700 text-white flex items-center justify-center shadow-md transition-all hover:scale-105"
+            className="w-10 h-10 rounded-full bg-[#a855f7] hover:bg-[#9333ea] text-white flex items-center justify-center shadow-md transition-all hover:scale-105"
           >
             {isPlaying ? <Pause className="w-5 h-5" /> : <Play className="w-5 h-5 ml-0.5" />}
           </button>
@@ -105,7 +105,7 @@ export default function VoicePreviewer() {
             <div
               key={i}
               className={`w-1 rounded-full transition-all duration-300 ${
-                isPlaying ? "bg-gradient-to-t from-indigo-600 to-blue-500 animate-pulse" : "bg-slate-300"
+                isPlaying ? "bg-gradient-to-t from-[#a855f7] to-purple-400 animate-pulse" : "bg-slate-300"
               }`}
               style={{
                 height: isPlaying ? `${h}%` : "30%",

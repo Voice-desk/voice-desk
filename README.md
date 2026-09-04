@@ -25,7 +25,7 @@
 ### Main Application Routes
 
 #### 🌐 Public & Marketing Pages
-- `/` - Public Voice Desk AI Homepage
+- `/` - Public Voice Desk AI Homepage & Interactive AI Receptionist Showcase
 - `/about` - Corporate Mission & Hospitality Tech Overview
 - `/blog` - Hospitality Voice AI Insights & Product Updates
 - `/demo` - Live Interactive Voice Receptionist Demo
@@ -33,45 +33,54 @@
 - `/terms` - Terms of Service & SLA Agreements
 
 #### 🔑 Authentication & Onboarding
-- `/login` - Customer Sign In (Supabase Email/Password & Google SSO)
+- `/login` - Customer Sign In (Instant UI Bypass & Supabase Auth)
 - `/signup` - Business Registration & 30-Day Free Trial
 - `/forgot-password` - Account Security & Single-Use Password Recovery
 - `/onboarding` - 7-Step Hospitality AI Setup Wizard
 - `/auth/callback` - Supabase PKCE OAuth & Auth Callback Handler
 
-#### 🏨 Organization Dashboard (`/dashboard`)
+#### 🏨 Property Manager Dashboard (`/dashboard`)
 - `/dashboard` - Operations Command Center & Primary Metrics
-- `/dashboard/live` - Real-Time Incoming Calls, Queues & Callbacks
-- `/dashboard/analytics` - Monthly Feedback & Problems Solved Engine
-- `/dashboard/ai` - AI Persona Settings & Neural Audio Previewer
-- `/dashboard/receptionist` - Receptionist Prompt Tuning & Voice Studio
+- `/dashboard/live` - Real-Time Incoming Calls, Queues & Live Call Simulator
+- `/dashboard/analytics` - Monthly Performance Analytics & Problems Solved Engine
+- `/dashboard/ai` - AI Persona Settings & Neural Audio Voice Studio
+- `/dashboard/receptionist` - Receptionist Prompt Tuning & Custom Voice Studio
 - `/dashboard/knowledge` - Hotel FAQs, Knowledge Base & Policy Index
-- `/dashboard/reservations` - Direct Voice Room Bookings (Oracle Opera PMS)
+- `/dashboard/reservations` - Direct Voice Room & Table Bookings (Oracle Opera PMS)
+- `/dashboard/appointments` - Guest Appointments & Concierge Booking Calendar
 - `/dashboard/customers` - Guest CRM Directory & VIP Tier Management
 - `/dashboard/calls` - Audio Transcripts & Voice Recording Playback
 - `/dashboard/quality` - Call Sentiment Audits & AI Handoff Rates
 - `/dashboard/escalation` - Human Front-Desk Transfer & Escalation Rules
 - `/dashboard/outbound` - Automated Guest Outbound Voice Campaigns
+- `/dashboard/flows` - IVR & Conversational AI Call Flow Builder
+- `/dashboard/messaging` - SMS, WhatsApp & Omnichannel Guest Communications
+- `/dashboard/services` - Amenities, Dining & Guest Concierge Services
+- `/dashboard/locations` - Multi-Property Locations & Venue Management
+- `/dashboard/business-hours` - Property Operating Hours & Holiday Schedules
 - `/dashboard/billing` - Stripe Metered Plans, Invoices & Minute Usage
 - `/dashboard/integrations` - PMS (Opera, Cloudbeds, Mews) & SIP Gateways
 - `/dashboard/phone-numbers` - Active SIP Phone Lines & Telephony Routing
-- `/dashboard/settings` - Property Configuration & General Settings
+- `/dashboard/payments` - Guest Deposit Payments & Transaction Records
+- `/dashboard/roles` - Custom RBAC Permissions & Security Roles
 - `/dashboard/team` - Team Members & Role Access Control
 - `/dashboard/notifications` - Operational Alerts & Call Notifications
-- `/dashboard/payments` - Guest Deposit Payments & Transaction Records
+- `/dashboard/logs` - Raw System Logs & SIP Telephony Event Diagnostics
+- `/dashboard/system-status` - System Status, Service Uptime & Infrastructure Health
+- `/dashboard/settings` - Property Configuration & General Settings
 - `/dashboard/audit-logs` - Security Audit Logs & Access Records
 
 #### 🛡️ Super-Admin Governance Portal (`/admin`)
-- `/admin/login` - Executive Clearance Sign In (`admin@voicedesk.ai`)
+- `/admin/login` - Executive Clearance Sign In (`admin@voicedesk.ai` / Instant Bypass)
 - `/admin` - Platform Executive NOC Overview & Global Telemetry
 - `/admin/properties` - Tenant Overrides & 1-Click Console Impersonation
 - `/admin/users` - Global User Directory & Role Governance
-- `/admin/calls` - Cross-Tenant Voice Logs & Audio Playback
-- `/admin/knowledge` - Master Knowledge Index & Platform Policies
+- `/admin/calls` - Cross-Tenant Voice Logs & Global Audio Playback
+- `/admin/knowledge` - Master Knowledge Index & Platform Policy Injection
 - `/admin/network` - SIP Gateway Telemetry, Call Quality & Latency NOC
 - `/admin/billing` - Global Stripe MRR, Revenue & Metered Usage
 - `/admin/system` - System Credentials & Secret API Key Vault
-- `/admin/settings` - Master Settings, Dynamic Announcement Banners & Frontend CMS Control
+- `/admin/settings` - Master Brand Config, Announcement Banners & Footer/Legal CMS Control
 
 The homepage uses a remote Unsplash hospitality image for its animated hero background. An internet connection is required for that image and the Google Fonts used by the interface.
 

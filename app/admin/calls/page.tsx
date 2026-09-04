@@ -14,55 +14,55 @@ export default function MasterGlobalCallsPage() {
 
   return (
     <div className="space-y-8">
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-slate-800">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-slate-200">
         <div>
-          <h1 className="text-2xl font-extrabold text-white tracking-tight">Master Global Call Inspection &amp; Audio Transcripts</h1>
-          <p className="text-xs text-slate-400 mt-1">Real-time global call stream across all hospitality properties with audio playback and neural latency meters.</p>
+          <h1 className="text-2xl font-extrabold text-slate-900 tracking-tight">Master Global Call Inspection &amp; Audio Transcripts</h1>
+          <p className="text-xs text-slate-600 mt-1">Real-time global call stream across all hospitality properties with audio playback and neural latency meters.</p>
         </div>
 
-        <span className="text-xs font-mono font-bold text-emerald-400 bg-emerald-500/20 px-3.5 py-1.5 rounded-full border border-emerald-500/30 self-start sm:self-auto">
+        <span className="text-xs font-mono font-bold text-emerald-700 bg-emerald-50 px-3.5 py-1.5 rounded-full border border-emerald-200 self-start sm:self-auto shadow-xs">
           ● Global Stream Active (Avg: 280ms)
         </span>
       </div>
 
-      <div className="bg-slate-900 rounded-3xl border border-slate-800 p-6 sm:p-8 space-y-6 shadow-xl">
-        <div className="flex items-center justify-between pb-4 border-b border-slate-800">
-          <h2 className="text-base font-extrabold text-white">Global Voice Stream Records</h2>
-          <span className="text-xs font-mono text-slate-400">184,200 total voice logs</span>
+      <div className="bg-white rounded-3xl border border-slate-200/90 p-6 sm:p-8 space-y-6 shadow-xl shadow-slate-200/50">
+        <div className="flex items-center justify-between pb-4 border-b border-slate-100">
+          <h2 className="text-base font-extrabold text-slate-900">Global Voice Stream Records</h2>
+          <span className="text-xs font-mono text-slate-500 font-bold">184,200 total voice logs</span>
         </div>
 
         <div className="space-y-4">
           {globalCalls.map((c) => (
-            <div key={c.token} className="p-5 rounded-2xl bg-slate-950 border border-slate-800 space-y-3 hover:border-indigo-500/50 transition-all">
+            <div key={c.token} className="p-5 rounded-2xl bg-slate-50/80 border border-slate-200 space-y-3 hover:border-purple-300 transition-all shadow-xs">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                 <div className="flex items-center space-x-3.5">
-                  <div className="w-10 h-10 rounded-2xl bg-indigo-600 text-white flex items-center justify-center font-bold text-xs shadow-md">
+                  <div className="w-10 h-10 rounded-2xl bg-[#a855f7] text-white flex items-center justify-center font-bold text-xs shadow-md">
                     <Bot className="w-5 h-5" />
                   </div>
                   <div>
                     <div className="flex items-center space-x-2">
-                      <span className="font-extrabold text-white text-sm">{c.caller} ({c.phone})</span>
-                      <span className="text-[10px] font-mono text-indigo-400 bg-indigo-500/20 px-2 py-0.5 rounded">
+                      <span className="font-extrabold text-slate-900 text-sm">{c.caller} ({c.phone})</span>
+                      <span className="text-[10px] font-mono text-purple-700 bg-purple-100 px-2 py-0.5 rounded font-bold border border-purple-200">
                         {c.property}
                       </span>
                     </div>
-                    <span className="text-xs text-slate-400 font-medium">{c.summary} • Latency: <strong className="font-mono text-emerald-400">{c.latency}</strong></span>
+                    <span className="text-xs text-slate-600 font-medium">{c.summary} • Latency: <strong className="font-mono text-emerald-600 font-bold">{c.latency}</strong></span>
                   </div>
                 </div>
 
                 <div className="flex items-center space-x-4 self-start sm:self-auto">
-                  <span className="font-mono font-bold text-emerald-400 text-xs">{c.value}</span>
-                  <span className="text-xs font-extrabold px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
+                  <span className="font-mono font-extrabold text-emerald-600 text-sm">{c.value}</span>
+                  <span className="text-xs font-extrabold px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">
                     {c.status}
                   </span>
                 </div>
               </div>
 
-              <div className="pt-3 border-t border-slate-800/80 flex items-center justify-between text-xs text-slate-400">
-                <span className="font-mono">Call Reference ID: {c.token}</span>
+              <div className="pt-3 border-t border-slate-200/80 flex items-center justify-between text-xs text-slate-500">
+                <span className="font-mono font-medium">Call Reference ID: {c.token}</span>
                 <button
                   onClick={() => setActiveCallToken(activeCallToken === c.token ? null : c.token)}
-                  className="font-bold text-indigo-400 hover:text-white flex items-center space-x-1.5"
+                  className="font-bold text-[#a855f7] hover:text-purple-800 flex items-center space-x-1.5 transition-colors"
                 >
                   <Volume2 className="w-4 h-4" />
                   <span>{activeCallToken === c.token ? "Hide Audio Player" : "Inspect Audio Stream"}</span>
@@ -70,10 +70,10 @@ export default function MasterGlobalCallsPage() {
               </div>
 
               {activeCallToken === c.token && (
-                <div className="p-4 rounded-xl bg-slate-900 border border-indigo-500/30 space-y-2 animate-fadeIn">
-                  <span className="text-[10px] font-bold uppercase tracking-wider text-indigo-400 block">Neural Audio Stream Audio Transcript</span>
+                <div className="p-4 rounded-xl bg-slate-900 text-white border border-purple-400/30 space-y-2 animate-fadeIn shadow-lg">
+                  <span className="text-[10px] font-bold uppercase tracking-wider text-purple-300 block">Neural Audio Stream Audio Transcript</span>
                   <p className="text-xs text-slate-200 italic font-mono bg-slate-950 p-3 rounded-lg border border-slate-800">
-                    "[Receptionist Victoria]: Good afternoon! Thank you for calling {c.property}. I have confirmed your reservation for {c.summary}."
+                    &quot;[Receptionist Victoria]: Good afternoon! Thank you for calling {c.property}. I have confirmed your reservation for {c.summary}.&quot;
                   </p>
                 </div>
               )}

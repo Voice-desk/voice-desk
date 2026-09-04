@@ -65,13 +65,13 @@ export default function AIReceptionistConfigurationConsole() {
             onClick={handleAudioPlaybackTest}
             className="px-3.5 py-2 rounded-xl bg-slate-100 border border-slate-200 hover:bg-slate-200 text-slate-800 text-xs font-semibold flex items-center space-x-2 transition-colors"
           >
-            {isPlayingAudio ? <Pause className="w-4 h-4 text-indigo-600 animate-pulse" /> : <Play className="w-4 h-4 text-indigo-600" />}
+            {isPlayingAudio ? <Pause className="w-4 h-4 text-[#a855f7] animate-pulse" /> : <Play className="w-4 h-4 text-[#a855f7]" />}
             <span>{isPlayingAudio ? "Synthesizing Speech..." : "Test Voice Audio"}</span>
           </button>
 
           <button
             onClick={handleSubmitVoicePipeline}
-            className="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold shadow-md shadow-indigo-500/20 flex items-center space-x-2 transition-all"
+            className="px-4 py-2 rounded-xl bg-[#a855f7] hover:bg-[#9333ea] text-white text-xs font-bold shadow-md shadow-purple-500/20 flex items-center space-x-2 transition-all"
           >
             <Save className="w-4 h-4" />
             <span>Deploy Voice Model</span>
@@ -93,7 +93,7 @@ export default function AIReceptionistConfigurationConsole() {
         {/* SECTION 1 */}
         <section className="bg-white/90 backdrop-blur-xl rounded-3xl p-6 sm:p-8 border border-slate-200/80 shadow-xl shadow-slate-200/40 space-y-6">
           <div className="flex items-center space-x-3 pb-4 border-b border-slate-100">
-            <div className="w-10 h-10 rounded-2xl bg-indigo-50 text-indigo-600 flex items-center justify-center">
+            <div className="w-10 h-10 rounded-2xl bg-purple-50 text-[#a855f7] flex items-center justify-center">
               <Sparkles className="w-5 h-5" />
             </div>
             <div>
@@ -127,13 +127,13 @@ export default function AIReceptionistConfigurationConsole() {
                   onClick={() => setPersonaTone(tone.id as any)}
                   className={`p-4 rounded-2xl border text-left transition-all ${
                     personaTone === tone.id
-                      ? "border-indigo-600 bg-indigo-50/60 ring-2 ring-indigo-500/20"
+                      ? "border-[#a855f7] bg-purple-50/60 ring-2 ring-[#a855f7]/20"
                       : "border-slate-200 bg-slate-50 hover:bg-slate-100"
                   }`}
                 >
                   <div className="flex items-center justify-between">
                     <span className="font-bold text-xs text-slate-900">{tone.id}</span>
-                    {personaTone === tone.id && <CheckCircle2 className="w-4 h-4 text-indigo-600" />}
+                    {personaTone === tone.id && <CheckCircle2 className="w-4 h-4 text-[#a855f7]" />}
                   </div>
                   <p className="text-xs text-slate-600 mt-2">{tone.desc}</p>
                 </button>
@@ -150,7 +150,7 @@ export default function AIReceptionistConfigurationConsole() {
                 type="text"
                 value={botName}
                 onChange={(e) => setBotName(e.target.value)}
-                className="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-xs font-semibold text-slate-900 bg-slate-50 focus:bg-white focus:outline-none focus:ring-1 focus:ring-indigo-600"
+                className="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-xs font-semibold text-slate-900 bg-slate-50 focus:bg-white focus:outline-none focus:ring-1 focus:ring-[#a855f7]"
                 required
               />
             </div>
@@ -165,7 +165,7 @@ export default function AIReceptionistConfigurationConsole() {
                 max="100"
                 value={interruptionTolerance}
                 onChange={(e) => setInterruptionTolerance(Number(e.target.value))}
-                className="w-full h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-indigo-600 mt-3"
+                className="w-full h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-[#a855f7] mt-3"
               />
             </div>
           </div>
@@ -178,7 +178,7 @@ export default function AIReceptionistConfigurationConsole() {
               rows={3}
               value={greetingText}
               onChange={(e) => setGreetingText(e.target.value)}
-              className="w-full p-4 rounded-2xl border border-slate-200 text-xs text-slate-900 bg-slate-50 focus:bg-white focus:outline-none focus:ring-1 focus:ring-indigo-600 leading-relaxed"
+              className="w-full p-4 rounded-2xl border border-slate-200 text-xs text-slate-900 bg-slate-50 focus:bg-white focus:outline-none focus:ring-1 focus:ring-[#a855f7] leading-relaxed"
               required
             />
           </div>
@@ -187,7 +187,7 @@ export default function AIReceptionistConfigurationConsole() {
         {/* SECTION 2 */}
         <section className="bg-white/90 backdrop-blur-xl rounded-3xl p-6 sm:p-8 border border-slate-200/80 shadow-xl shadow-slate-200/40 space-y-6">
           <div className="flex items-center space-x-3 pb-4 border-b border-slate-100">
-            <div className="w-10 h-10 rounded-2xl bg-indigo-50 text-indigo-600 flex items-center justify-center">
+            <div className="w-10 h-10 rounded-2xl bg-purple-50 text-[#a855f7] flex items-center justify-center">
               <Globe className="w-5 h-5" />
             </div>
             <div>
@@ -257,7 +257,7 @@ export default function AIReceptionistConfigurationConsole() {
                 onChange={(e) => setNoiseSuppression(e.target.checked)}
                 className="sr-only peer"
               />
-              <div className="w-11 h-6 bg-slate-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-indigo-600" />
+              <div className="w-11 h-6 bg-slate-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-[#a855f7]" />
             </label>
           </div>
         </section>
@@ -265,7 +265,7 @@ export default function AIReceptionistConfigurationConsole() {
         {/* SECTION 3 */}
         <section className="bg-white/90 backdrop-blur-xl rounded-3xl p-6 sm:p-8 border border-slate-200/80 shadow-xl shadow-slate-200/40 space-y-6">
           <div className="flex items-center space-x-3 pb-4 border-b border-slate-100">
-            <div className="w-10 h-10 rounded-2xl bg-indigo-50 text-indigo-600 flex items-center justify-center">
+            <div className="w-10 h-10 rounded-2xl bg-purple-50 text-[#a855f7] flex items-center justify-center">
               <ShieldAlert className="w-5 h-5" />
             </div>
             <div>
@@ -282,7 +282,7 @@ export default function AIReceptionistConfigurationConsole() {
               rows={5}
               value={systemGuardrails}
               onChange={(e) => setSystemGuardrails(e.target.value)}
-              className="w-full p-4 rounded-2xl border border-slate-200 font-mono text-xs text-slate-900 leading-relaxed bg-slate-50 focus:bg-white focus:outline-none focus:ring-1 focus:ring-indigo-600"
+              className="w-full p-4 rounded-2xl border border-slate-200 font-mono text-xs text-slate-900 leading-relaxed bg-slate-50 focus:bg-white focus:outline-none focus:ring-1 focus:ring-[#a855f7]"
               required
             />
           </div>
@@ -291,7 +291,7 @@ export default function AIReceptionistConfigurationConsole() {
         {/* SECTION 4 */}
         <section className="bg-white/90 backdrop-blur-xl rounded-3xl p-6 sm:p-8 border border-slate-200/80 shadow-xl shadow-slate-200/40 space-y-6">
           <div className="flex items-center space-x-3 pb-4 border-b border-slate-100">
-            <div className="w-10 h-10 rounded-2xl bg-indigo-50 text-indigo-600 flex items-center justify-center">
+            <div className="w-10 h-10 rounded-2xl bg-purple-50 text-[#a855f7] flex items-center justify-center">
               <Volume2 className="w-5 h-5" />
             </div>
             <div>
@@ -337,7 +337,7 @@ export default function AIReceptionistConfigurationConsole() {
         <div className="flex items-center justify-end">
           <button
             type="submit"
-            className="px-8 py-4 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm shadow-lg shadow-indigo-500/25 flex items-center space-x-3 transition-all"
+            className="px-8 py-4 rounded-xl bg-[#a855f7] hover:bg-[#9333ea] text-white font-bold text-sm shadow-lg shadow-purple-500/25 flex items-center space-x-3 transition-all"
           >
             <Save className="w-5 h-5" />
             <span>Deploy Voice Pipeline Config</span>

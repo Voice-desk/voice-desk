@@ -31,7 +31,7 @@ export default function EscalationRulesPage() {
 
         <button
           onClick={handleSave}
-          className="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs shadow-md shadow-indigo-500/20 flex items-center space-x-1.5"
+          className="px-4 py-2 rounded-xl bg-[#a855f7] hover:bg-[#9333ea] text-white font-bold text-xs shadow-md shadow-purple-500/20 flex items-center space-x-1.5"
         >
           <Save className="w-4 h-4" />
           <span>Save Escalation Rules</span>
@@ -49,7 +49,7 @@ export default function EscalationRulesPage() {
         {/* Handoff Numbers */}
         <div className="bg-white rounded-2xl border border-slate-200/80 p-6 space-y-4 shadow-xs">
           <h2 className="text-sm font-extrabold text-slate-900 flex items-center space-x-2">
-            <Phone className="w-4 h-4 text-indigo-600" />
+            <Phone className="w-4 h-4 text-[#a855f7]" />
             <span>Human Transfer Lines</span>
           </h2>
 
@@ -90,7 +90,7 @@ export default function EscalationRulesPage() {
                 type="checkbox"
                 checked={rules.transferOnNegativeSentiment}
                 onChange={(e) => setRules({ ...rules, transferOnNegativeSentiment: e.target.checked })}
-                className="w-4 h-4 text-indigo-600 rounded"
+                className="w-4 h-4 text-[#a855f7] rounded"
               />
             </label>
 
@@ -113,7 +113,7 @@ export default function EscalationRulesPage() {
                 type="checkbox"
                 checked={rules.transferOnCustomEventQuote}
                 onChange={(e) => setRules({ ...rules, transferOnCustomEventQuote: e.target.checked })}
-                className="w-4 h-4 text-indigo-600 rounded"
+                className="w-4 h-4 text-[#a855f7] rounded"
               />
             </label>
           </div>

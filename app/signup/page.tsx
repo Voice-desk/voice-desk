@@ -84,16 +84,16 @@ export default function SignupPage() {
   };
 
   return (
-    <div className="auth-page flex min-h-screen bg-slate-50 font-sans text-slate-900 selection:bg-indigo-500 selection:text-white">
+    <div className="auth-page flex min-h-screen bg-slate-50 font-sans text-slate-900 selection:bg-[#a855f7] selection:text-white">
       {/* Left Sidebar Pane (Desktop) */}
-      <div className="hidden lg:flex lg:w-1/2 flex-col justify-between bg-gradient-to-br from-indigo-700 via-indigo-600 to-blue-700 border-r border-indigo-500/30 p-12 text-white relative overflow-hidden">
+      <div className="hidden lg:flex lg:w-1/2 flex-col justify-between bg-gradient-to-br from-purple-700 via-[#a855f7] to-blue-700 border-r border-[#a855f7]/30 p-12 text-white relative overflow-hidden">
         {/* Subtle Background Glow Decorative Pattern */}
         <div className="absolute -top-32 -left-32 w-96 h-96 bg-white/10 rounded-full blur-3xl pointer-events-none" />
         <div className="absolute -bottom-32 -right-32 w-96 h-96 bg-blue-500/20 rounded-full blur-3xl pointer-events-none" />
 
         <div className="relative z-10">
           <a href="/" className="flex items-center gap-3">
-            <div className="flex size-10 items-center justify-center rounded-xl bg-white text-indigo-600 shadow-lg shadow-indigo-900/20 font-bold">
+            <div className="flex size-10 items-center justify-center rounded-xl bg-white text-[#a855f7] shadow-lg shadow-purple-900/20 font-bold">
               <PhoneCall className="size-5" />
             </div>
             <span className="text-xl font-extrabold tracking-tight text-white">
@@ -107,7 +107,7 @@ export default function SignupPage() {
             <h1 className="text-4xl font-extrabold leading-tight tracking-tight text-white">
               Join thousands of businesses automating hospitality.
             </h1>
-            <p className="text-indigo-100 text-base leading-relaxed">
+            <p className="text-purple-100 text-base leading-relaxed">
               Create your free account and have your AI receptionist live in under 10 minutes.
             </p>
           </div>
@@ -117,7 +117,7 @@ export default function SignupPage() {
               <div className="mt-1 p-1 rounded-md bg-white/10 text-white border border-white/20 shrink-0">
                 <Phone className="size-4" />
               </div>
-              <span className="text-sm font-medium text-indigo-50">
+              <span className="text-sm font-medium text-purple-50">
                 Set up in minutes — no technical skills needed
               </span>
             </li>
@@ -125,7 +125,7 @@ export default function SignupPage() {
               <div className="mt-1 p-1 rounded-md bg-white/10 text-white border border-white/20 shrink-0">
                 <CalendarCheck className="size-4" />
               </div>
-              <span className="text-sm font-medium text-indigo-50">
+              <span className="text-sm font-medium text-purple-50">
                 Automate bookings, FAQs &amp; guest requests
               </span>
             </li>
@@ -133,7 +133,7 @@ export default function SignupPage() {
               <div className="mt-1 p-1 rounded-md bg-white/10 text-white border border-white/20 shrink-0">
                 <Headphones className="size-4" />
               </div>
-              <span className="text-sm font-medium text-indigo-50">
+              <span className="text-sm font-medium text-purple-50">
                 Deliver 5-star hospitality at scale
               </span>
             </li>
@@ -141,14 +141,14 @@ export default function SignupPage() {
               <div className="mt-1 p-1 rounded-md bg-white/10 text-white border border-white/20 shrink-0">
                 <BarChart3 className="size-4" />
               </div>
-              <span className="text-sm font-medium text-indigo-50">
+              <span className="text-sm font-medium text-purple-50">
                 Track performance with real-time dashboards
               </span>
             </li>
           </ul>
         </div>
 
-        <p className="text-xs text-indigo-200 relative z-10">
+        <p className="text-xs text-purple-200 relative z-10">
           © {new Date().getFullYear()} {SYSTEM_BRAND_CONFIG.name}. All rights reserved.
         </p>
       </div>
@@ -159,7 +159,7 @@ export default function SignupPage() {
           {/* Mobile Header Brand */}
           <div className="flex items-center justify-between lg:hidden mb-2">
             <a href="/" className="flex items-center gap-2.5">
-              <div className="flex size-9 items-center justify-center rounded-xl bg-indigo-600 text-white shadow-md">
+              <div className="flex size-9 items-center justify-center rounded-xl bg-[#a855f7] text-white shadow-md">
                 <PhoneCall className="size-5" />
               </div>
               <span className="text-lg font-bold tracking-tight text-slate-900">
@@ -171,7 +171,7 @@ export default function SignupPage() {
           <div>
             <a
               href="/"
-              className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-500 hover:text-indigo-600 transition-colors mb-4"
+              className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-500 hover:text-[#a855f7] transition-colors mb-4"
             >
               <ArrowLeft className="size-4" />
               Back to website
@@ -224,7 +224,7 @@ export default function SignupPage() {
                   value={businessName}
                   onChange={(e) => setBusinessName(e.target.value)}
                   placeholder="Acme Hotels"
-                  className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-sm text-slate-900 placeholder-slate-400 focus:border-indigo-600 focus:bg-white focus:outline-none focus:ring-1 focus:ring-indigo-600 transition-colors"
+                  className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-sm text-slate-900 placeholder-slate-400 focus:border-[#a855f7] focus:bg-white focus:outline-none focus:ring-1 focus:ring-[#a855f7] transition-colors"
                 />
               </div>
               <div className="space-y-1">
@@ -238,7 +238,7 @@ export default function SignupPage() {
                   value={fullName}
                   onChange={(e) => setFullName(e.target.value)}
                   placeholder="Jane Smith"
-                  className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-sm text-slate-900 placeholder-slate-400 focus:border-indigo-600 focus:bg-white focus:outline-none focus:ring-1 focus:ring-indigo-600 transition-colors"
+                  className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-sm text-slate-900 placeholder-slate-400 focus:border-[#a855f7] focus:bg-white focus:outline-none focus:ring-1 focus:ring-[#a855f7] transition-colors"
                 />
               </div>
             </div>
@@ -254,7 +254,7 @@ export default function SignupPage() {
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="jane@acmehotels.com"
-                className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-sm text-slate-900 placeholder-slate-400 focus:border-indigo-600 focus:bg-white focus:outline-none focus:ring-1 focus:ring-indigo-600 transition-colors"
+                className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-sm text-slate-900 placeholder-slate-400 focus:border-[#a855f7] focus:bg-white focus:outline-none focus:ring-1 focus:ring-[#a855f7] transition-colors"
               />
             </div>
 
@@ -271,7 +271,7 @@ export default function SignupPage() {
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   placeholder="Min. 8 characters"
-                  className="w-full rounded-xl border border-slate-200 bg-slate-50 pl-3 pr-10 py-2 text-sm text-slate-900 placeholder-slate-400 focus:border-indigo-600 focus:bg-white focus:outline-none focus:ring-1 focus:ring-indigo-600 transition-colors"
+                  className="w-full rounded-xl border border-slate-200 bg-slate-50 pl-3 pr-10 py-2 text-sm text-slate-900 placeholder-slate-400 focus:border-[#a855f7] focus:bg-white focus:outline-none focus:ring-1 focus:ring-[#a855f7] transition-colors"
                 />
                 <button
                   type="button"
@@ -299,7 +299,7 @@ export default function SignupPage() {
                   value={phone}
                   onChange={(e) => setPhone(e.target.value)}
                   placeholder="+1 (555) 000-0000"
-                  className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-sm text-slate-900 placeholder-slate-400 focus:border-indigo-600 focus:bg-white focus:outline-none focus:ring-1 focus:ring-indigo-600 transition-colors"
+                  className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-sm text-slate-900 placeholder-slate-400 focus:border-[#a855f7] focus:bg-white focus:outline-none focus:ring-1 focus:ring-[#a855f7] transition-colors"
                 />
               </div>
 
@@ -312,7 +312,7 @@ export default function SignupPage() {
                     id="role"
                     value={role}
                     onChange={(e) => setRole(e.target.value)}
-                    className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-sm text-slate-900 focus:border-indigo-600 focus:bg-white focus:outline-none focus:ring-1 focus:ring-indigo-600 transition-colors appearance-none pr-8 cursor-pointer"
+                    className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-sm text-slate-900 focus:border-[#a855f7] focus:bg-white focus:outline-none focus:ring-1 focus:ring-[#a855f7] transition-colors appearance-none pr-8 cursor-pointer"
                   >
                     <option value="owner">Owner / GM</option>
                     <option value="manager">Operations Manager</option>
@@ -332,15 +332,15 @@ export default function SignupPage() {
                 required
                 checked={agreedTos}
                 onChange={(e) => setAgreedTos(e.target.checked)}
-                className="mt-0.5 size-4 rounded border-slate-300 text-indigo-600 focus:ring-indigo-500"
+                className="mt-0.5 size-4 rounded border-slate-300 text-[#a855f7] focus:ring-[#a855f7]"
               />
               <label htmlFor="tos" className="text-xs text-slate-600 select-none cursor-pointer leading-snug">
                 I agree to the{" "}
-                <a href="/terms" className="font-bold text-indigo-600 hover:underline">
+                <a href="/terms" className="font-bold text-[#a855f7] hover:underline">
                   Terms of Service
                 </a>{" "}
                 and{" "}
-                <a href="/privacy" className="font-bold text-indigo-600 hover:underline">
+                <a href="/privacy" className="font-bold text-[#a855f7] hover:underline">
                   Privacy Policy
                 </a>
               </label>
@@ -349,7 +349,7 @@ export default function SignupPage() {
             <button
               type="submit"
               disabled={loading}
-              className="w-full h-11 rounded-xl bg-indigo-600 hover:bg-indigo-700 disabled:opacity-70 text-white text-sm font-bold transition-all shadow-md shadow-indigo-500/25 flex items-center justify-center gap-2"
+              className="w-full h-11 rounded-xl bg-[#a855f7] hover:bg-purple-700 disabled:opacity-70 text-white text-sm font-bold transition-all shadow-md shadow-purple-500/25 flex items-center justify-center gap-2"
             >
               {loading ? <Loader2 className="w-4 h-4 animate-spin" /> : "Create business account"}
             </button>
@@ -402,7 +402,7 @@ export default function SignupPage() {
           {/* Sign In Link */}
           <p className="text-center text-xs text-slate-500">
             Already have an account?{" "}
-            <a href="/login" className="font-bold text-indigo-600 hover:underline transition-colors">
+            <a href="/login" className="font-bold text-[#a855f7] hover:underline transition-colors">
               Sign in
             </a>
           </p>

@@ -45,12 +45,12 @@ export default function ForgotPasswordPage() {
   };
 
   return (
-    <div className="auth-page flex min-h-screen font-sans selection:bg-indigo-500 selection:text-white">
+    <div className="auth-page flex min-h-screen font-sans selection:bg-[#a855f7] selection:text-white">
       {/* Left Sidebar Pane (Desktop) */}
-      <div className="hidden lg:flex lg:w-1/2 flex-col justify-between border-r border-indigo-500/30 p-12 text-white relative overflow-hidden">
+      <div className="hidden lg:flex lg:w-1/2 flex-col justify-between border-r border-[#a855f7]/30 p-12 text-white relative overflow-hidden">
         <div className="relative z-10">
           <a href="/" className="flex items-center gap-3">
-            <div className="flex size-10 items-center justify-center rounded-xl bg-white text-indigo-600 shadow-lg shadow-indigo-900/20 font-bold">
+            <div className="flex size-10 items-center justify-center rounded-xl bg-white text-[#a855f7] shadow-lg shadow-purple-900/20 font-bold">
               <PhoneCall className="size-5" />
             </div>
             <span className="text-xl font-extrabold tracking-tight text-white">
@@ -61,7 +61,7 @@ export default function ForgotPasswordPage() {
 
         <div className="space-y-8 relative z-10 my-auto py-12">
           <div className="space-y-4 max-w-md">
-            <div className="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-white/10 border border-white/20 text-xs font-bold text-indigo-200">
+            <div className="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-white/10 border border-white/20 text-xs font-bold text-purple-200">
               <KeyRound className="w-3.5 h-3.5" />
               <span>Account Recovery</span>
             </div>
@@ -69,7 +69,7 @@ export default function ForgotPasswordPage() {
             <h1 className="text-4xl font-extrabold leading-tight tracking-tight text-white">
               Secure Access &amp; Password Recovery.
             </h1>
-            <p className="text-indigo-100 text-base leading-relaxed">
+            <p className="text-purple-100 text-base leading-relaxed">
               Request a single-use password reset link to regain instant access to your AI receptionist console.
             </p>
           </div>
@@ -79,7 +79,7 @@ export default function ForgotPasswordPage() {
               <div className="mt-1 p-1 rounded-md bg-white/10 text-white border border-white/20 shrink-0">
                 <Lock className="size-4" />
               </div>
-              <span className="text-sm font-medium text-indigo-50">
+              <span className="text-sm font-medium text-purple-50">
                 256-bit encrypted single-use security token
               </span>
             </li>
@@ -87,7 +87,7 @@ export default function ForgotPasswordPage() {
               <div className="mt-1 p-1 rounded-md bg-white/10 text-white border border-white/20 shrink-0">
                 <Clock className="size-4" />
               </div>
-              <span className="text-sm font-medium text-indigo-50">
+              <span className="text-sm font-medium text-purple-50">
                 Instant delivery to your verified work email
               </span>
             </li>
@@ -95,14 +95,14 @@ export default function ForgotPasswordPage() {
               <div className="mt-1 p-1 rounded-md bg-white/10 text-white border border-white/20 shrink-0">
                 <ShieldCheck className="size-4" />
               </div>
-              <span className="text-sm font-medium text-indigo-50">
+              <span className="text-sm font-medium text-purple-50">
                 SOC 2 Type II compliant security protocols
               </span>
             </li>
           </ul>
         </div>
 
-        <p className="text-xs text-indigo-200 relative z-10">
+        <p className="text-xs text-purple-200 relative z-10">
           © {new Date().getFullYear()} {SYSTEM_BRAND_CONFIG.name}. All rights reserved.
         </p>
       </div>
@@ -113,7 +113,7 @@ export default function ForgotPasswordPage() {
           {/* Mobile Header Brand */}
           <div className="flex items-center justify-between lg:hidden mb-2">
             <a href="/" className="flex items-center gap-2.5">
-              <div className="flex size-9 items-center justify-center rounded-xl bg-indigo-600 text-white shadow-md">
+              <div className="flex size-9 items-center justify-center rounded-xl bg-[#a855f7] text-white shadow-md">
                 <PhoneCall className="size-5" />
               </div>
               <span className="text-lg font-bold tracking-tight text-white">
@@ -125,7 +125,7 @@ export default function ForgotPasswordPage() {
           <div>
             <a
               href="/login"
-              className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-400 hover:text-indigo-400 transition-colors mb-4"
+              className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-400 hover:text-purple-400 transition-colors mb-4"
             >
               <ArrowLeft className="size-4" />
               Back to Login
@@ -151,7 +151,7 @@ export default function ForgotPasswordPage() {
               <div className="pt-4">
                 <a
                   href="/login"
-                  className="w-full h-11 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs flex items-center justify-center text-center shadow-md shadow-indigo-500/25 transition-all"
+                  className="w-full h-11 rounded-xl bg-[#a855f7] hover:bg-purple-700 text-white font-bold text-xs flex items-center justify-center text-center shadow-md shadow-purple-500/25 transition-all"
                 >
                   Return to Sign in
                 </a>
@@ -182,7 +182,7 @@ export default function ForgotPasswordPage() {
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
                       placeholder="admin@grandazurehotel.com"
-                      className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-700 bg-slate-900/60 text-sm text-white placeholder-slate-500 focus:border-indigo-500 focus:outline-none focus:ring-1 focus:ring-indigo-500 transition-colors"
+                      className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-700 bg-slate-900/60 text-sm text-white placeholder-slate-500 focus:border-[#a855f7] focus:outline-none focus:ring-1 focus:ring-[#a855f7] transition-colors"
                     />
                   </div>
                 </div>
@@ -190,7 +190,7 @@ export default function ForgotPasswordPage() {
                 <button
                   type="submit"
                   disabled={loading}
-                  className="w-full h-11 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm shadow-md shadow-indigo-500/25 flex items-center justify-center space-x-2 transition-all disabled:opacity-70"
+                  className="w-full h-11 rounded-xl bg-[#a855f7] hover:bg-purple-700 text-white font-bold text-sm shadow-md shadow-purple-500/25 flex items-center justify-center space-x-2 transition-all disabled:opacity-70"
                 >
                   {loading ? (
                     <Loader2 className="w-4 h-4 animate-spin" />

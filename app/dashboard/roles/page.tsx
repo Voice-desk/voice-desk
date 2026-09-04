@@ -20,7 +20,7 @@ export default function RolesPermissionsPage() {
           { role: "Auditor / Read-Only", scope: "Analytics & Reports", permissions: "Read-only access to call transcripts and financial summary reports." }
         ].map((r, i) => (
           <div key={i} className="bg-white rounded-2xl border border-slate-200/80 p-6 space-y-3 shadow-xs">
-            <span className="text-[10px] font-bold uppercase tracking-wider text-indigo-600 bg-indigo-50 px-2.5 py-0.5 rounded">
+            <span className="text-[10px] font-bold uppercase tracking-wider text-[#a855f7] bg-purple-50 px-2.5 py-0.5 rounded">
               {r.scope}
             </span>
             <h3 className="font-extrabold text-slate-900 text-base">{r.role}</h3>

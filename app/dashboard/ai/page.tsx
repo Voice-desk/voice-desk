@@ -26,7 +26,7 @@ function SignatureAIContent() {
       {/* Top Header */}
       <div className="bg-white/90 backdrop-blur-xl rounded-3xl p-6 sm:p-8 border border-slate-200/80 shadow-xl shadow-slate-200/40 flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
-          <div className="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-indigo-50 border border-indigo-200 text-indigo-700 text-xs font-bold mb-2">
+          <div className="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-purple-50 border border-purple-200 text-purple-700 text-xs font-bold mb-2">
             <BrainCircuit className="w-3.5 h-3.5" />
             <span>Neural Speech &amp; Voice Console</span>
           </div>
@@ -39,7 +39,7 @@ function SignatureAIContent() {
           <button
             onClick={() => setActiveTab("persona")}
             className={`px-4 py-2 rounded-xl transition-all flex items-center space-x-2 ${
-              activeTab === "persona" ? "bg-indigo-600 text-white shadow-md shadow-indigo-500/20 font-bold" : "text-slate-600 hover:text-slate-900"
+              activeTab === "persona" ? "bg-[#a855f7] text-white shadow-md shadow-purple-500/20 font-bold" : "text-slate-600 hover:text-slate-900"
             }`}
           >
             <BrainCircuit className="w-3.5 h-3.5" />
@@ -49,7 +49,7 @@ function SignatureAIContent() {
           <button
             onClick={() => setActiveTab("voice")}
             className={`px-4 py-2 rounded-xl transition-all flex items-center space-x-2 ${
-              activeTab === "voice" ? "bg-indigo-600 text-white shadow-md shadow-indigo-500/20 font-bold" : "text-slate-600 hover:text-slate-900"
+              activeTab === "voice" ? "bg-[#a855f7] text-white shadow-md shadow-purple-500/20 font-bold" : "text-slate-600 hover:text-slate-900"
             }`}
           >
             <Mic className="w-3.5 h-3.5" />
@@ -59,7 +59,7 @@ function SignatureAIContent() {
           <button
             onClick={() => setActiveTab("tools")}
             className={`px-4 py-2 rounded-xl transition-all flex items-center space-x-2 ${
-              activeTab === "tools" ? "bg-indigo-600 text-white shadow-md shadow-indigo-500/20 font-bold" : "text-slate-600 hover:text-slate-900"
+              activeTab === "tools" ? "bg-[#a855f7] text-white shadow-md shadow-purple-500/20 font-bold" : "text-slate-600 hover:text-slate-900"
             }`}
           >
             <ShieldCheck className="w-3.5 h-3.5" />
@@ -85,7 +85,7 @@ function SignatureAIContent() {
             </div>
             <button
               onClick={handleSave}
-              className="px-4 py-2 rounded-xl bg-indigo-600 text-white font-bold text-xs flex items-center space-x-2 shadow-sm"
+              className="px-4 py-2 rounded-xl bg-[#a855f7] text-white font-bold text-xs flex items-center space-x-2 shadow-sm"
             >
               <Save className="w-4 h-4" />
               <span>Save Changes</span>
@@ -100,7 +100,7 @@ function SignatureAIContent() {
               <textarea
                 rows={3}
                 defaultValue="Good afternoon! Thank you for calling Grand Meridian Resort & Spa. My name is Victoria, your virtual receptionist. How may I assist your stay today?"
-                className="w-full p-4 rounded-2xl border border-slate-200 text-xs text-slate-900 focus:ring-1 focus:ring-indigo-600 bg-slate-50 font-medium"
+                className="w-full p-4 rounded-2xl border border-slate-200 text-xs text-slate-900 focus:ring-1 focus:ring-[#a855f7] bg-slate-50 font-medium"
               />
             </div>
           </div>
@@ -120,7 +120,7 @@ function SignatureAIContent() {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div className="p-5 rounded-2xl bg-slate-50 border border-slate-200/80 space-y-2">
               <span className="text-xs font-bold text-slate-900 block">Primary Speech Model</span>
-              <p className="text-xs text-indigo-600 font-mono font-bold">ElevenLabs Multilingual v2 Neural Speech</p>
+              <p className="text-xs text-[#a855f7] font-mono font-bold">ElevenLabs Multilingual v2 Neural Speech</p>
               <p className="text-[11px] text-slate-500">Sub-300ms latency, zero robotic pauses.</p>
             </div>
             <div className="p-5 rounded-2xl bg-slate-50 border border-slate-200/80 space-y-2">

@@ -31,7 +31,7 @@ export default function SignatureReservationsPage() {
           <p className="text-xs sm:text-sm text-slate-500 mt-1">Direct voice reservations locked into property management systems with SMS deposit receipts.</p>
         </div>
 
-        <button className="px-4 py-2.5 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs shadow-md shadow-indigo-500/20 flex items-center space-x-2 self-start sm:self-auto hover:scale-[1.02] active:scale-[0.98] transition-all">
+        <button className="px-4 py-2.5 rounded-2xl bg-[#a855f7] hover:bg-[#9333ea] text-white font-bold text-xs shadow-md shadow-purple-500/20 flex items-center space-x-2 self-start sm:self-auto hover:scale-[1.02] active:scale-[0.98] transition-all">
           <Plus className="w-4 h-4" />
           <span>New Manual Reservation</span>
         </button>
@@ -46,7 +46,7 @@ export default function SignatureReservationsPage() {
               placeholder="Search by reservation ID, guest, suite..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full pl-9 pr-4 py-2 rounded-xl border border-slate-200 text-xs text-slate-900 bg-slate-50 focus:bg-white focus:outline-none focus:ring-1 focus:ring-indigo-600 font-medium"
+              className="w-full pl-9 pr-4 py-2 rounded-xl border border-slate-200 text-xs text-slate-900 bg-slate-50 focus:bg-white focus:outline-none focus:ring-1 focus:ring-[#a855f7] font-medium"
             />
           </div>
 
@@ -68,7 +68,7 @@ export default function SignatureReservationsPage() {
             <tbody className="divide-y divide-slate-100">
               {filtered.map((r, i) => (
                 <tr key={i} className="hover:bg-slate-50/70 transition-colors">
-                  <td className="py-4 px-3 font-mono font-bold text-indigo-600">{r.id}</td>
+                  <td className="py-4 px-3 font-mono font-bold text-[#a855f7]">{r.id}</td>
                   <td className="py-4 px-3">
                     <span className="font-bold text-slate-900 block">{r.guest}</span>
                     <span className="text-[11px] text-slate-400 font-mono">{r.phone}</span>

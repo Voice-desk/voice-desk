@@ -54,30 +54,57 @@ export interface SystemBrandConfig {
   };
   pricingPlans: PricingPlan[];
   contactSupport: string;
+  company: {
+    contactEmail: string;
+    supportPhone: string;
+    officeAddress: string;
+    description: string;
+  };
+  legal: {
+    copyrightNotice: string;
+    privacyPolicyUrl: string;
+    termsOfServiceUrl: string;
+    soc2Status: string;
+    pciDssStatus: string;
+  };
 }
 
 export const SYSTEM_BRAND_CONFIG: SystemBrandConfig = {
   name: "Voice Desk AI",
   tagline: "24/7 Virtual Receptionist — Never Miss a Guest Call, Reservation or Booking",
   currency: "$",
+  contactSupport: "support@voicedesk.ai",
+  company: {
+    contactEmail: "support@voicedesk.ai",
+    supportPhone: "+1 (888) 400-8942",
+    officeAddress: "Miami, FL · London, UK · Lagos, NG",
+    description: "The 24/7 AI voice receptionist and digital concierge for hospitality."
+  },
+  legal: {
+    copyrightNotice: "© 2026 Voice Desk AI. All rights reserved.",
+    privacyPolicyUrl: "/privacy",
+    termsOfServiceUrl: "/terms",
+    soc2Status: "SOC 2 Type II Certified",
+    pciDssStatus: "PCI DSS Vault Compliant"
+  },
   colors: {
     bgMain: "bg-slate-50/50",
     bgCard: "bg-white",
     bgSubtle: "bg-slate-100/80",
     bgDark: "bg-[#0F172A]",
     bgDarkCard: "bg-[#1E293B]",
-    heroGradient: "bg-gradient-to-br from-indigo-50/90 via-white to-purple-50/70",
-    cardGradient: "bg-gradient-to-br from-white via-indigo-50/20 to-purple-50/30",
+    heroGradient: "bg-gradient-to-br from-purple-50/90 via-white to-purple-100/70",
+    cardGradient: "bg-gradient-to-br from-white via-purple-50/20 to-purple-100/30",
     textPrimary: "text-slate-900",
     textSecondary: "text-slate-600",
     textMuted: "text-slate-400",
     textInverse: "text-white",
-    accentPrimary: "bg-indigo-600",
-    accentPrimaryHover: "hover:bg-indigo-700",
-    accentText: "text-indigo-600",
-    accentBorder: "border-indigo-600",
-    accentLightBg: "bg-indigo-50",
-    gradientText: "bg-gradient-to-r from-indigo-600 via-blue-600 to-violet-600 bg-clip-text text-transparent",
+    accentPrimary: "bg-[#a855f7]",
+    accentPrimaryHover: "hover:bg-[#9333ea]",
+    accentText: "text-[#a855f7]",
+    accentBorder: "border-[#a855f7]",
+    accentLightBg: "bg-purple-50",
+    gradientText: "bg-gradient-to-r from-[#a855f7] via-purple-600 to-violet-600 bg-clip-text text-transparent",
     success: "bg-emerald-500",
     successText: "text-emerald-600",
     successBorder: "border-emerald-500",
@@ -88,8 +115,8 @@ export const SYSTEM_BRAND_CONFIG: SystemBrandConfig = {
     danger: "bg-rose-500",
     dangerText: "text-rose-600",
     borderSubtle: "border-slate-200/80",
-    borderFocus: "focus:border-indigo-600",
-    ringFocus: "focus:ring-indigo-600"
+    borderFocus: "focus:border-[#a855f7]",
+    ringFocus: "focus:ring-[#a855f7]"
   },
   typography: {
     fontFamily: "font-sans",
@@ -152,7 +179,6 @@ export const SYSTEM_BRAND_CONFIG: SystemBrandConfig = {
       ],
       cta: "Contact Enterprise Team"
     }
-  ],
-  contactSupport: "support@voicedesk.ai"
+  ]
 };
 

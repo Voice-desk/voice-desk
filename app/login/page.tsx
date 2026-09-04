@@ -70,16 +70,16 @@ export default function LoginPage() {
   };
 
   return (
-    <div className="auth-page flex min-h-screen bg-slate-50 font-sans text-slate-900 selection:bg-indigo-500 selection:text-white">
+    <div className="auth-page flex min-h-screen bg-slate-50 font-sans text-slate-900 selection:bg-[#a855f7] selection:text-white">
       {/* Left Sidebar Pane (Desktop) */}
-      <div className="hidden lg:flex lg:w-1/2 flex-col justify-between bg-gradient-to-br from-indigo-700 via-indigo-600 to-blue-700 border-r border-indigo-500/30 p-12 text-white relative overflow-hidden">
+      <div className="hidden lg:flex lg:w-1/2 flex-col justify-between bg-gradient-to-br from-purple-700 via-[#a855f7] to-blue-700 border-r border-[#a855f7]/30 p-12 text-white relative overflow-hidden">
         {/* Subtle Background Decorative Pattern */}
         <div className="absolute -top-32 -left-32 w-96 h-96 bg-white/10 rounded-full blur-3xl pointer-events-none" />
         <div className="absolute -bottom-32 -right-32 w-96 h-96 bg-blue-500/20 rounded-full blur-3xl pointer-events-none" />
 
         <div className="relative z-10">
           <a href="/" className="flex items-center gap-3">
-            <div className="flex size-10 items-center justify-center rounded-xl bg-white text-indigo-600 shadow-lg shadow-indigo-900/20 font-bold">
+            <div className="flex size-10 items-center justify-center rounded-xl bg-white text-[#a855f7] shadow-lg shadow-purple-900/20 font-bold">
               <PhoneCall className="size-5" />
             </div>
             <span className="text-xl font-extrabold tracking-tight text-white">
@@ -93,7 +93,7 @@ export default function LoginPage() {
             <h1 className="text-4xl font-extrabold leading-tight tracking-tight text-white">
               Your 24/7 AI receptionist that never sleeps.
             </h1>
-            <p className="text-indigo-100 text-base leading-relaxed">
+            <p className="text-purple-100 text-base leading-relaxed">
               Handle calls, book reservations, answer FAQs, and delight guests — all automatically.
             </p>
           </div>
@@ -103,7 +103,7 @@ export default function LoginPage() {
               <div className="mt-1 p-1 rounded-md bg-white/10 text-white border border-white/20 shrink-0">
                 <Phone className="size-4" />
               </div>
-              <span className="text-sm font-medium text-indigo-50">
+              <span className="text-sm font-medium text-purple-50">
                 24/7 AI call handling — never miss a booking
               </span>
             </li>
@@ -111,7 +111,7 @@ export default function LoginPage() {
               <div className="mt-1 p-1 rounded-md bg-white/10 text-white border border-white/20 shrink-0">
                 <CalendarCheck className="size-4" />
               </div>
-              <span className="text-sm font-medium text-indigo-50">
+              <span className="text-sm font-medium text-purple-50">
                 Instant appointment &amp; reservation scheduling
               </span>
             </li>
@@ -119,7 +119,7 @@ export default function LoginPage() {
               <div className="mt-1 p-1 rounded-md bg-white/10 text-white border border-white/20 shrink-0">
                 <Headphones className="size-4" />
               </div>
-              <span className="text-sm font-medium text-indigo-50">
+              <span className="text-sm font-medium text-purple-50">
                 Multilingual support for every guest
               </span>
             </li>
@@ -127,14 +127,14 @@ export default function LoginPage() {
               <div className="mt-1 p-1 rounded-md bg-white/10 text-white border border-white/20 shrink-0">
                 <BarChart3 className="size-4" />
               </div>
-              <span className="text-sm font-medium text-indigo-50">
+              <span className="text-sm font-medium text-purple-50">
                 Real-time analytics &amp; call insights
               </span>
             </li>
           </ul>
         </div>
 
-        <p className="text-xs text-indigo-200 relative z-10">
+        <p className="text-xs text-purple-200 relative z-10">
           © {new Date().getFullYear()} {SYSTEM_BRAND_CONFIG.name}. All rights reserved.
         </p>
       </div>
@@ -145,7 +145,7 @@ export default function LoginPage() {
           {/* Mobile Header Brand */}
           <div className="flex items-center justify-between lg:hidden mb-2">
             <a href="/" className="flex items-center gap-2.5">
-              <div className="flex size-9 items-center justify-center rounded-xl bg-indigo-600 text-white shadow-md">
+              <div className="flex size-9 items-center justify-center rounded-xl bg-[#a855f7] text-white shadow-md">
                 <PhoneCall className="size-5" />
               </div>
               <span className="text-lg font-bold tracking-tight text-slate-900">
@@ -157,7 +157,7 @@ export default function LoginPage() {
           <div>
             <a
               href="/"
-              className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-500 hover:text-indigo-600 transition-colors mb-4"
+              className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-500 hover:text-[#a855f7] transition-colors mb-4"
             >
               <ArrowLeft className="size-4" />
               Back to website
@@ -209,7 +209,7 @@ export default function LoginPage() {
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="you@company.com"
-                className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm text-slate-900 placeholder-slate-400 focus:border-indigo-600 focus:bg-white focus:outline-none focus:ring-1 focus:ring-indigo-600 transition-colors"
+                className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm text-slate-900 placeholder-slate-400 focus:border-[#a855f7] focus:bg-white focus:outline-none focus:ring-1 focus:ring-[#a855f7] transition-colors"
               />
             </div>
 
@@ -220,7 +220,7 @@ export default function LoginPage() {
                 </label>
                 <a
                   href="/forgot-password"
-                  className="text-xs font-semibold text-indigo-600 hover:underline transition-colors"
+                  className="text-xs font-semibold text-[#a855f7] hover:underline transition-colors"
                 >
                   Forgot password?
                 </a>
@@ -233,7 +233,7 @@ export default function LoginPage() {
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   placeholder="••••••••"
-                  className="w-full rounded-xl border border-slate-200 bg-slate-50 pl-3.5 pr-10 py-2.5 text-sm text-slate-900 placeholder-slate-400 focus:border-indigo-600 focus:bg-white focus:outline-none focus:ring-1 focus:ring-indigo-600 transition-colors"
+                  className="w-full rounded-xl border border-slate-200 bg-slate-50 pl-3.5 pr-10 py-2.5 text-sm text-slate-900 placeholder-slate-400 focus:border-[#a855f7] focus:bg-white focus:outline-none focus:ring-1 focus:ring-[#a855f7] transition-colors"
                 />
                 <button
                   type="button"
@@ -256,7 +256,7 @@ export default function LoginPage() {
                 type="checkbox"
                 checked={remember}
                 onChange={(e) => setRemember(e.target.checked)}
-                className="size-4 rounded border-slate-300 text-indigo-600 focus:ring-indigo-500"
+                className="size-4 rounded border-slate-300 text-[#a855f7] focus:ring-[#a855f7]"
               />
               <label htmlFor="remember" className="text-xs font-medium text-slate-600 select-none cursor-pointer">
                 Remember me
@@ -266,7 +266,7 @@ export default function LoginPage() {
             <button
               type="submit"
               disabled={loading}
-              className="w-full h-11 rounded-xl bg-indigo-600 hover:bg-indigo-700 disabled:opacity-70 text-white text-sm font-bold transition-all shadow-md shadow-indigo-500/25 flex items-center justify-center gap-2"
+              className="w-full h-11 rounded-xl bg-[#a855f7] hover:bg-purple-700 disabled:opacity-70 text-white text-sm font-bold transition-all shadow-md shadow-purple-500/25 flex items-center justify-center gap-2"
             >
               {loading ? <Loader2 className="w-4 h-4 animate-spin" /> : "Sign in"}
             </button>
@@ -319,7 +319,7 @@ export default function LoginPage() {
           {/* Sign Up Link */}
           <p className="text-center text-xs text-slate-500">
             Don&apos;t have an account?{" "}
-            <a href="/signup" className="font-bold text-indigo-600 hover:underline transition-colors">
+            <a href="/signup" className="font-bold text-[#a855f7] hover:underline transition-colors">
               Create one
             </a>
           </p>

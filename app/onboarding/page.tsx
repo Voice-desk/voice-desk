@@ -90,11 +90,11 @@ export default function SelfServeOnboardingWizard() {
   };
 
   return (
-    <div className="min-h-screen bg-slate-50 text-slate-900 font-sans flex flex-col justify-between selection:bg-indigo-600 selection:text-white">
+    <div className="min-h-screen bg-slate-50 text-slate-900 font-sans flex flex-col justify-between selection:bg-[#a855f7] selection:text-white">
       {/* Top Header */}
       <header className="bg-white border-b border-slate-200/80 px-4 sm:px-8 py-4 flex items-center justify-between sticky top-0 z-30 shadow-xs">
         <a href="/" className="flex items-center space-x-2.5">
-          <div className="w-8 h-8 rounded-xl bg-gradient-to-tr from-indigo-600 to-blue-600 text-white flex items-center justify-center shadow-md">
+          <div className="w-8 h-8 rounded-xl bg-gradient-to-tr from-[#a855f7] to-purple-700 text-white flex items-center justify-center shadow-md">
             <PhoneCall className="w-4 h-4" />
           </div>
           <span className="text-base font-extrabold text-slate-900 tracking-tight">
@@ -106,7 +106,7 @@ export default function SelfServeOnboardingWizard() {
           <span>Step {currentStep} of 7</span>
           <div className="w-32 h-2 bg-slate-200 rounded-full overflow-hidden">
             <div
-              className="h-full bg-indigo-600 rounded-full transition-all duration-300"
+              className="h-full bg-[#a855f7] rounded-full transition-all duration-300"
               style={{ width: `${(currentStep / 7) * 100}%` }}
             />
           </div>
@@ -121,7 +121,7 @@ export default function SelfServeOnboardingWizard() {
           {currentStep === 1 && (
             <div className="space-y-6 animate-fadeIn">
               <div className="space-y-2 border-b border-slate-100 pb-4">
-                <span className="text-xs font-bold uppercase tracking-wider text-indigo-600 bg-indigo-50 px-3 py-1 rounded-full border border-indigo-200">
+                <span className="text-xs font-bold uppercase tracking-wider text-[#a855f7] bg-purple-50 px-3 py-1 rounded-full border border-purple-200">
                   Step 1 of 7 · Account &amp; Organization
                 </span>
                 <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-900">Create Your Hospitality Account</h1>
@@ -137,7 +137,7 @@ export default function SelfServeOnboardingWizard() {
                     type="text"
                     value={orgData.companyName}
                     onChange={(e) => setOrgData({ ...orgData, companyName: e.target.value })}
-                    className="w-full px-4 py-3 rounded-xl border border-slate-200 font-semibold text-slate-900 bg-slate-50 focus:bg-white focus:ring-1 focus:ring-indigo-600 focus:outline-none"
+                    className="w-full px-4 py-3 rounded-xl border border-slate-200 font-semibold text-slate-900 bg-slate-50 focus:bg-white focus:ring-1 focus:ring-[#a855f7] focus:outline-none"
                     required
                   />
                 </div>
@@ -151,7 +151,7 @@ export default function SelfServeOnboardingWizard() {
                       type="text"
                       value={orgData.country}
                       onChange={(e) => setOrgData({ ...orgData, country: e.target.value })}
-                      className="w-full px-4 py-3 rounded-xl border border-slate-200 font-semibold text-slate-900 bg-slate-50 focus:bg-white focus:ring-1 focus:ring-indigo-600 focus:outline-none"
+                      className="w-full px-4 py-3 rounded-xl border border-slate-200 font-semibold text-slate-900 bg-slate-50 focus:bg-white focus:ring-1 focus:ring-[#a855f7] focus:outline-none"
                       required
                     />
                   </div>
@@ -163,7 +163,7 @@ export default function SelfServeOnboardingWizard() {
                     <select
                       value={orgData.role}
                       onChange={(e) => setOrgData({ ...orgData, role: e.target.value })}
-                      className="w-full px-4 py-3 rounded-xl border border-slate-200 font-semibold text-slate-900 bg-slate-50 focus:bg-white focus:ring-1 focus:ring-indigo-600 focus:outline-none"
+                      className="w-full px-4 py-3 rounded-xl border border-slate-200 font-semibold text-slate-900 bg-slate-50 focus:bg-white focus:ring-1 focus:ring-[#a855f7] focus:outline-none"
                     >
                       <option value="Owner / Operations Lead">Owner / Operations Lead</option>
                       <option value="General Manager">General Manager</option>
@@ -180,7 +180,7 @@ export default function SelfServeOnboardingWizard() {
           {currentStep === 2 && (
             <div className="space-y-6 animate-fadeIn">
               <div className="space-y-2 border-b border-slate-100 pb-4">
-                <span className="text-xs font-bold uppercase tracking-wider text-indigo-600 bg-indigo-50 px-3 py-1 rounded-full border border-indigo-200">
+                <span className="text-xs font-bold uppercase tracking-wider text-[#a855f7] bg-purple-50 px-3 py-1 rounded-full border border-purple-200">
                   Step 2 of 7 · Property Profile
                 </span>
                 <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-900">Set Up Your First Property</h1>
@@ -196,7 +196,7 @@ export default function SelfServeOnboardingWizard() {
                     type="text"
                     value={propertyData.propertyName}
                     onChange={(e) => setPropertyData({ ...propertyData, propertyName: e.target.value })}
-                    className="w-full px-4 py-3 rounded-xl border border-slate-200 font-semibold text-slate-900 bg-slate-50 focus:bg-white focus:ring-1 focus:ring-indigo-600 focus:outline-none"
+                    className="w-full px-4 py-3 rounded-xl border border-slate-200 font-semibold text-slate-900 bg-slate-50 focus:bg-white focus:ring-1 focus:ring-[#a855f7] focus:outline-none"
                     required
                   />
                 </div>
@@ -236,7 +236,7 @@ export default function SelfServeOnboardingWizard() {
           {currentStep === 3 && (
             <div className="space-y-6 animate-fadeIn">
               <div className="space-y-2 border-b border-slate-100 pb-4">
-                <span className="text-xs font-bold uppercase tracking-wider text-indigo-600 bg-indigo-50 px-3 py-1 rounded-full border border-indigo-200">
+                <span className="text-xs font-bold uppercase tracking-wider text-[#a855f7] bg-purple-50 px-3 py-1 rounded-full border border-purple-200">
                   Step 3 of 7 · Phone Line Selection
                 </span>
                 <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-900">Provision Your 24/7 Voice Line</h1>
@@ -248,16 +248,16 @@ export default function SelfServeOnboardingWizard() {
                   onClick={() => setTelephonyChoice("new")}
                   className={`p-6 rounded-2xl border-2 cursor-pointer transition-all space-y-3 ${
                     telephonyChoice === "new"
-                      ? "border-indigo-600 bg-indigo-50/50 shadow-md"
+                      ? "border-[#a855f7] bg-purple-50/50 shadow-md"
                       : "border-slate-200 bg-white hover:bg-slate-50"
                   }`}
                 >
-                  <div className="w-10 h-10 rounded-xl bg-indigo-600 text-white flex items-center justify-center font-bold">
+                  <div className="w-10 h-10 rounded-xl bg-[#a855f7] text-white flex items-center justify-center font-bold">
                     <Phone className="w-5 h-5" />
                   </div>
                   <h3 className="font-extrabold text-slate-900 text-base">Provision New Dedicated Line</h3>
                   <p className="text-xs text-slate-600">Get an instant toll-free or local virtual number configured for sub-300ms neural audio response.</p>
-                  <div className="pt-2 font-mono font-bold text-xs text-indigo-700 bg-white p-2.5 rounded-lg border border-indigo-200">
+                  <div className="pt-2 font-mono font-bold text-xs text-purple-700 bg-white p-2.5 rounded-lg border border-purple-200">
                     Assigned: {provisionedNumber}
                   </div>
                 </div>
@@ -266,7 +266,7 @@ export default function SelfServeOnboardingWizard() {
                   onClick={() => setTelephonyChoice("twilio")}
                   className={`p-6 rounded-2xl border-2 cursor-pointer transition-all space-y-3 ${
                     telephonyChoice === "twilio"
-                      ? "border-indigo-600 bg-indigo-50/50 shadow-md"
+                      ? "border-[#a855f7] bg-purple-50/50 shadow-md"
                       : "border-slate-200 bg-white hover:bg-slate-50"
                   }`}
                 >
@@ -284,7 +284,7 @@ export default function SelfServeOnboardingWizard() {
           {currentStep === 4 && (
             <div className="space-y-6 animate-fadeIn">
               <div className="space-y-2 border-b border-slate-100 pb-4">
-                <span className="text-xs font-bold uppercase tracking-wider text-indigo-600 bg-indigo-50 px-3 py-1 rounded-full border border-indigo-200">
+                <span className="text-xs font-bold uppercase tracking-wider text-[#a855f7] bg-purple-50 px-3 py-1 rounded-full border border-purple-200">
                   Step 4 of 7 · PMS &amp; Calendar Integration
                 </span>
                 <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-900">Connect Reservation Systems</h1>
@@ -305,17 +305,17 @@ export default function SelfServeOnboardingWizard() {
                       onClick={() => togglePMS(item.id)}
                       className={`p-5 rounded-2xl border cursor-pointer transition-all flex items-center justify-between ${
                         isSelected
-                          ? "border-indigo-600 bg-indigo-50/60 shadow-xs"
+                          ? "border-[#a855f7] bg-purple-50/60 shadow-xs"
                           : "border-slate-200 bg-white hover:bg-slate-50"
                       }`}
                     >
                       <div>
-                        <span className="text-[10px] font-bold uppercase tracking-wider text-indigo-600 block mb-0.5">
+                        <span className="text-[10px] font-bold uppercase tracking-wider text-[#a855f7] block mb-0.5">
                           {item.category}
                         </span>
                         <h4 className="font-extrabold text-slate-900 text-sm">{item.name}</h4>
                       </div>
-                      <div className={`w-6 h-6 rounded-full flex items-center justify-center ${isSelected ? "bg-indigo-600 text-white" : "border border-slate-300"}`}>
+                      <div className={`w-6 h-6 rounded-full flex items-center justify-center ${isSelected ? "bg-[#a855f7] text-white" : "border border-slate-300"}`}>
                         {isSelected && <Check className="w-3.5 h-3.5" />}
                       </div>
                     </div>
@@ -329,7 +329,7 @@ export default function SelfServeOnboardingWizard() {
           {currentStep === 5 && (
             <div className="space-y-6 animate-fadeIn">
               <div className="space-y-2 border-b border-slate-100 pb-4">
-                <span className="text-xs font-bold uppercase tracking-wider text-indigo-600 bg-indigo-50 px-3 py-1 rounded-full border border-indigo-200">
+                <span className="text-xs font-bold uppercase tracking-wider text-[#a855f7] bg-purple-50 px-3 py-1 rounded-full border border-purple-200">
                   Step 5 of 7 · Knowledge Base &amp; Policies
                 </span>
                 <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-900">Define Property House Rules</h1>
@@ -385,7 +385,7 @@ export default function SelfServeOnboardingWizard() {
           {currentStep === 6 && (
             <div className="space-y-6 animate-fadeIn">
               <div className="space-y-2 border-b border-slate-100 pb-4">
-                <span className="text-xs font-bold uppercase tracking-wider text-indigo-600 bg-indigo-50 px-3 py-1 rounded-full border border-indigo-200">
+                <span className="text-xs font-bold uppercase tracking-wider text-[#a855f7] bg-purple-50 px-3 py-1 rounded-full border border-purple-200">
                   Step 6 of 7 · AI Voice &amp; Escalation Handoff
                 </span>
                 <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-900">Configure Voice Persona</h1>
@@ -447,13 +447,13 @@ export default function SelfServeOnboardingWizard() {
               <div className="p-6 rounded-2xl bg-slate-50 border border-slate-200 max-w-md mx-auto space-y-4">
                 <div className="flex items-center justify-between text-xs font-bold">
                   <span className="text-slate-700 uppercase tracking-wider">Test Call Verification</span>
-                  <span className="text-indigo-600 font-mono">Line: {provisionedNumber}</span>
+                  <span className="text-[#a855f7] font-mono">Line: {provisionedNumber}</span>
                 </div>
 
                 {testCallStatus === "idle" && (
                   <button
                     onClick={simulateTestCall}
-                    className="w-full py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs shadow-md shadow-indigo-500/20 flex items-center justify-center space-x-2"
+                    className="w-full py-3 rounded-xl bg-[#a855f7] hover:bg-[#9333ea] text-white font-bold text-xs shadow-md shadow-purple-500/20 flex items-center justify-center space-x-2"
                   >
                     <Play className="w-4 h-4" />
                     <span>Initiate Test Audio Call</span>
@@ -461,7 +461,7 @@ export default function SelfServeOnboardingWizard() {
                 )}
 
                 {testCallStatus === "calling" && (
-                  <div className="py-4 text-xs text-indigo-700 font-bold animate-pulse flex items-center justify-center space-x-2">
+                  <div className="py-4 text-xs text-purple-700 font-bold animate-pulse flex items-center justify-center space-x-2">
                     <Radio className="w-4 h-4" />
                     <span>Connecting to Neural Voice Gateway...</span>
                   </div>
@@ -491,7 +491,7 @@ export default function SelfServeOnboardingWizard() {
 
             <button
               onClick={handleNextStep}
-              className="px-8 py-3 rounded-xl bg-gradient-to-r from-indigo-600 via-blue-600 to-indigo-700 hover:from-indigo-700 hover:to-blue-800 text-white font-bold text-xs shadow-lg shadow-indigo-500/25 flex items-center space-x-2 transition-all hover:scale-[1.02]"
+              className="px-8 py-3 rounded-xl bg-gradient-to-r from-[#a855f7] via-purple-600 to-violet-700 hover:from-purple-700 hover:to-violet-800 text-white font-bold text-xs shadow-lg shadow-purple-500/25 flex items-center space-x-2 transition-all hover:scale-[1.02]"
             >
               <span>{currentStep === 7 ? "Launch Operations Console →" : "Continue to Next Step"}</span>
               {currentStep < 7 && <ArrowRight className="w-4 h-4" />}

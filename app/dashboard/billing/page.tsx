@@ -32,15 +32,15 @@ export default function EnhancedBillingPage() {
         <div className="space-y-2">
           <div className="flex justify-between text-xs font-bold">
             <span className="text-slate-700">Monthly Call Minutes Meter</span>
-            <span className="text-indigo-600 font-mono">742 / 1,500 min (49.4%)</span>
+            <span className="text-[#a855f7] font-mono">742 / 1,500 min (49.4%)</span>
           </div>
           <div className="w-full h-3 bg-slate-100 rounded-full overflow-hidden">
-            <div className="h-full bg-gradient-to-r from-indigo-600 to-blue-500 rounded-full" style={{ width: "49.4%" }} />
+            <div className="h-full bg-gradient-to-r from-[#a855f7] to-blue-500 rounded-full" style={{ width: "49.4%" }} />
           </div>
           <p className="text-[11px] text-slate-400">758 minutes remaining in current billing cycle (resets Oct 1, 2026).</p>
         </div>
 
-        <div className="p-4 rounded-2xl bg-indigo-50/70 border border-indigo-100 text-xs space-y-1">
+        <div className="p-4 rounded-2xl bg-purple-50/70 border border-purple-100 text-xs space-y-1">
           <span className="font-bold text-slate-900 block">Overage Meter Protection</span>
           <p className="text-slate-600">Overage rate beyond 1,500 min is <strong>$0.08 / min</strong>. Zero surprise shutoffs.</p>
         </div>
@@ -60,12 +60,12 @@ export default function EnhancedBillingPage() {
               onClick={() => setSelectedPlan(plan.id as any)}
               className={`rounded-2xl p-6 border-2 cursor-pointer transition-all flex flex-col justify-between space-y-4 relative ${
                 selectedPlan === plan.id
-                  ? "border-indigo-600 bg-white shadow-xl ring-2 ring-indigo-500/20"
+                  ? "border-[#a855f7] bg-white shadow-xl ring-2 ring-[#a855f7]/20"
                   : "border-slate-200 bg-white hover:bg-slate-50"
               }`}
             >
               {plan.popular && (
-                <span className="absolute -top-3 left-6 rounded-full bg-indigo-600 px-3 py-0.5 text-[10px] font-bold text-white uppercase tracking-wider">
+                <span className="absolute -top-3 left-6 rounded-full bg-[#a855f7] px-3 py-0.5 text-[10px] font-bold text-white uppercase tracking-wider">
                   Current Active Plan
                 </span>
               )}
@@ -74,11 +74,11 @@ export default function EnhancedBillingPage() {
                 <p className="text-2xl font-black text-slate-900 mt-2 font-mono">{plan.price}</p>
                 <ul className="mt-4 space-y-2 text-xs text-slate-600 font-medium">
                   <li className="flex items-center space-x-2">
-                    <Check className="w-4 h-4 text-indigo-600" />
+                    <Check className="w-4 h-4 text-[#a855f7]" />
                     <span>{plan.minutes}</span>
                   </li>
                   <li className="flex items-center space-x-2">
-                    <Check className="w-4 h-4 text-indigo-600" />
+                    <Check className="w-4 h-4 text-[#a855f7]" />
                     <span>{plan.lines}</span>
                   </li>
                 </ul>
@@ -86,7 +86,7 @@ export default function EnhancedBillingPage() {
               <button
                 className={`w-full py-2.5 rounded-xl font-bold text-xs transition-all ${
                   selectedPlan === plan.id
-                    ? "bg-indigo-600 text-white shadow-md shadow-indigo-500/20"
+                    ? "bg-[#a855f7] text-white shadow-md shadow-purple-500/20"
                     : "bg-slate-100 text-slate-700 hover:bg-slate-200"
                 }`}
               >
@@ -102,7 +102,7 @@ export default function EnhancedBillingPage() {
         {/* Payment Card Vault */}
         <div className="bg-white rounded-2xl border border-slate-200/80 p-6 space-y-4 shadow-xs">
           <h3 className="text-sm font-extrabold text-slate-900 flex items-center space-x-2">
-            <CreditCard className="w-4 h-4 text-indigo-600" />
+            <CreditCard className="w-4 h-4 text-[#a855f7]" />
             <span>Stripe Payment Method</span>
           </h3>
 
@@ -134,7 +134,7 @@ export default function EnhancedBillingPage() {
                 </div>
                 <div className="flex items-center space-x-3">
                   <span className="font-mono font-bold text-slate-900">{inv.amt}</span>
-                  <button className="p-1 text-slate-400 hover:text-indigo-600" title="Download PDF">
+                  <button className="p-1 text-slate-400 hover:text-[#a855f7]" title="Download PDF">
                     <Download className="w-4 h-4" />
                   </button>
                 </div>
