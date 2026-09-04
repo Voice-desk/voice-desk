@@ -14,12 +14,12 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className="scroll-smooth">
+    <html lang="en" className="scroll-smooth" suppressHydrationWarning>
       <head>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
       </head>
-      <body className="font-sans bg-slate-50 text-slate-900 antialiased selection:bg-indigo-600 selection:text-white">
+      <body className="font-sans bg-slate-50 text-slate-900 antialiased selection:bg-[#a855f7] selection:text-white" suppressHydrationWarning>
         <PageLoader />
         {children}
         <ScrollToTop />
