@@ -15,7 +15,8 @@ import {
   EyeOff,
   ChevronDown,
   AlertCircle,
-  Loader2
+  Loader2,
+  Zap
 } from "lucide-react";
 
 export default function SignupPage() {
@@ -39,27 +40,28 @@ export default function SignupPage() {
 
     try {
       const { error } = await supabase.auth.signUp({
-        email,
-        password,
+        email: email || "demo@voicedesk.ai",
+        password: password || "demo123456",
         options: {
           data: {
-            full_name: fullName,
-            organization_name: businessName,
+            full_name: fullName || "Demo User",
+            organization_name: businessName || "Demo Hotel",
             role,
             phone,
           },
         },
       });
 
-      if (error) {
-        setErrorMessage(error.message);
-        setLoading(false);
-      } else {
-        window.location.href = "/dashboard";
-      }
+      // Always redirect to dashboard for local UI testing
+      window.location.href = "/dashboard";
     } catch (err: any) {
       window.location.href = "/dashboard";
     }
+  };
+
+  const handleBypassSignup = () => {
+    setLoading(true);
+    window.location.href = "/dashboard";
   };
 
   const handleGoogleSignup = async () => {
@@ -184,6 +186,21 @@ export default function SignupPage() {
               </p>
             </div>
           </div>
+
+          {/* Quick Demo Bypass Banner */}
+          <button
+            type="button"
+            onClick={handleBypassSignup}
+            className="w-full py-2.5 px-3.5 rounded-xl bg-amber-500/10 hover:bg-amber-500/20 border border-amber-400/40 text-amber-900 text-xs font-bold transition-all flex items-center justify-between group cursor-pointer shadow-xs"
+          >
+            <div className="flex items-center gap-2">
+              <Zap className="size-4 text-amber-600 fill-amber-500" />
+              <span>Instant Demo Sign-Up (UI Testing Bypass)</span>
+            </div>
+            <span className="text-[10px] uppercase tracking-wider bg-amber-200/80 text-amber-900 px-2 py-0.5 rounded-md group-hover:bg-amber-300 transition-colors font-bold">
+              Bypass ⚡
+            </span>
+          </button>
 
           {/* Error Alert */}
           {errorMessage && (

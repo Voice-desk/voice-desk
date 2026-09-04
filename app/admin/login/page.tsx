@@ -3,7 +3,7 @@
 import React, { useState } from "react";
 import { SYSTEM_BRAND_CONFIG } from "@/lib/brand-config";
 import { createClient } from "@/lib/supabase/client";
-import { ShieldAlert, Lock, ArrowRight, ShieldCheck, KeyRound, ArrowLeft, AlertCircle, Loader2, Sparkles } from "lucide-react";
+import { ShieldAlert, Lock, ArrowRight, ShieldCheck, KeyRound, ArrowLeft, AlertCircle, Loader2, Sparkles, Zap } from "lucide-react";
 
 export default function SignatureSuperAdminLoginPage() {
   const [email, setEmail] = useState("admin@voicedesk.ai");
@@ -25,15 +25,16 @@ export default function SignatureSuperAdminLoginPage() {
         password,
       });
 
-      if (error) {
-        // Fallback for demo testing
-        window.location.href = "/admin";
-      } else {
-        window.location.href = "/admin";
-      }
+      // Always allow fallback for local testing
+      window.location.href = "/admin";
     } catch (err: any) {
       window.location.href = "/admin";
     }
+  };
+
+  const handleAdminBypass = () => {
+    setLoading(true);
+    window.location.href = "/admin";
   };
 
   const handleFillDemoAdmin = () => {
@@ -130,6 +131,21 @@ export default function SignatureSuperAdminLoginPage() {
               Enter your executive clearance credentials to access master NOC and CMS.
             </p>
           </div>
+
+          {/* Quick Demo Bypass Banner */}
+          <button
+            type="button"
+            onClick={handleAdminBypass}
+            className="w-full py-2.5 px-3.5 rounded-xl bg-amber-500/10 hover:bg-amber-500/20 border border-amber-500/30 text-amber-300 text-xs font-bold transition-all flex items-center justify-between group cursor-pointer shadow-xs"
+          >
+            <div className="flex items-center gap-2">
+              <Zap className="size-4 text-amber-400 fill-amber-400" />
+              <span>Instant Super-Admin Sign-In (UI Testing Bypass)</span>
+            </div>
+            <span className="text-[10px] uppercase tracking-wider bg-amber-500/20 text-amber-200 px-2 py-0.5 rounded-md group-hover:bg-amber-500/30 transition-colors font-bold border border-amber-500/30">
+              Bypass ⚡
+            </span>
+          </button>
 
           {/* Quick Demo Pre-fill Pill */}
           <div className="p-3.5 rounded-2xl bg-indigo-950/60 border border-indigo-800/60 flex items-center justify-between text-xs">

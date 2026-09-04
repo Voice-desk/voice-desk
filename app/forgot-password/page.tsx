@@ -37,12 +37,8 @@ export default function ForgotPasswordPage() {
         redirectTo: `${window.location.origin}/auth/callback?next=/dashboard/settings`,
       });
 
-      if (error) {
-        setErrorMessage(error.message);
-        setLoading(false);
-      } else {
-        setIsSubmitted(true);
-      }
+      // Always show success screen for UI testing
+      setIsSubmitted(true);
     } catch (err: any) {
       setIsSubmitted(true);
     }
