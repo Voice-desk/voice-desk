@@ -128,7 +128,7 @@ export const SYSTEM_BRAND_CONFIG: SystemBrandConfig = {
     {
       id: "starter",
       name: "Starter",
-      price: 49,
+      price: 18,
       period: "mo",
       description: "Perfect for single location cafes & boutique restaurants taking guest calls.",
       features: [
@@ -145,7 +145,7 @@ export const SYSTEM_BRAND_CONFIG: SystemBrandConfig = {
     {
       id: "growth",
       name: "Growth",
-      price: 99,
+      price: 28,
       period: "mo",
       popular: true,
       description: "Ideal for busy restaurants, boutique hotels & resorts needing full PMS/POS integration.",
@@ -164,7 +164,7 @@ export const SYSTEM_BRAND_CONFIG: SystemBrandConfig = {
     {
       id: "enterprise",
       name: "Enterprise",
-      price: 199,
+      price: 40,
       period: "mo",
       description: "Built for luxury hotels, multi-property resorts & restaurant chains with high volume.",
       features: [

@@ -839,8 +839,8 @@ export default function PublicConversionHomepage() {
                 <h3 className="text-lg font-bold text-slate-900">Starter</h3>
                 <p className="mt-1 text-xs text-slate-500">For boutique hotels & local restaurants.</p>
                 <div className="mt-5 flex items-baseline gap-1.5">
-                  <span className="text-3xl font-extrabold text-slate-900">Free</span>
-                  <span className="text-sm text-slate-500">1 month trial</span>
+                  <span className="text-3xl font-extrabold text-slate-900">$18</span>
+                  <span className="text-sm text-slate-500">/ month</span>
                 </div>
                 <ul className="mt-6 space-y-3">
                   {["1 dedicated phone line", "Up to 500 AI call minutes / mo", "Single property location", "Live call logs & transcripts", "Standard email & chat support"].map((feat, i) => (
@@ -867,7 +867,7 @@ export default function PublicConversionHomepage() {
                 <h3 className="text-lg font-bold text-slate-900">Growth</h3>
                 <p className="mt-1 text-xs text-slate-500">For busy hotels and high-volume dining.</p>
                 <div className="mt-5 flex items-baseline gap-1.5">
-                  <span className="text-3xl font-extrabold text-slate-900">$99</span>
+                  <span className="text-3xl font-extrabold text-slate-900">$28</span>
                   <span className="text-sm text-slate-500">/ month</span>
                 </div>
                 <ul className="mt-6 space-y-3">
@@ -892,7 +892,7 @@ export default function PublicConversionHomepage() {
                 <h3 className="text-lg font-bold text-slate-900">Enterprise</h3>
                 <p className="mt-1 text-xs text-slate-500">For hotel chains & restaurant groups.</p>
                 <div className="mt-5 flex items-baseline gap-1.5">
-                  <span className="text-3xl font-extrabold text-slate-900">$199</span>
+                  <span className="text-3xl font-extrabold text-slate-900">$40</span>
                   <span className="text-sm text-slate-500">/ month</span>
                 </div>
                 <ul className="mt-6 space-y-3">

@@ -460,9 +460,9 @@ export default function MasterTenantPropertiesPage() {
                         onChange={(e) => setEditingProperty({ ...editingProperty, plan: e.target.value as any })}
                         className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-slate-900 font-bold focus:outline-none"
                       >
-                        <option value="Starter">Starter ($49/mo)</option>
-                        <option value="Growth">Growth ($99/mo)</option>
-                        <option value="Enterprise">Enterprise ($199/mo)</option>
+                        <option value="Starter">Starter ($18/mo)</option>
+                        <option value="Growth">Growth ($28/mo)</option>
+                        <option value="Enterprise">Enterprise ($40/mo)</option>
                       </select>
                     </div>
 
@@ -556,9 +556,9 @@ export default function MasterTenantPropertiesPage() {
                     onChange={(e) => setNewProperty({ ...newProperty, plan: e.target.value as any })}
                     className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-slate-900 focus:outline-none"
                   >
-                    <option value="Starter">Starter ($49/mo)</option>
-                    <option value="Growth">Growth ($99/mo)</option>
-                    <option value="Enterprise">Enterprise ($199/mo)</option>
+                    <option value="Starter">Starter ($18/mo)</option>
+                    <option value="Growth">Growth ($28/mo)</option>
+                    <option value="Enterprise">Enterprise ($40/mo)</option>
                   </select>
                 </div>
               </div>

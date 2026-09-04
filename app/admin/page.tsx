@@ -144,9 +144,9 @@ export default function SignatureMasterPlatformOverview() {
             </thead>
             <tbody className="divide-y divide-slate-100">
               {[
-                { name: "Grand Meridian Oceanfront Resort", loc: "Miami, FL", plan: "Enterprise ($199/mo)", volume: "1,284 min", status: "Active" },
-                { name: "Danube Boutique Hotel", loc: "Vienna, Austria", plan: "Growth ($99/mo)", volume: "742 min", status: "Active" },
-                { name: "Cedar & Co Fine Dining", loc: "Lagos, Nigeria", plan: "Starter ($49/mo)", volume: "420 min", status: "Active" }
+                { name: "Grand Meridian Oceanfront Resort", loc: "Miami, FL", plan: "Enterprise ($40/mo)", volume: "1,284 min", status: "Active" },
+                { name: "Danube Boutique Hotel", loc: "Vienna, Austria", plan: "Growth ($28/mo)", volume: "742 min", status: "Active" },
+                { name: "Cedar & Co Fine Dining", loc: "Lagos, Nigeria", plan: "Starter ($18/mo)", volume: "420 min", status: "Active" }
               ].map((p, i) => (
                 <tr key={i} className="hover:bg-purple-50/30 transition-colors">
                   <td className="py-3 px-3 font-bold text-slate-900">{p.name}</td>

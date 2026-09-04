@@ -2,10 +2,12 @@
 
 import React, { useState } from "react";
 import { SYSTEM_BRAND_CONFIG } from "@/lib/brand-config";
+import { BILLING_PLANS, getBillingPlan } from "@/lib/billing-config";
 import { CreditCard, Download, Check, Zap, AlertCircle, ArrowRight } from "lucide-react";
 
 export default function EnhancedBillingPage() {
   const [selectedPlan, setSelectedPlan] = useState<"starter" | "growth" | "enterprise">("growth");
+  const activePlan = getBillingPlan(selectedPlan);
 
   return (
     <div className="space-y-8">
@@ -25,24 +27,24 @@ export default function EnhancedBillingPage() {
       <div className="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200/90 shadow-sm grid grid-cols-1 md:grid-cols-3 gap-6 items-center">
         <div>
           <span className="text-xs font-bold text-slate-500 uppercase tracking-wider block">Active Plan</span>
-          <h2 className="text-2xl font-black text-slate-900 mt-1">Growth Subscription</h2>
-          <p className="text-xs text-slate-600 mt-0.5">$99.00 / month · 1,500 Call Minutes Included</p>
+          <h2 className="text-2xl font-black text-slate-900 mt-1">{activePlan.name} Subscription</h2>
+          <p className="text-xs text-slate-600 mt-0.5">${activePlan.price}.00 / month · {activePlan.includedMinutes ? `${activePlan.includedMinutes.toLocaleString()} Call Minutes Included` : "Metered Call Minutes"}</p>
         </div>
 
         <div className="space-y-2">
           <div className="flex justify-between text-xs font-bold">
             <span className="text-slate-700">Monthly Call Minutes Meter</span>
-            <span className="text-[#a855f7] font-mono">742 / 1,500 min (49.4%)</span>
+            <span className="text-[#a855f7] font-mono">742 / {activePlan.includedMinutes?.toLocaleString() ?? "Metered"} min</span>
           </div>
           <div className="w-full h-3 bg-slate-100 rounded-full overflow-hidden">
-            <div className="h-full bg-gradient-to-r from-[#a855f7] to-blue-500 rounded-full" style={{ width: "49.4%" }} />
+            <div className="h-full bg-gradient-to-r from-[#a855f7] to-blue-500 rounded-full" style={{ width: activePlan.includedMinutes ? `${Math.min((742 / activePlan.includedMinutes) * 100, 100)}%` : "24%" }} />
           </div>
           <p className="text-[11px] text-slate-400">758 minutes remaining in current billing cycle (resets Oct 1, 2026).</p>
         </div>
 
         <div className="p-4 rounded-2xl bg-purple-50/70 border border-purple-100 text-xs space-y-1">
           <span className="font-bold text-slate-900 block">Overage Meter Protection</span>
-          <p className="text-slate-600">Overage rate beyond 1,500 min is <strong>$0.08 / min</strong>. Zero surprise shutoffs.</p>
+          <p className="text-slate-600">Metered usage is billed at <strong>${activePlan.overageRate.toFixed(2)} / min</strong> after included usage. Zero surprise shutoffs.</p>
         </div>
       </div>
 
@@ -50,11 +52,7 @@ export default function EnhancedBillingPage() {
       <div className="space-y-4">
         <h2 className="text-lg font-bold text-slate-900">Subscription Plans</h2>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          {[
-            { id: "starter", name: "Starter", price: "$49 / mo", minutes: "500 min / mo", lines: "1 Dedicated Line", popular: false },
-            { id: "growth", name: "Growth", price: "$99 / mo", minutes: "1,500 min / mo", lines: "3 Dedicated Lines", popular: true },
-            { id: "enterprise", name: "Enterprise", price: "$199 / mo", minutes: "Unlimited min", lines: "Custom Lines", popular: false }
-          ].map((plan) => (
+          {BILLING_PLANS.map((plan) => (
             <div
               key={plan.id}
               onClick={() => setSelectedPlan(plan.id as any)}
@@ -71,11 +69,11 @@ export default function EnhancedBillingPage() {
               )}
               <div>
                 <h3 className="text-lg font-extrabold text-slate-900">{plan.name}</h3>
-                <p className="text-2xl font-black text-slate-900 mt-2 font-mono">{plan.price}</p>
+                <p className="text-2xl font-black text-slate-900 mt-2 font-mono">${plan.price} / mo</p>
                 <ul className="mt-4 space-y-2 text-xs text-slate-600 font-medium">
                   <li className="flex items-center space-x-2">
                     <Check className="w-4 h-4 text-[#a855f7]" />
-                    <span>{plan.minutes}</span>
+                    <span>{plan.includedMinutes ? `${plan.includedMinutes.toLocaleString()} min / mo` : "Metered usage"}</span>
                   </li>
                   <li className="flex items-center space-x-2">
                     <Check className="w-4 h-4 text-[#a855f7]" />
@@ -124,8 +122,8 @@ export default function EnhancedBillingPage() {
 
           <div className="space-y-2 text-xs">
             {[
-              { id: "INV-2026-09", date: "Sep 1, 2026", amt: "$99.00", status: "Paid" },
-              { id: "INV-2026-08", date: "Aug 1, 2026", amt: "$99.00", status: "Paid" }
+              { id: "INV-2026-09", date: "Sep 1, 2026", amt: "$28.00", status: "Paid" },
+              { id: "INV-2026-08", date: "Aug 1, 2026", amt: "$28.00", status: "Paid" }
             ].map((inv) => (
               <div key={inv.id} className="p-3 rounded-xl bg-slate-50 border border-slate-200/70 flex items-center justify-between">
                 <div>
