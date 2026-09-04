@@ -71,7 +71,7 @@ export default function SignatureDashboardLayout({
   };
 
   return (
-    <div className="min-h-screen bg-slate-50 text-slate-900 font-sans flex flex-col md:flex-row selection:bg-[#a855f7] selection:text-white relative overflow-hidden">
+    <div className="dashboard-shell min-h-screen bg-slate-50 text-slate-900 font-sans flex flex-col md:flex-row selection:bg-[#a855f7] selection:text-white relative overflow-hidden">
       {/* Decorative Ambient Lighting Flare */}
       <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_60%_50%_at_50%_-10%,color-mix(in_srgb,var(--tw-gradient-stops)),transparent)] from-purple-200/50 via-purple-100/30 to-transparent -z-10" />
 
@@ -81,7 +81,7 @@ export default function SignatureDashboardLayout({
       {/* ============================================================================
           LUXURY SIDEBAR NAVIGATION
           ============================================================================ */}
-      <aside className="w-full md:w-64 bg-white text-slate-700 flex-shrink-0 flex flex-col justify-between border-r border-slate-200/80 shadow-sm z-20">
+      <aside className="dashboard-sidebar w-full md:w-64 bg-white text-slate-700 flex-shrink-0 flex flex-col justify-between border-r border-slate-200/80 shadow-sm z-20">
         <div>
           {/* Brand Header */}
           <div className="p-4 border-b border-slate-100 flex items-center justify-between">
@@ -322,7 +322,7 @@ export default function SignatureDashboardLayout({
           ============================================================================ */}
       <div className="flex-1 flex flex-col min-w-0">
         {/* Top Header Controls Bar */}
-        <header className="h-16 bg-white border-b border-slate-200/80 px-4 sm:px-8 flex items-center justify-between sticky top-0 z-30 shadow-2xs">
+        <header className="dashboard-header h-16 bg-white border-b border-slate-200/80 px-4 sm:px-8 flex items-center justify-between sticky top-0 z-30 shadow-2xs">
           {/* Search Bar Trigger */}
           <div className="flex items-center space-x-4 flex-1 max-w-md">
             <div
@@ -364,7 +364,7 @@ export default function SignatureDashboardLayout({
         </header>
 
         {/* Workspace Content */}
-        <main className="flex-1 p-4 sm:p-8 overflow-y-auto">
+        <main className="dashboard-main flex-1 p-4 sm:p-8 overflow-y-auto">
           {children}
         </main>
       </div>

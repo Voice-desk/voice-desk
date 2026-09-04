@@ -259,6 +259,157 @@
   }
 }
 
+/* Operations console visual system */
+.dashboard-shell {
+  --dashboard-ink: #172033;
+  --dashboard-muted: #667085;
+  --dashboard-line: #e6e9ef;
+  --dashboard-accent: #7557d9;
+  --dashboard-accent-soft: #f1effd;
+  background: #f7f8fb !important;
+}
+
+.dashboard-shell::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(135deg, rgba(117, 87, 217, 0.05), transparent 34%),
+    radial-gradient(circle at 90% 0%, rgba(31, 145, 154, 0.06), transparent 28%);
+  z-index: -1;
+}
+
+.dashboard-sidebar {
+  border-color: var(--dashboard-line) !important;
+  box-shadow: 10px 0 32px rgba(23, 32, 51, 0.035) !important;
+}
+
+.dashboard-sidebar nav {
+  padding: 1.1rem 0.8rem;
+}
+
+.dashboard-sidebar nav a {
+  min-height: 2.15rem;
+  border-radius: 0.65rem;
+  color: #667085;
+  font-size: 0.72rem;
+  letter-spacing: 0.005em;
+  transition: background-color 180ms ease, color 180ms ease, transform 180ms ease;
+}
+
+.dashboard-sidebar nav a:hover {
+  background: #f5f6fa !important;
+  color: var(--dashboard-ink) !important;
+  transform: translateX(2px);
+}
+
+.dashboard-sidebar nav a[href="/dashboard"] {
+  background: var(--dashboard-ink) !important;
+  color: #fff !important;
+  box-shadow: 0 7px 16px rgba(23, 32, 51, 0.14) !important;
+}
+
+.dashboard-sidebar nav a[href="/onboarding"] {
+  background: var(--dashboard-accent-soft) !important;
+  color: var(--dashboard-accent) !important;
+}
+
+.dashboard-sidebar nav > div > div {
+  color: #98a1b2 !important;
+  font-size: 0.62rem !important;
+  letter-spacing: 0.13em !important;
+}
+
+.dashboard-header {
+  border-color: var(--dashboard-line) !important;
+  background: rgba(255, 255, 255, 0.88) !important;
+  backdrop-filter: blur(18px);
+}
+
+.dashboard-header input {
+  border-color: var(--dashboard-line) !important;
+  background: #f7f8fb !important;
+  border-radius: 0.7rem !important;
+}
+
+.dashboard-header input:hover,
+.dashboard-header input:focus {
+  border-color: rgba(117, 87, 217, 0.45) !important;
+  background: #fff !important;
+  box-shadow: 0 0 0 3px rgba(117, 87, 217, 0.08);
+}
+
+.dashboard-main {
+  background: transparent;
+}
+
+.dashboard-main > div {
+  animation: dashboardReveal 420ms ease both;
+}
+
+.dashboard-main [class~="rounded-3xl"],
+.dashboard-main [class~="rounded-2xl"] {
+  border-radius: 1rem !important;
+  border-color: var(--dashboard-line) !important;
+  box-shadow: 0 10px 28px rgba(23, 32, 51, 0.055) !important;
+}
+
+.dashboard-main [class~="bg-white/90"],
+.dashboard-main [class~="bg-white/80"],
+.dashboard-main [class~="bg-white"] {
+  background-color: rgba(255, 255, 255, 0.94) !important;
+}
+
+.dashboard-main [class~="bg-slate-800/80"] {
+  background-color: var(--dashboard-ink) !important;
+  border-color: rgba(255, 255, 255, 0.1) !important;
+}
+
+.dashboard-main [class~="bg-gradient-to-br"] {
+  background: linear-gradient(135deg, #26324b 0%, #172033 100%) !important;
+}
+
+.dashboard-main button,
+.dashboard-main a[class*="rounded"] {
+  transition: transform 180ms ease, box-shadow 180ms ease, background-color 180ms ease;
+}
+
+.dashboard-main button:hover,
+.dashboard-main a[class*="rounded"]:hover {
+  transform: translateY(-1px);
+}
+
+.dashboard-main table thead tr {
+  border-color: var(--dashboard-line) !important;
+}
+
+.dashboard-main table tbody tr:hover {
+  background: #faf9ff !important;
+}
+
+@keyframes dashboardReveal {
+  from { opacity: 0; transform: translateY(7px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (max-width: 767px) {
+  .dashboard-sidebar {
+    position: relative;
+  }
+
+  .dashboard-header {
+    padding-inline: 1rem !important;
+  }
+
+  .dashboard-header .flex-1 {
+    max-width: 12rem;
+  }
+
+  .dashboard-header [class*="AI Receptionist Online"] {
+    display: none;
+  }
+}
+
 @media (max-width: 480px) {
   .auth-page > div:last-child {
     padding: 0.75rem;
