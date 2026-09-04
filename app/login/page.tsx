@@ -35,20 +35,20 @@ export default function LoginPage() {
 
     try {
       const { error } = await supabase.auth.signInWithPassword({
-        email: email || "demo@voicedesk.ai",
-        password: password || "demo123456",
+        email,
+        password,
       });
 
-      // Always redirect to dashboard for local testing & previewing
-      window.location.href = "/dashboard";
+      if (error) {
+        setErrorMessage(error.message);
+        setLoading(false);
+      } else {
+        window.location.href = "/dashboard";
+      }
     } catch (err: any) {
-      window.location.href = "/dashboard";
+      setErrorMessage(err.message || "An unexpected error occurred.");
+      setLoading(false);
     }
-  };
-
-  const handleBypassLogin = () => {
-    setLoading(true);
-    window.location.href = "/dashboard";
   };
 
   const handleGoogleLogin = async () => {
@@ -62,10 +62,12 @@ export default function LoginPage() {
         },
       });
       if (error) {
-        window.location.href = "/dashboard";
+        setErrorMessage(error.message);
+        setLoading(false);
       }
     } catch (err: any) {
-      window.location.href = "/dashboard";
+      setErrorMessage(err.message || "Google sign-in failed.");
+      setLoading(false);
     }
   };
 
@@ -172,21 +174,6 @@ export default function LoginPage() {
               </p>
             </div>
           </div>
-
-          {/* Quick Demo Bypass Banner */}
-          <button
-            type="button"
-            onClick={handleBypassLogin}
-            className="w-full py-2.5 px-3.5 rounded-xl bg-amber-500/10 hover:bg-amber-500/20 border border-amber-400/40 text-amber-900 text-xs font-bold transition-all flex items-center justify-between group cursor-pointer shadow-xs"
-          >
-            <div className="flex items-center gap-2">
-              <Zap className="size-4 text-amber-600 fill-amber-500" />
-              <span>Instant Demo Sign-In (UI Testing Bypass)</span>
-            </div>
-            <span className="text-[10px] uppercase tracking-wider bg-amber-200/80 text-amber-900 px-2 py-0.5 rounded-md group-hover:bg-amber-300 transition-colors font-bold">
-              Bypass ⚡
-            </span>
-          </button>
 
           {/* Error Message Alert */}
           {errorMessage && (

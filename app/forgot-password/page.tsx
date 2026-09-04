@@ -37,10 +37,16 @@ export default function ForgotPasswordPage() {
         redirectTo: `${window.location.origin}/auth/callback?next=/dashboard/settings`,
       });
 
-      // Always show success screen for UI testing
-      setIsSubmitted(true);
+      if (error) {
+        setErrorMessage(error.message);
+        setLoading(false);
+      } else {
+        setIsSubmitted(true);
+        setLoading(false);
+      }
     } catch (err: any) {
-      setIsSubmitted(true);
+      setErrorMessage(err.message || "Failed to send reset link.");
+      setLoading(false);
     }
   };
 

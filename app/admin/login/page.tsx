@@ -25,16 +25,16 @@ export default function SignatureSuperAdminLoginPage() {
         password,
       });
 
-      // Always allow fallback for local testing
-      window.location.href = "/admin";
+      if (error) {
+        setErrorMessage(error.message);
+        setLoading(false);
+      } else {
+        window.location.href = "/admin";
+      }
     } catch (err: any) {
-      window.location.href = "/admin";
+      setErrorMessage(err.message || "Admin authentication failed.");
+      setLoading(false);
     }
-  };
-
-  const handleAdminBypass = () => {
-    setLoading(true);
-    window.location.href = "/admin";
   };
 
   return (
@@ -125,21 +125,6 @@ export default function SignatureSuperAdminLoginPage() {
               Enter your executive clearance credentials to access master NOC and CMS.
             </p>
           </div>
-
-          {/* Quick Demo Bypass Banner */}
-          <button
-            type="button"
-            onClick={handleAdminBypass}
-            className="w-full py-2.5 px-3.5 rounded-xl bg-amber-500/10 hover:bg-amber-500/20 border border-amber-500/30 text-amber-300 text-xs font-bold transition-all flex items-center justify-between group cursor-pointer shadow-xs"
-          >
-            <div className="flex items-center gap-2">
-              <Zap className="size-4 text-amber-400 fill-amber-400" />
-              <span>Instant Super-Admin Sign-In (UI Testing Bypass)</span>
-            </div>
-            <span className="text-[10px] uppercase tracking-wider bg-amber-500/20 text-amber-200 px-2 py-0.5 rounded-md group-hover:bg-amber-500/30 transition-colors font-bold border border-amber-500/30">
-              Bypass ⚡
-            </span>
-          </button>
 
           {errorMessage && (
             <div className="p-3.5 rounded-xl bg-rose-500/10 border border-rose-500/20 text-rose-300 text-xs font-semibold flex items-start gap-2 animate-fadeIn">
