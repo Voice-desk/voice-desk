@@ -22,7 +22,7 @@ import { ActionState, mutate } from "@/lib/actions/mutate";
 export default function SignupPage() {
   const [showPassword, setShowPassword] = useState(false);
   const [googleLoading, setGoogleLoading] = useState(false);
-  const [googleError, setGoogleError] = useState<string | null>(null);
+  const [errorMessage, setErrorMessage] = useState<string | null>(null);
 
   const registerAction = mutate.bind(null, "/api/register", "POST");
   const [state, formAction, isPending] = useActionState(registerAction, {
@@ -31,36 +31,30 @@ export default function SignupPage() {
 
   const handleGoogleSignup = async () => {
 
+  
+  
+      // const supabase = createClient();
+      // const { error } = await supabase.auth.signInWithOAuth({
+      //   provider: "google",
+      //   options: {
+      //     redirectTo: `${window.location.origin}/auth/callback`,
+      //   },
+      // });
+      // if (error) {
+      //   setGoogleError(
+      //     error.message?.includes("not enabled") || error.message?.includes("Unsupported provider")
+      //       ? "Google OAuth is not enabled in your Supabase project yet."
+      //       : error.message
+      //   );
+        // setGoogleLoading(false);
+            setErrorMessage("Google/Gmail sign-in is coming soon. Please log in with your email and password for now.");
 
 
-    setGoogleError("Google/Gmail sign-up is coming soon. Please sign up with your email and password for now.");
-
-    setGoogleLoading(true);
-    setGoogleError(null);
-    try {
-      const supabase = createClient();
-      const { error } = await supabase.auth.signInWithOAuth({
-        provider: "google",
-        options: {
-          redirectTo: `${window.location.origin}/auth/callback`,
-        },
-      });
-      if (error) {
-        setGoogleError(
-          error.message?.includes("not enabled") || error.message?.includes("Unsupported provider")
-            ? "Google OAuth is not enabled in your Supabase project yet."
-            : error.message
-        );
-        setGoogleLoading(false);
-      }
-    } catch (err: any) {
-      setGoogleError(err.message || "Google sign-up failed.");
-      setGoogleLoading(false);
-    }
+   
   };
-
+console.log("state",state)
   const isLoading = isPending || googleLoading;
-  const activeErrorMessage = googleError || (state.status === "error" ? state.message : null);
+  const activeErrorMessage = errorMessage || (state.status === "error" ? state.message : null);
   const isSuccess = state.status === "success";
   const successData = isSuccess ? (state.data as any) : null;
 
@@ -395,12 +389,6 @@ export default function SignupPage() {
             )}
             Sign up with Google
           </button>
-{googleError && (
-  <div className="p-3.5 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-xs font-semibold flex items-start gap-2 animate-fadeIn mt-4">
-    <AlertCircle className="w-4 h-4 text-rose-600 shrink-0 mt-0.5" />
-    <span>{googleError}</span>
-  </div>
-)}
 
           <div className="flex items-center justify-center gap-1.5 text-[11px] text-slate-500 pt-0.5">
             <Shield className="size-3.5 text-emerald-600" />
