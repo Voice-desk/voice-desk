@@ -16,6 +16,11 @@ function isValidEmail(email: string) {
 }
 
 export async function POST(request: Request) {
+  // NOTE: This endpoint returns session tokens for API clients.
+  // For browser-based clients, the session is automatically set in HTTP-only cookies.
+  // API clients should store the access_token and use it in the Authorization header:
+  // Authorization: Bearer <access_token>
+  
   if (!getSupabaseConfig().isConfigured) {
     return NextResponse.json(
       { error: "Supabase authentication is not configured for login yet." },
@@ -79,6 +84,13 @@ export async function POST(request: Request) {
       {
         message: "Login successful.",
         redirectTo: "/dashboard",
+        session: {
+          access_token: data.session.access_token,
+          refresh_token: data.session.refresh_token,
+          expires_at: data.session.expires_at,
+          expires_in: data.session.expires_in,
+          token_type: data.session.token_type,
+        },
         user: {
           id: data.user.id,
           email: data.user.email,
