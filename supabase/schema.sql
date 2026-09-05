@@ -176,6 +176,19 @@ CREATE TABLE IF NOT EXISTS public.escalations (
 );
 
 -- ==============================================================================
+-- 11. AUDIT LOGS TABLE (Platform & System Security Audit Trail)
+-- ==============================================================================
+CREATE TABLE IF NOT EXISTS public.audit_logs (
+  id UUID DEFAULT gen_random_uuid() PRIMARY KEY,
+  organization_id UUID REFERENCES public.organizations(id) ON DELETE CASCADE,
+  user_id UUID REFERENCES auth.users(id) ON DELETE SET NULL,
+  action TEXT NOT NULL,
+  details JSONB,
+  ip_address TEXT,
+  created_at TIMESTAMPTZ DEFAULT NOW()
+);
+
+-- ==============================================================================
 -- 12. SUPER ADMINS TABLE (Platform Super-Admin Governance)
 -- ==============================================================================
 CREATE TABLE IF NOT EXISTS public.super_admins (
@@ -442,6 +455,8 @@ CREATE INDEX IF NOT EXISTS idx_reservations_checkin ON public.reservations(check
 CREATE INDEX IF NOT EXISTS idx_org_members_user ON public.organization_members(user_id);
 CREATE INDEX IF NOT EXISTS idx_org_members_org ON public.organization_members(organization_id);
 CREATE INDEX IF NOT EXISTS idx_ai_receptionists_org ON public.ai_receptionists(organization_id);
+CREATE INDEX IF NOT EXISTS idx_audit_logs_org ON public.audit_logs(organization_id);
+CREATE INDEX IF NOT EXISTS idx_audit_logs_created ON public.audit_logs(created_at DESC);
 
 -- ==============================================================================
 -- 15. SEED DEMO DATA FOR INITIAL ACTIVATION
@@ -510,5 +525,11 @@ BEGIN
     VALUES
       (demo_org_id, 'Dr. Sarah Jenkins', 'sarah.j@example.com', '+1 (415) 892-0199', 'Deluxe Ocean Suite', CURRENT_DATE + INTERVAL '5 days', CURRENT_DATE + INTERVAL '8 days', 1850.00, 'confirmed', 'OP-9018'),
       (demo_org_id, 'Chief Emeka Okafor', 'emeka.o@example.com', '+234 803 555 9911', 'Royal Penthouse Suite', CURRENT_DATE + INTERVAL '10 days', CURRENT_DATE + INTERVAL '14 days', 5400.00, 'confirmed', 'OP-9022');
+
+    -- Insert Sample Audit Logs
+    INSERT INTO public.audit_logs (organization_id, action, details, ip_address)
+    VALUES
+      (demo_org_id, 'receptionist.updated', '{"name": "Victoria - AI Concierge", "changes": ["greeting_message"]}'::jsonb, '192.168.1.100'),
+      (demo_org_id, 'pms.sync', '{"provider": "Oracle Opera", "status": "success", "records_synced": 14}'::jsonb, '10.0.0.4');
   END IF;
 END $$;
