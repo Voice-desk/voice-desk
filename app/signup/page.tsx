@@ -77,29 +77,9 @@ export default function SignupPage() {
   };
 
   const handleGoogleSignup = async () => {
-    setLoading(true);
-    setErrorMessage(null);
+    setLoading(false);
     setSuccessMessage(null);
-    try {
-      const supabase = createClient();
-      const { error } = await supabase.auth.signInWithOAuth({
-        provider: "google",
-        options: {
-          redirectTo: `${window.location.origin}/auth/callback`,
-        },
-      });
-      if (error) {
-        if (error.message?.includes("not enabled") || error.message?.includes("Unsupported provider")) {
-          setErrorMessage("Google OAuth is not enabled in your Supabase project yet. Please enable Google in Supabase Dashboard -> Authentication -> Providers, or sign up with your email and password.");
-        } else {
-          setErrorMessage(error.message);
-        }
-        setLoading(false);
-      }
-    } catch (err: any) {
-      setErrorMessage(err.message || "Google sign-up failed.");
-      setLoading(false);
-    }
+    setErrorMessage("Google/Gmail sign-up is coming soon. Please sign up with your email and password for now.");
   };
 
   return (

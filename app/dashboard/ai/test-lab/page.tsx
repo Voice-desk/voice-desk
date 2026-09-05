@@ -405,7 +405,7 @@ export default function AITestCallLabPage() {
                   )}
 
                   <div className="flex items-center gap-2 text-[10px] text-slate-400 px-1">
-                    <span>{msg.timestamp}</span>
+                    <span suppressHydrationWarning>{msg.timestamp}</span>
                     {msg.latencyMs && (
                       <span className="flex items-center gap-1 text-slate-500">
                         <Clock className="w-3 h-3 text-[#a855f7]" />
