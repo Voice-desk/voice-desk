@@ -62,7 +62,11 @@ export default function LoginPage() {
         },
       });
       if (error) {
-        setErrorMessage(error.message);
+        if (error.message?.includes("not enabled") || error.message?.includes("Unsupported provider")) {
+          setErrorMessage("Google OAuth is not enabled in your Supabase project yet. Please enable Google in Supabase Dashboard -> Authentication -> Providers, or log in with your email and password.");
+        } else {
+          setErrorMessage(error.message);
+        }
         setLoading(false);
       }
     } catch (err: any) {

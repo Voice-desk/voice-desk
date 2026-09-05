@@ -40,8 +40,10 @@ import {
   Award
 } from "lucide-react";
 
+import NotificationCenterModal from "@/components/NotificationCenterModal";
 import CommandPalette from "@/components/CommandPalette";
 import LiveCallSimulatorWidget from "@/components/LiveCallSimulatorWidget";
+import { createClient } from "@/lib/supabase/client";
 
 export default function SignatureDashboardLayout({
   children
@@ -53,6 +55,9 @@ export default function SignatureDashboardLayout({
   const [propertyDropdownOpen, setPropertyDropdownOpen] = useState(false);
   const [showLogoutModal, setShowLogoutModal] = useState(false);
   const [isCommandPaletteOpen, setIsCommandPaletteOpen] = useState(false);
+  const [isNotificationOpen, setIsNotificationOpen] = useState(false);
+
+  const supabase = createClient();
 
   const [selectedProperty, setSelectedProperty] = useState({
     name: "Grand Meridian Oceanfront Resort",
@@ -66,7 +71,12 @@ export default function SignatureDashboardLayout({
     { name: "Cedar & Co Fine Dining", location: "Lagos, Nigeria", lines: "2 SIP Lines Active" }
   ];
 
-  const handleConfirmLogout = () => {
+  const handleConfirmLogout = async () => {
+    try {
+      await supabase.auth.signOut();
+    } catch (e) {
+      console.error("Signout error:", e);
+    }
     window.location.href = "/login";
   };
 
@@ -77,6 +87,7 @@ export default function SignatureDashboardLayout({
 
       <CommandPalette isOpen={isCommandPaletteOpen} onClose={() => setIsCommandPaletteOpen(false)} />
       <LiveCallSimulatorWidget />
+      <NotificationCenterModal isOpen={isNotificationOpen} onClose={() => setIsNotificationOpen(false)} />
 
       {/* ============================================================================
           LUXURY SIDEBAR NAVIGATION
@@ -240,14 +251,22 @@ export default function SignatureDashboardLayout({
                 </a>
               </div>
 
-              {/* AI FRONT DESK */}
+              {/* VOICE CONSOLE & INTELLIGENCE */}
               <div className="space-y-1">
                 <div className="px-3 text-[10px] font-extrabold uppercase tracking-wider text-slate-400">
-                  AI Voice Console
+                  Voice Console &amp; Intelligence
                 </div>
                 <a href="/onboarding" className="flex items-center space-x-2 px-3 py-1.5 rounded-lg text-[#a855f7] hover:bg-purple-50 font-bold">
                   <Sparkles className="w-3.5 h-3.5 text-[#a855f7]" />
-                  <span>Onboarding Wizard</span>
+                  <span>Activation Wizard</span>
+                </a>
+                <a href="/dashboard/ai/test-lab" className="flex items-center space-x-2 px-3 py-1.5 rounded-lg text-purple-700 hover:bg-purple-50 font-bold">
+                  <Mic className="w-3.5 h-3.5 text-purple-600" />
+                  <span>Real-Time Test Call Lab</span>
+                </a>
+                <a href="/dashboard/flows" className="flex items-center space-x-2 px-3 py-1.5 rounded-lg text-slate-600 hover:bg-slate-50 hover:text-slate-900">
+                  <Workflow className="w-3.5 h-3.5 text-slate-400" />
+                  <span>Conversation Flow Builder</span>
                 </a>
                 <a href="/dashboard/ai" className="flex items-center space-x-2 px-3 py-1.5 rounded-lg text-slate-600 hover:bg-slate-50 hover:text-slate-900">
                   <BrainCircuit className="w-3.5 h-3.5 text-slate-400" />
@@ -255,30 +274,34 @@ export default function SignatureDashboardLayout({
                 </a>
                 <a href="/dashboard/knowledge" className="flex items-center space-x-2 px-3 py-1.5 rounded-lg text-slate-600 hover:bg-slate-50 hover:text-slate-900">
                   <Sparkles className="w-3.5 h-3.5 text-slate-400" />
-                  <span>Knowledge Base FAQ</span>
+                  <span>Knowledge Base RAG</span>
                 </a>
                 <a href="/dashboard/escalation" className="flex items-center space-x-2 px-3 py-1.5 rounded-lg text-slate-600 hover:bg-slate-50 hover:text-slate-900">
                   <ShieldCheck className="w-3.5 h-3.5 text-slate-400" />
                   <span>Escalation Rules</span>
                 </a>
-                <a href="/dashboard/outbound" className="flex items-center space-x-2 px-3 py-1.5 rounded-lg text-slate-600 hover:bg-slate-50 hover:text-slate-900">
-                  <Phone className="w-3.5 h-3.5 text-slate-400" />
-                  <span>Outbound Campaigns</span>
+                <a href="/dashboard/analytics" className="flex items-center space-x-2 px-3 py-1.5 rounded-lg text-slate-600 hover:bg-slate-50 hover:text-slate-900 font-bold">
+                  <BarChart3 className="w-3.5 h-3.5 text-purple-600" />
+                  <span>Analytics &amp; Intelligence</span>
                 </a>
               </div>
 
-              {/* SETTINGS & ADMIN */}
+              {/* PROPERTY CONFIG & CHANNELS */}
               <div className="space-y-1">
                 <div className="px-3 text-[10px] font-extrabold uppercase tracking-wider text-slate-400">
-                  Admin &amp; Billing
+                  Property Config &amp; Channels
                 </div>
-                <a href="/dashboard/billing" className="flex items-center space-x-2 px-3 py-1.5 rounded-lg text-slate-600 hover:bg-slate-50 hover:text-slate-900">
-                  <CreditCard className="w-3.5 h-3.5 text-slate-400" />
-                  <span>Billing &amp; Metering</span>
+                <a href="/dashboard/phone-numbers" className="flex items-center space-x-2 px-3 py-1.5 rounded-lg text-slate-600 hover:bg-slate-50 hover:text-slate-900">
+                  <Phone className="w-3.5 h-3.5 text-slate-400" />
+                  <span>Phone Lines &amp; SIP</span>
                 </a>
                 <a href="/dashboard/integrations" className="flex items-center space-x-2 px-3 py-1.5 rounded-lg text-slate-600 hover:bg-slate-50 hover:text-slate-900">
                   <Workflow className="w-3.5 h-3.5 text-slate-400" />
                   <span>PMS &amp; Integrations</span>
+                </a>
+                <a href="/dashboard/billing" className="flex items-center space-x-2 px-3 py-1.5 rounded-lg text-slate-600 hover:bg-slate-50 hover:text-slate-900">
+                  <CreditCard className="w-3.5 h-3.5 text-slate-400" />
+                  <span>Billing &amp; Metering</span>
                 </a>
                 <a href="/dashboard/settings" className="flex items-center space-x-2 px-3 py-1.5 rounded-lg text-slate-600 hover:bg-slate-50 hover:text-slate-900">
                   <Settings className="w-3.5 h-3.5 text-slate-400" />
@@ -351,7 +374,11 @@ export default function SignatureDashboardLayout({
             </div>
 
             {/* Notification Bell */}
-            <button className="p-2 rounded-xl text-slate-400 hover:text-slate-800 hover:bg-slate-100 relative">
+            <button
+              onClick={() => setIsNotificationOpen(true)}
+              className="p-2 rounded-xl text-slate-400 hover:text-slate-800 hover:bg-slate-100 relative transition-colors"
+              title="Open Notification Center"
+            >
               <Bell className="w-4.5 h-4.5" />
               <span className="w-2 h-2 rounded-full bg-[#a855f7] absolute top-1.5 right-1.5" />
             </button>
@@ -373,7 +400,7 @@ export default function SignatureDashboardLayout({
       {showLogoutModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/40 backdrop-blur-sm animate-fadeIn">
           <div className="bg-white text-slate-900 w-full max-w-sm rounded-3xl border border-slate-200 shadow-2xl p-6 space-y-5 text-center">
-            <div className="w-12 h-12 rounded-2xl bg-rose-50 text-rose-600 border border-rose-100 flex items-center justify-center mx-auto">
+            <div className="w-12 h-12 rounded-2xl bg-purple-50 text-[#a855f7] border border-purple-100 flex items-center justify-center mx-auto">
               <LogOut className="w-6 h-6" />
             </div>
 
@@ -387,13 +414,13 @@ export default function SignatureDashboardLayout({
             <div className="flex gap-3 pt-2">
               <button
                 onClick={() => setShowLogoutModal(false)}
-                className="flex-1 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs border border-slate-200"
+                className="flex-1 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs border border-slate-200 transition-colors"
               >
                 Cancel
               </button>
               <button
                 onClick={handleConfirmLogout}
-                className="flex-1 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-xs shadow-md shadow-rose-500/20"
+                className="flex-1 py-2.5 rounded-xl bg-[#a855f7] hover:bg-purple-700 text-white font-bold text-xs shadow-md shadow-purple-500/20 transition-all"
               >
                 Sign out
               </button>

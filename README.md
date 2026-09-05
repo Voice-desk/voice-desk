@@ -14,8 +14,8 @@
 
 ### Frontend Experience
 
-- Framer-inspired dark violet visual system with responsive layouts for desktop, tablet, and mobile.
-- Animated hospitality hero with slow camera drift, ambient glow, particles, and a seamless editorial feel.
+- Light Luxury Brand Design System (`#a855f7` purple accents, crisp white container cards `bg-white`, subtle slate sub-panels `bg-slate-50`, and soft shadow depth).
+- Animated hospitality hero with subtle ambient glow, responsive card containers, and a seamless luxury feel.
 - Live revenue recovery calculator with continuously moving ranges, animated handles, and real-time calculations.
 - Horizontal testimonial rail that moves left and right with scroll direction and pauses for focused reading.
 - Live assistant console with interactive department states, readable caller and AI bubbles, live status pulse, and sequential typewriter phone conversations that loop from start to finish.
@@ -36,42 +36,33 @@
 - `/login` - Customer Sign In (Instant UI Bypass & Supabase Auth)
 - `/signup` - Business Registration & 30-Day Free Trial
 - `/forgot-password` - Account Security & Single-Use Password Recovery
-- `/onboarding` - 7-Step Hospitality AI Setup Wizard
+- `/onboarding` - 14-Step Guided Property Activation Wizard
 - `/auth/callback` - Supabase PKCE OAuth & Auth Callback Handler
 
 #### 🏨 Property Manager Dashboard (`/dashboard`)
 - `/dashboard` - Operations Command Center & Primary Metrics
-- `/dashboard/live` - Real-Time Incoming Calls, Queues & Live Call Simulator
-- `/dashboard/analytics` - Monthly Performance Analytics & Problems Solved Engine
+- `/dashboard/live` - Real-Time Incoming Calls, Call Queues & Live Call Simulator
 - `/dashboard/ai` - AI Persona Settings & Neural Audio Voice Studio
-- `/dashboard/receptionist` - Receptionist Prompt Tuning & Custom Voice Studio
-- `/dashboard/knowledge` - Hotel FAQs, Knowledge Base & Policy Index
-- `/dashboard/reservations` - Direct Voice Room & Table Bookings (Oracle Opera PMS)
-- `/dashboard/appointments` - Guest Appointments & Concierge Booking Calendar
-- `/dashboard/customers` - Guest CRM Directory & VIP Tier Management
-- `/dashboard/calls` - Audio Transcripts & Voice Recording Playback
+- `/dashboard/ai/test-lab` - Real-Time AI Test Call Lab & Decision Trace Inspector
+- `/dashboard/flows` - IVR & Conversational AI Call Flow Builder
+- `/dashboard/knowledge` - Hotel FAQs, Knowledge Base & Policy RAG Vector Index
+- `/dashboard/analytics` - Executive Voice Intelligence, Sub-150ms Latency & Revenue Attribution
+- `/dashboard/phone-numbers` - Active SIP Phone Lines & Telephony Routing
+- `/dashboard/integrations` - PMS (Oracle Opera, Cloudbeds, Mews) & SIP Gateways
+- `/dashboard/tools` - AI Capabilities & Security Tools Control Matrix
 - `/dashboard/quality` - Call Sentiment Audits & AI Handoff Rates
 - `/dashboard/escalation` - Human Front-Desk Transfer & Escalation Rules
+- `/dashboard/roles` - Custom RBAC Permissions & 8-Role Matrix
+- `/dashboard/reservations` - Direct Voice Room & Table Bookings (Oracle Opera PMS)
+- `/dashboard/customers` - Guest CRM Directory & VIP Tier Management
+- `/dashboard/calls` - Audio Transcripts & Voice Recording Playback
 - `/dashboard/outbound` - Automated Guest Outbound Voice Campaigns
-- `/dashboard/flows` - IVR & Conversational AI Call Flow Builder
-- `/dashboard/messaging` - SMS, WhatsApp & Omnichannel Guest Communications
-- `/dashboard/services` - Amenities, Dining & Guest Concierge Services
-- `/dashboard/locations` - Multi-Property Locations & Venue Management
-- `/dashboard/business-hours` - Property Operating Hours & Holiday Schedules
 - `/dashboard/billing` - Stripe Metered Plans, Invoices & Minute Usage
-- `/dashboard/integrations` - PMS (Opera, Cloudbeds, Mews) & SIP Gateways
-- `/dashboard/phone-numbers` - Active SIP Phone Lines & Telephony Routing
-- `/dashboard/payments` - Guest Deposit Payments & Transaction Records
-- `/dashboard/roles` - Custom RBAC Permissions & Security Roles
-- `/dashboard/team` - Team Members & Role Access Control
-- `/dashboard/notifications` - Operational Alerts & Call Notifications
-- `/dashboard/logs` - Raw System Logs & SIP Telephony Event Diagnostics
 - `/dashboard/system-status` - System Status, Service Uptime & Infrastructure Health
 - `/dashboard/settings` - Property Configuration & General Settings
-- `/dashboard/audit-logs` - Security Audit Logs & Access Records
 
 #### 🛡️ Super-Admin Governance Portal (`/admin`)
-- `/admin/login` - Executive Clearance Sign In (`admin@voicedesk.ai` / Instant Bypass)
+- `/admin/login` - Super-Admin Console Sign In
 - `/admin` - Platform Executive NOC Overview & Global Telemetry
 - `/admin/properties` - Tenant Overrides & 1-Click Console Impersonation
 - `/admin/users` - Global User Directory & Role Governance

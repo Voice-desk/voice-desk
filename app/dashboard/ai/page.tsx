@@ -2,13 +2,32 @@
 
 import React, { useState, useEffect } from "react";
 import { useSearchParams } from "next/navigation";
-import { BrainCircuit, Mic, ShieldCheck, Play, Sparkles, Volume2, CheckCircle2, Save } from "lucide-react";
+import {
+  BrainCircuit,
+  Mic,
+  ShieldCheck,
+  Play,
+  Pause,
+  Sparkles,
+  Volume2,
+  CheckCircle2,
+  Save,
+  Sliders,
+  Bot
+} from "lucide-react";
 
 function SignatureAIContent() {
   const searchParams = useSearchParams();
   const tabParam = searchParams.get("tab");
   const [activeTab, setActiveTab] = useState<"persona" | "voice" | "tools">("persona");
   const [saved, setSaved] = useState(false);
+  const [isPlayingPreview, setIsPlayingPreview] = useState(false);
+
+  // Personality Sliders
+  const [professionalTone, setProfessionalTone] = useState(80);
+  const [formalTone, setFormalTone] = useState(70);
+  const [conciseTone, setConciseTone] = useState(60);
+  const [warmthLevel, setWarmthLevel] = useState(90);
 
   useEffect(() => {
     if (tabParam === "voice") setActiveTab("voice");
@@ -21,6 +40,11 @@ function SignatureAIContent() {
     setTimeout(() => setSaved(false), 4000);
   };
 
+  const handlePlayVoicePreview = () => {
+    setIsPlayingPreview(true);
+    setTimeout(() => setIsPlayingPreview(false), 3000);
+  };
+
   return (
     <div className="space-y-8">
       {/* Top Header */}
@@ -30,8 +54,8 @@ function SignatureAIContent() {
             <BrainCircuit className="w-3.5 h-3.5" />
             <span>Neural Speech &amp; Voice Console</span>
           </div>
-          <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">AI Receptionist Persona &amp; Voice</h1>
-          <p className="text-xs sm:text-sm text-slate-500 mt-1">Configure neural speech model, voice personas, multilingual accents, and tool permissions.</p>
+          <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">AI Receptionist Persona &amp; Tone Studio</h1>
+          <p className="text-xs sm:text-sm text-slate-500 mt-1">Configure neural speech model, brand tone sliders, greeting directives, and live voice sample preview.</p>
         </div>
 
         {/* Tab Selector */}
@@ -43,7 +67,7 @@ function SignatureAIContent() {
             }`}
           >
             <BrainCircuit className="w-3.5 h-3.5" />
-            <span>AI Persona &amp; Greeting</span>
+            <span>AI Persona &amp; Tone</span>
           </button>
 
           <button
@@ -53,7 +77,7 @@ function SignatureAIContent() {
             }`}
           >
             <Mic className="w-3.5 h-3.5" />
-            <span>Voice &amp; Languages</span>
+            <span>Voice &amp; Preview</span>
           </button>
 
           <button
@@ -69,27 +93,90 @@ function SignatureAIContent() {
       </div>
 
       {saved && (
-        <div className="p-4 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-bold flex items-center space-x-2">
+        <div className="p-4 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-bold flex items-center space-x-2 animate-fadeIn">
           <CheckCircle2 className="w-4 h-4 text-emerald-600" />
           <span>AI receptionist voice persona and system settings updated successfully!</span>
         </div>
       )}
 
-      {/* Tab 1: Persona */}
+      {/* Tab 1: Persona & Tone Sliders */}
       {activeTab === "persona" && (
         <div className="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200/90 shadow-sm space-y-6">
           <div className="flex items-center justify-between pb-4 border-b border-slate-100">
             <div>
-              <h2 className="text-base font-extrabold text-slate-900">Active Persona: Victoria (Warm Luxury Hospitality)</h2>
-              <p className="text-xs text-slate-500 mt-0.5">Calibrated specifically for luxury boutique oceanfront resorts &amp; fine dining.</p>
+              <h2 className="text-base font-extrabold text-slate-900">Active Persona: Victoria (Warm Executive Concierge)</h2>
+              <p className="text-xs text-slate-500 mt-0.5">Calibrated for 5-star luxury hospitality, fine dining, and boutique hotels.</p>
             </div>
             <button
               onClick={handleSave}
-              className="px-4 py-2 rounded-xl bg-[#a855f7] text-white font-bold text-xs flex items-center space-x-2 shadow-sm"
+              className="px-4 py-2 rounded-xl bg-[#a855f7] text-white font-bold text-xs flex items-center space-x-2 shadow-sm hover:bg-purple-700 transition-all"
             >
               <Save className="w-4 h-4" />
-              <span>Save Changes</span>
+              <span>Save Persona Settings</span>
             </button>
+          </div>
+
+          {/* Tone Sliders Grid */}
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 pt-2">
+            <div className="p-5 rounded-2xl bg-slate-50 border border-slate-200/80 space-y-2">
+              <div className="flex justify-between text-xs font-bold text-slate-900">
+                <span>Friendly</span>
+                <span className="text-[#a855f7]">Professional ({professionalTone}%)</span>
+              </div>
+              <input
+                type="range"
+                min="0"
+                max="100"
+                value={professionalTone}
+                onChange={(e) => setProfessionalTone(parseInt(e.target.value))}
+                className="w-full accent-[#a855f7]"
+              />
+            </div>
+
+            <div className="p-5 rounded-2xl bg-slate-50 border border-slate-200/80 space-y-2">
+              <div className="flex justify-between text-xs font-bold text-slate-900">
+                <span>Casual</span>
+                <span className="text-[#a855f7]">Formal ({formalTone}%)</span>
+              </div>
+              <input
+                type="range"
+                min="0"
+                max="100"
+                value={formalTone}
+                onChange={(e) => setFormalTone(parseInt(e.target.value))}
+                className="w-full accent-[#a855f7]"
+              />
+            </div>
+
+            <div className="p-5 rounded-2xl bg-slate-50 border border-slate-200/80 space-y-2">
+              <div className="flex justify-between text-xs font-bold text-slate-900">
+                <span>Detailed</span>
+                <span className="text-[#a855f7]">Concise ({conciseTone}%)</span>
+              </div>
+              <input
+                type="range"
+                min="0"
+                max="100"
+                value={conciseTone}
+                onChange={(e) => setConciseTone(parseInt(e.target.value))}
+                className="w-full accent-[#a855f7]"
+              />
+            </div>
+
+            <div className="p-5 rounded-2xl bg-slate-50 border border-slate-200/80 space-y-2">
+              <div className="flex justify-between text-xs font-bold text-slate-900">
+                <span>Reserved</span>
+                <span className="text-[#a855f7]">Warmth ({warmthLevel}%)</span>
+              </div>
+              <input
+                type="range"
+                min="0"
+                max="100"
+                value={warmthLevel}
+                onChange={(e) => setWarmthLevel(parseInt(e.target.value))}
+                className="w-full accent-[#a855f7]"
+              />
+            </div>
           </div>
 
           <div className="space-y-4 text-xs">
@@ -107,28 +194,30 @@ function SignatureAIContent() {
         </div>
       )}
 
-      {/* Tab 2: Voice & Languages */}
+      {/* Tab 2: Voice Preview */}
       {activeTab === "voice" && (
         <div className="bg-white rounded-3xl border border-slate-200/90 shadow-sm p-6 sm:p-8 space-y-6">
           <div className="flex items-center justify-between pb-4 border-b border-slate-100">
             <div>
-              <h2 className="text-base font-extrabold text-slate-900">Multilingual Accents &amp; Neural Speech Engine</h2>
-              <p className="text-xs text-slate-500 mt-0.5">ElevenLabs Multilingual v2 Neural Speech Model with 30+ language capabilities.</p>
+              <h2 className="text-base font-extrabold text-slate-900">Voice Synthesis &amp; Live Preview</h2>
+              <p className="text-xs text-slate-500 mt-0.5">ElevenLabs Multilingual v2 Neural Speech Model.</p>
             </div>
+
+            <button
+              onClick={handlePlayVoicePreview}
+              className="px-5 py-2.5 rounded-xl bg-purple-700 hover:bg-purple-800 text-white font-bold text-xs flex items-center space-x-2 shadow-md transition-all"
+            >
+              {isPlayingPreview ? <Pause className="w-4 h-4 animate-pulse" /> : <Play className="w-4 h-4" />}
+              <span>{isPlayingPreview ? "Synthesizing Speech..." : "Play Voice Preview"}</span>
+            </button>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <div className="p-5 rounded-2xl bg-slate-50 border border-slate-200/80 space-y-2">
-              <span className="text-xs font-bold text-slate-900 block">Primary Speech Model</span>
-              <p className="text-xs text-[#a855f7] font-mono font-bold">ElevenLabs Multilingual v2 Neural Speech</p>
-              <p className="text-[11px] text-slate-500">Sub-300ms latency, zero robotic pauses.</p>
+          {isPlayingPreview && (
+            <div className="p-4 rounded-2xl bg-purple-50 border border-purple-200 text-purple-900 text-xs font-bold flex items-center space-x-3 animate-pulse">
+              <Volume2 className="w-5 h-5 text-purple-600" />
+              <span>Playing Audio Preview: "Thank you for calling Grand Meridian Resort &amp; Spa..."</span>
             </div>
-            <div className="p-5 rounded-2xl bg-slate-50 border border-slate-200/80 space-y-2">
-              <span className="text-xs font-bold text-slate-900 block">Supported Languages (30+)</span>
-              <p className="text-xs text-slate-700">English, French, German, Spanish, Mandarin, Yoruba, Hausa, Igbo</p>
-              <p className="text-[11px] text-emerald-600 font-bold">● Auto Language Detection Active</p>
-            </div>
-          </div>
+          )}
         </div>
       )}
 

@@ -28,6 +28,7 @@ import {
   Megaphone,
   X
 } from "lucide-react";
+import { createClient } from "@/lib/supabase/client";
 
 export default function SignatureSuperAdminLayout({
   children
@@ -38,12 +39,19 @@ export default function SignatureSuperAdminLayout({
   const pathname = usePathname();
   const [showLogoutModal, setShowLogoutModal] = useState(false);
 
+  const supabase = createClient();
+
   // Standalone login page (no sidebar shell)
   if (pathname === "/admin/login") {
     return <>{children}</>;
   }
 
-  const handleConfirmLogout = () => {
+  const handleConfirmLogout = async () => {
+    try {
+      await supabase.auth.signOut();
+    } catch (e) {
+      console.error("Signout error:", e);
+    }
     window.location.href = "/admin/login";
   };
 
@@ -271,7 +279,7 @@ export default function SignatureSuperAdminLayout({
       {showLogoutModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/40 backdrop-blur-sm animate-fadeIn">
           <div className="bg-white text-slate-900 w-full max-w-sm rounded-3xl border border-slate-200 shadow-2xl p-6 space-y-5 text-center">
-            <div className="w-12 h-12 rounded-2xl bg-rose-50 text-rose-600 border border-rose-100 flex items-center justify-center mx-auto">
+            <div className="w-12 h-12 rounded-2xl bg-purple-50 text-[#a855f7] border border-purple-100 flex items-center justify-center mx-auto">
               <LogOut className="w-6 h-6" />
             </div>
 
@@ -285,13 +293,13 @@ export default function SignatureSuperAdminLayout({
             <div className="flex gap-3 pt-2">
               <button
                 onClick={() => setShowLogoutModal(false)}
-                className="flex-1 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs border border-slate-200"
+                className="flex-1 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs border border-slate-200 transition-colors"
               >
                 Cancel
               </button>
               <button
                 onClick={handleConfirmLogout}
-                className="flex-1 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-xs shadow-md shadow-rose-500/20"
+                className="flex-1 py-2.5 rounded-xl bg-[#a855f7] hover:bg-purple-700 text-white font-bold text-xs shadow-md shadow-purple-500/20 transition-all"
               >
                 Sign out
               </button>

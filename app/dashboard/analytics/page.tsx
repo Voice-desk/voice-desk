@@ -1,396 +1,361 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
-import { useSearchParams } from "next/navigation";
-import { BarChart3, PieChart, DollarSign, PhoneCall, TrendingUp } from "lucide-react";
-import { SYSTEM_BRAND_CONFIG } from "@/lib/brand-config";
+import React, { useState } from "react";
+import {
+  BarChart3,
+  TrendingUp,
+  PieChart,
+  DollarSign,
+  PhoneCall,
+  Clock,
+  Sparkles,
+  ShieldCheck,
+  Calendar,
+  Filter,
+  ArrowUpRight,
+  Zap,
+  Activity,
+  Download,
+  CheckCircle2,
+  PhoneIncoming,
+  UserCheck
+} from "lucide-react";
 
-function AnalyticsContent() {
-  const searchParams = useSearchParams();
-  const tabParam = searchParams.get("tab");
-  const [activeTab, setActiveTab] = useState<"overview" | "feedback" | "revenue" | "calls">("feedback");
-  const [selectedMonth, setSelectedMonth] = useState<string>("September 2026");
+const PERFORMANCE_DATA = [
+  { day: "Mon", calls: 140, containment: 78, latency: 130 },
+  { day: "Tue", calls: 185, containment: 82, latency: 125 },
+  { day: "Wed", calls: 210, containment: 85, latency: 128 },
+  { day: "Thu", calls: 245, containment: 88, latency: 120 },
+  { day: "Fri", calls: 310, containment: 91, latency: 118 },
+  { day: "Sat", calls: 380, containment: 94, latency: 115 },
+  { day: "Sun", calls: 290, containment: 89, latency: 122 }
+];
 
-  useEffect(() => {
-    if (tabParam === "revenue") setActiveTab("revenue");
-    else if (tabParam === "calls") setActiveTab("calls");
-    else if (tabParam === "overview") setActiveTab("overview");
-    else setActiveTab("feedback");
-  }, [tabParam]);
+const REVENUE_DATA = [
+  { day: "Mon", value: 18400, bookings: 12 },
+  { day: "Tue", value: 24500, bookings: 16 },
+  { day: "Wed", value: 29800, bookings: 19 },
+  { day: "Thu", value: 34200, bookings: 22 },
+  { day: "Fri", value: 48900, bookings: 31 },
+  { day: "Sat", value: 56400, bookings: 38 },
+  { day: "Sun", value: 38200, bookings: 25 }
+];
 
-  // Monthly Data Store for Feedback and Problems Solved
-  const monthlyData: Record<
-    string,
-    {
-      totalCalls: string;
-      satisfactionScore: string;
-      positiveSentiment: string;
-      hoursSaved: string;
-      revenueSecured: string;
-      problemsSolved: Array<{
-        icon: string;
-        title: string;
-        badge: string;
-        badgeColor: string;
-        description: string;
-        stat: string;
-      }>;
-      guestFeedbackQuotes: Array<{
-        quote: string;
-        caller: string;
-        intent: string;
-        sentiment: string;
-      }>;
-    }
-  > = {
-    "September 2026": {
-      totalCalls: "1,482",
-      satisfactionScore: "4.95 / 5.0",
-      positiveSentiment: "96.4%",
-      hoursSaved: "320 hrs",
-      revenueSecured: `${SYSTEM_BRAND_CONFIG.currency}48,250.00`,
-      problemsSolved: [
-        {
-          icon: "🌙",
-          title: "After-Hours Front Desk Answering",
-          badge: "342 Calls Solved",
-          badgeColor: "bg-purple-50 text-purple-700 border-purple-200",
-          description: "Answered calls after 9:00 PM when human front-desk staff were off duty, securing direct bookings without night staff overhead.",
-          stat: "$41,200 Revenue Saved"
-        },
-        {
-          icon: "🌐",
-          title: "Multilingual Language Barrier Elimination",
-          badge: "184 Calls Solved",
-          badgeColor: "bg-blue-50 text-blue-700 border-blue-200",
-          description: "Served international guest callers in Spanish, French, German, and Mandarin without needing human staff translators.",
-          stat: "100% Fluency Score"
-        },
-        {
-          icon: "🛎️",
-          title: "Direct PMS Reservation Conflicts",
-          badge: "128 Bookings Solved",
-          badgeColor: "bg-emerald-50 text-emerald-700 border-emerald-200",
-          description: "Locked room holds and deposit links directly into Opera PMS without double-booking or manual data entry errors.",
-          stat: "Zero Booking Overlaps"
-        },
-        {
-          icon: "🍽️",
-          title: "Peak Hour Dining & Kitchen Relief",
-          badge: "215 Holds Solved",
-          badgeColor: "bg-purple-50 text-purple-700 border-purple-200",
-          description: "Confirmed dinner table reservations and answered dietary/allergen inquiries during busy 6:00 PM - 8:30 PM service hours.",
-          stat: "100% Table Accuracy"
-        }
-      ],
-      guestFeedbackQuotes: [
-        {
-          quote: "The AI receptionist gave me exact directions to the resort parking garage and texted me the mobile check-in link instantly.",
-          caller: "VIP Guest · Suite 402",
-          intent: "Directions & Check-in",
-          sentiment: "★ 5.0 Rating"
-        },
-        {
-          quote: "Booked our 10-person anniversary dinner at 11:30 PM with zero wait time. Fantastic after-hours service!",
-          caller: "Local Resident",
-          intent: "Dining Hold",
-          sentiment: "★ 5.0 Rating"
-        },
-        {
-          quote: "Clarified pet policies and valet parking fees in Spanish seamlessly without needing a translator.",
-          caller: "International Traveler",
-          intent: "Pet Policy Inquiry",
-          sentiment: "★ 4.9 Rating"
-        }
-      ]
-    },
-    "August 2026": {
-      totalCalls: "1,350",
-      satisfactionScore: "4.91 / 5.0",
-      positiveSentiment: "95.8%",
-      hoursSaved: "295 hrs",
-      revenueSecured: `${SYSTEM_BRAND_CONFIG.currency}42,100.00`,
-      problemsSolved: [
-        {
-          icon: "🌙",
-          title: "After-Hours Front Desk Answering",
-          badge: "298 Calls Solved",
-          badgeColor: "bg-purple-50 text-purple-700 border-purple-200",
-          description: "Handled late-night room inquiries and check-in assistance while front desk staff were unavailable.",
-          stat: "$36,400 Revenue Saved"
-        },
-        {
-          icon: "🚗",
-          title: "Airport Shuttle & Transportation Queue",
-          badge: "142 Requests Solved",
-          badgeColor: "bg-emerald-50 text-emerald-700 border-emerald-200",
-          description: "Scheduled guest airport shuttle pickups automatically, reducing front desk phone congestion.",
-          stat: "15 min Avg Saver"
-        }
-      ],
-      guestFeedbackQuotes: [
-        {
-          quote: "Promptly scheduled airport shuttle pickup for 5:00 AM without any front desk delay.",
-          caller: "Executive Guest",
-          intent: "Shuttle Booking",
-          sentiment: "★ 5.0 Rating"
-        }
-      ]
-    },
-    "July 2026": {
-      totalCalls: "1,210",
-      satisfactionScore: "4.89 / 5.0",
-      positiveSentiment: "94.9%",
-      hoursSaved: "270 hrs",
-      revenueSecured: `${SYSTEM_BRAND_CONFIG.currency}38,900.00`,
-      problemsSolved: [
-        {
-          icon: "🏖️",
-          title: "Summer High-Season Phone Overload",
-          badge: "310 Calls Solved",
-          badgeColor: "bg-amber-50 text-amber-700 border-amber-200",
-          description: "Processed peak summer vacation inquiries and cabana bookings with zero caller hold time.",
-          stat: "Zero Missed Calls"
-        }
-      ],
-      guestFeedbackQuotes: [
-        {
-          quote: "Answered pool hours and cabana pricing immediately during peak holiday weekend.",
-          caller: "Resort Guest",
-          intent: "Cabana Inquiry",
-          sentiment: "★ 4.8 Rating"
-        }
-      ]
-    }
+const INTENT_DISTRIBUTION = [
+  { name: "Room Reservation", value: 42, color: "bg-[#a855f7]", text: "text-purple-700" },
+  { name: "Late Check-Out", value: 24, color: "bg-teal-500", text: "text-teal-700" },
+  { name: "Spa & Dining", value: 18, color: "bg-emerald-500", text: "text-emerald-700" },
+  { name: "General FAQ", value: 12, color: "bg-amber-500", text: "text-amber-700" },
+  { name: "Escalation to Staff", value: 4, color: "bg-rose-500", text: "text-rose-700" }
+];
+
+export default function AnalyticsCenterPage() {
+  const [activeTab, setActiveTab] = useState<"performance" | "revenue" | "intents" | "quality">("performance");
+  const [timeRange, setTimeRange] = useState<"7d" | "30d" | "90d">("7d");
+  const [exported, setExported] = useState(false);
+
+  const maxCalls = Math.max(...PERFORMANCE_DATA.map((d) => d.calls));
+  const maxRevenue = Math.max(...REVENUE_DATA.map((d) => d.value));
+
+  const handleExport = () => {
+    setExported(true);
+    setTimeout(() => setExported(false), 3000);
   };
 
-  const currentMonthData = monthlyData[selectedMonth] || monthlyData["September 2026"];
-
   return (
-    <div className="space-y-6">
-      {/* Top Header Bar & Month Filter */}
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-4 border-b border-slate-200/80">
-        <div>
-          <h1 className="text-2xl font-extrabold text-slate-900 tracking-tight">Monthly Performance &amp; Problems Solved</h1>
-          <p className="text-xs text-slate-500 mt-1">
-            Quantified AI call feedback, guest satisfaction scores, and operational issues solved for your organization.
+    <div className="p-6 md:p-8 space-y-6 max-w-[1700px] mx-auto font-sans bg-slate-50 min-h-screen text-slate-900 selection:bg-[#a855f7] selection:text-white">
+      {/* Header Banner */}
+      <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 p-6 md:p-8 rounded-3xl bg-white border border-slate-200/90 shadow-xl">
+        <div className="space-y-2">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-purple-50 border border-purple-200 text-purple-700 text-xs font-bold uppercase tracking-wider">
+            <BarChart3 className="w-3.5 h-3.5 text-purple-600" />
+            <span>Executive Voice Intelligence &amp; Analytics</span>
+          </div>
+          <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900 flex items-center gap-3">
+            Analytics &amp; Revenue Center
+          </h1>
+          <p className="text-xs sm:text-sm text-slate-500 max-w-2xl font-medium">
+            Track call volume trends, AI containment rates, influenced revenue attribution, audio streaming latency benchmarks, and QA scorecards.
           </p>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2">
-          {/* Month Selector Filter */}
-          <div className="flex items-center space-x-2 bg-white/90 backdrop-blur-md px-3 py-1.5 rounded-xl border border-slate-200 shadow-xs">
-            <span className="text-xs font-bold text-slate-500">Filter Month:</span>
-            <select
-              value={selectedMonth}
-              onChange={(e) => setSelectedMonth(e.target.value)}
-              className="bg-transparent text-xs font-bold text-purple-700 focus:outline-none cursor-pointer"
-            >
-              <option value="September 2026">September 2026 (Current)</option>
-              <option value="August 2026">August 2026</option>
-              <option value="July 2026">July 2026</option>
-            </select>
+        {/* Filters & Actions */}
+        <div className="flex flex-wrap items-center gap-3">
+          <div className="p-1 rounded-2xl bg-slate-100 border border-slate-200 flex items-center gap-1 text-xs font-bold">
+            {(["7d", "30d", "90d"] as const).map((r) => (
+              <button
+                key={r}
+                onClick={() => setTimeRange(r)}
+                className={`px-3 py-1.5 rounded-xl transition-all ${
+                  timeRange === r
+                    ? "bg-white text-purple-700 shadow-sm font-extrabold"
+                    : "text-slate-500 hover:text-slate-900"
+                }`}
+              >
+                {r === "7d" ? "Last 7 Days" : r === "30d" ? "Last 30 Days" : "Last 90 Days"}
+              </button>
+            ))}
           </div>
 
-          {/* Navigation Tabs */}
-          <div className="flex items-center space-x-1 bg-slate-200/60 p-1 rounded-xl text-xs font-bold">
-            <button
-              onClick={() => setActiveTab("feedback")}
-              className={`px-3 py-1.5 rounded-lg transition-all ${
-                activeTab === "feedback" ? "bg-[#a855f7] text-white shadow-md shadow-purple-500/20" : "text-slate-600 hover:text-slate-900"
-              }`}
-            >
-              Monthly Solved Problems
-            </button>
+          <button
+            onClick={handleExport}
+            className="px-4 py-2.5 rounded-2xl bg-white border border-slate-200 hover:border-slate-300 text-slate-700 font-bold text-xs shadow-sm flex items-center gap-2 transition-all hover:bg-slate-50"
+          >
+            <Download className="w-4 h-4 text-purple-600" />
+            <span>{exported ? "CSV Report Exported!" : "Export CSV Report"}</span>
+          </button>
+        </div>
+      </div>
 
-            <button
-              onClick={() => setActiveTab("overview")}
-              className={`px-3 py-1.5 rounded-lg transition-all ${
-                activeTab === "overview" ? "bg-white text-slate-900 shadow-2xs" : "text-slate-600 hover:text-slate-900"
-              }`}
-            >
-              Volume Metrics
-            </button>
+      {/* Executive KPI Grid */}
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div className="p-5 rounded-3xl bg-white border border-slate-200/90 shadow-md space-y-2">
+          <div className="flex items-center justify-between text-slate-500 text-xs font-bold">
+            <span>Voice Revenue Influenced</span>
+            <div className="w-8 h-8 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center">
+              <DollarSign className="w-4 h-4" />
+            </div>
+          </div>
+          <div className="space-y-0.5">
+            <span className="text-2xl font-extrabold text-slate-900">$250,400</span>
+            <div className="flex items-center gap-1 text-[11px] font-bold text-emerald-600">
+              <TrendingUp className="w-3.5 h-3.5" />
+              <span>+24.2% vs previous period</span>
+            </div>
+          </div>
+        </div>
 
-            <button
-              onClick={() => setActiveTab("revenue")}
-              className={`px-3 py-1.5 rounded-lg transition-all ${
-                activeTab === "revenue" ? "bg-white text-slate-900 shadow-2xs" : "text-slate-600 hover:text-slate-900"
-              }`}
-            >
-              Revenue Reports
-            </button>
+        <div className="p-5 rounded-3xl bg-white border border-slate-200/90 shadow-md space-y-2">
+          <div className="flex items-center justify-between text-slate-500 text-xs font-bold">
+            <span>AI Containment Rate</span>
+            <div className="w-8 h-8 rounded-xl bg-purple-50 text-purple-600 flex items-center justify-center">
+              <Sparkles className="w-4 h-4" />
+            </div>
+          </div>
+          <div className="space-y-0.5">
+            <span className="text-2xl font-extrabold text-purple-700">89.4%</span>
+            <div className="flex items-center gap-1 text-[11px] font-bold text-emerald-600">
+              <TrendingUp className="w-3.5 h-3.5" />
+              <span>+3.1% Target Exceeded</span>
+            </div>
+          </div>
+        </div>
+
+        <div className="p-5 rounded-3xl bg-white border border-slate-200/90 shadow-md space-y-2">
+          <div className="flex items-center justify-between text-slate-500 text-xs font-bold">
+            <span>Total Calls Processed</span>
+            <div className="w-8 h-8 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center">
+              <PhoneIncoming className="w-4 h-4" />
+            </div>
+          </div>
+          <div className="space-y-0.5">
+            <span className="text-2xl font-extrabold text-slate-900">1,865</span>
+            <div className="flex items-center gap-1 text-[11px] font-bold text-slate-500">
+              <span>Average 266 calls/day</span>
+            </div>
+          </div>
+        </div>
+
+        <div className="p-5 rounded-3xl bg-white border border-slate-200/90 shadow-md space-y-2">
+          <div className="flex items-center justify-between text-slate-500 text-xs font-bold">
+            <span>Avg Latency (TTS/LLM)</span>
+            <div className="w-8 h-8 rounded-xl bg-teal-50 text-teal-600 flex items-center justify-center">
+              <Clock className="w-4 h-4" />
+            </div>
+          </div>
+          <div className="space-y-0.5">
+            <span className="text-2xl font-extrabold text-teal-700">122 ms</span>
+            <div className="flex items-center gap-1 text-[11px] font-bold text-emerald-600">
+              <CheckCircle2 className="w-3.5 h-3.5" />
+              <span>Optimal Sub-150ms SLA</span>
+            </div>
           </div>
         </div>
       </div>
 
-      {/* ============================================================================
-          MONTHLY PERFORMANCE & PROBLEMS SOLVED VIEW
-          ============================================================================ */}
-      {activeTab === "feedback" && (
-        <div className="space-y-8">
-          {/* Monthly KPI Overview Bar */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-            <div className="bg-white/90 backdrop-blur-xl rounded-3xl p-6 border border-slate-200/80 shadow-xl shadow-slate-200/40 space-y-2">
-              <span className="text-xs font-semibold text-slate-500 uppercase tracking-wider block">Calls Processed ({selectedMonth})</span>
-              <p className="text-3xl font-black text-slate-900 font-mono tracking-tight">{currentMonthData.totalCalls}</p>
-              <span className="text-xs text-emerald-600 font-bold inline-flex items-center">
-                <TrendingUp className="w-3.5 h-3.5 mr-1" />
-                100% 1st-ring Answer Rate
-              </span>
-            </div>
+      {/* Analytics Tabs Navigation */}
+      <div className="p-1.5 rounded-2xl bg-white border border-slate-200/90 flex items-center gap-1 text-xs shadow-sm">
+        {[
+          { key: "performance", label: "Performance & Latency", icon: Activity },
+          { key: "revenue", label: "Revenue Attribution", icon: DollarSign },
+          { key: "intents", label: "Call Intent Breakdown", icon: PieChart },
+          { key: "quality", label: "AI Quality Scorecard", icon: ShieldCheck }
+        ].map((tab) => {
+          const Icon = tab.icon;
+          const isActive = activeTab === tab.key;
+          return (
+            <button
+              key={tab.key}
+              onClick={() => setActiveTab(tab.key as any)}
+              className={`flex-1 py-3 rounded-xl font-bold transition-all flex items-center justify-center gap-2 ${
+                isActive
+                  ? "bg-[#a855f7] text-white shadow-md shadow-purple-500/20"
+                  : "text-slate-600 hover:text-slate-900 hover:bg-slate-50"
+              }`}
+            >
+              <Icon className="w-4 h-4" />
+              <span>{tab.label}</span>
+            </button>
+          );
+        })}
+      </div>
 
-            <div className="bg-white/90 backdrop-blur-xl rounded-3xl p-6 border border-slate-200/80 shadow-xl shadow-slate-200/40 space-y-2">
-              <span className="text-xs font-semibold text-slate-500 uppercase tracking-wider block">Guest Satisfaction Score</span>
-              <p className="text-3xl font-black text-[#a855f7] font-mono tracking-tight">{currentMonthData.satisfactionScore}</p>
-              <span className="text-xs text-slate-500 font-bold">{currentMonthData.positiveSentiment} Positive Guest Sentiment</span>
-            </div>
-
-            <div className="bg-white/90 backdrop-blur-xl rounded-3xl p-6 border border-slate-200/80 shadow-xl shadow-slate-200/40 space-y-2">
-              <span className="text-xs font-semibold text-slate-500 uppercase tracking-wider block">Staff Labor Hours Saved</span>
-              <p className="text-3xl font-black text-slate-900 font-mono tracking-tight">{currentMonthData.hoursSaved}</p>
-              <span className="text-xs text-emerald-600 font-bold">Front desk distraction eliminated</span>
-            </div>
-
-            <div className="bg-gradient-to-br from-purple-700 via-purple-800 to-purple-900 rounded-3xl p-6 text-white shadow-xl shadow-purple-600/25 space-y-2 relative overflow-hidden">
-              <div className="pointer-events-none absolute -right-12 -top-12 w-40 h-40 bg-white/10 rounded-full blur-xl" />
-              <span className="text-xs font-semibold text-purple-200 uppercase tracking-wider block relative z-10">Direct Voice Revenue</span>
-              <p className="text-3xl font-black text-white font-mono tracking-tight relative z-10">{currentMonthData.revenueSecured}</p>
-              <span className="text-xs text-purple-200 font-bold block relative z-10">Secured for {selectedMonth}</span>
-            </div>
-          </div>
-
-          {/* Key Problems Solved Grid */}
-          <div className="space-y-4">
+      {/* Tab 1: Performance & Latency Charts */}
+      {activeTab === "performance" && (
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <div className="p-6 md:p-8 rounded-3xl bg-white border border-slate-200/90 space-y-4 shadow-xl">
             <div className="flex items-center justify-between">
-              <div>
-                <h2 className="text-lg font-extrabold text-slate-900">Key Operational Problems Solved in {selectedMonth}</h2>
-                <p className="text-xs text-slate-500">Quantified workload and guest inquiries automated for your property.</p>
-              </div>
-              <button
-                onClick={() => alert(`Downloading ${selectedMonth} Monthly Feedback & Impact Summary (PDF/CSV)...`)}
-                className="px-4 py-2 rounded-xl bg-[#a855f7] hover:bg-[#9333ea] text-white font-bold text-xs shadow-md shadow-purple-500/20 transition-all flex items-center space-x-1.5"
-              >
-                <span>Export Report (PDF)</span>
-              </button>
-            </div>
-
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-              {currentMonthData.problemsSolved.map((item, idx) => (
-                <div
-                  key={idx}
-                  className="bg-white/90 backdrop-blur-xl rounded-3xl border border-slate-200/80 p-6 shadow-xl shadow-slate-200/40 space-y-3 hover:shadow-2xl hover:border-purple-300/80 transition-all duration-300 group"
-                >
-                  <div className="flex items-center justify-between">
-                    <div className="flex items-center space-x-3">
-                      <span className="text-2xl group-hover:scale-110 transition-transform">{item.icon}</span>
-                      <h3 className="font-extrabold text-slate-900 text-sm">{item.title}</h3>
-                    </div>
-                    <span className={`px-2.5 py-1 rounded-full text-xs font-extrabold border ${item.badgeColor}`}>
-                      {item.badge}
-                    </span>
-                  </div>
-
-                  <p className="text-xs text-slate-600 leading-relaxed font-medium">
-                    {item.description}
-                  </p>
-
-                  <div className="pt-3 border-t border-slate-100 flex items-center justify-between text-xs">
-                    <span className="font-mono font-bold text-emerald-600">{item.stat}</span>
-                    <span className="text-[11px] font-bold text-[#a855f7] group-hover:underline">View Transcript Logs →</span>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-
-          {/* Caller Feedback & Guest Testimonials */}
-          <div className="bg-white/90 backdrop-blur-xl rounded-3xl border border-slate-200/80 p-6 sm:p-8 space-y-6 shadow-xl shadow-slate-200/40">
-            <div className="flex items-center justify-between pb-4 border-b border-slate-100">
-              <div>
-                <h2 className="text-base font-extrabold text-slate-900">Verified Guest Call Feedback ({selectedMonth})</h2>
-                <p className="text-xs text-slate-500 mt-0.5">Real caller feedback quotes extracted from post-call automated sentiment analysis.</p>
-              </div>
-              <span className="px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 text-xs font-mono font-bold">
-                96.4% Satisfaction Rate
+              <h2 className="text-sm font-extrabold text-slate-900 flex items-center gap-2 uppercase tracking-wider">
+                <PhoneCall className="w-4 h-4 text-purple-600" />
+                <span>Call Volume Trend (7 Days)</span>
+              </h2>
+              <span className="text-xs text-emerald-600 font-extrabold px-2.5 py-1 rounded-lg bg-emerald-50 border border-emerald-200">
+                +18.4% volume growth
               </span>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
-              {currentMonthData.guestFeedbackQuotes.map((q, i) => (
-                <div key={i} className="p-5 rounded-2xl bg-slate-50/80 border border-slate-200/70 space-y-3 hover:border-purple-300/80 transition-colors flex flex-col justify-between">
-                  <p className="text-xs italic text-slate-700 font-medium leading-relaxed">
-                    &quot;{q.quote}&quot;
-                  </p>
-
-                  <div className="pt-3 border-t border-slate-200/60 flex items-center justify-between text-[11px]">
-                    <div>
-                      <span className="font-bold text-slate-900 block">{q.caller}</span>
-                      <span className="text-slate-400 font-mono">{q.intent}</span>
-                    </div>
-                    <span className="font-extrabold text-amber-600 bg-amber-50 px-2 py-0.5 rounded-md border border-amber-200">
-                      {q.sentiment}
+            {/* Custom Bar Graph */}
+            <div className="h-[280px] flex items-end gap-3 pt-6 px-2 border-b border-slate-200/90">
+              {PERFORMANCE_DATA.map((item, idx) => {
+                const heightPercent = Math.round((item.calls / maxCalls) * 100);
+                return (
+                  <div key={idx} className="flex-1 flex flex-col items-center gap-2 group">
+                    <span className="text-[10px] font-mono text-purple-700 opacity-0 group-hover:opacity-100 transition-opacity font-extrabold">
+                      {item.calls}
                     </span>
+                    <div
+                      className="w-full bg-gradient-to-t from-purple-700 to-[#a855f7] rounded-t-xl transition-all duration-500 group-hover:brightness-110 shadow-sm"
+                      style={{ height: `${heightPercent}%` }}
+                    ></div>
+                    <span className="text-xs text-slate-500 font-bold">{item.day}</span>
                   </div>
-                </div>
-              ))}
+                );
+              })}
+            </div>
+          </div>
+
+          <div className="p-6 md:p-8 rounded-3xl bg-white border border-slate-200/90 space-y-4 shadow-xl">
+            <div className="flex items-center justify-between">
+              <h2 className="text-sm font-extrabold text-slate-900 flex items-center gap-2 uppercase tracking-wider">
+                <Clock className="w-4 h-4 text-teal-600" />
+                <span>Audio Streaming Latency (ms)</span>
+              </h2>
+              <span className="text-xs text-teal-700 font-extrabold px-2.5 py-1 rounded-lg bg-teal-50 border border-teal-200">
+                &lt; 150ms Target Met
+              </span>
+            </div>
+
+            <div className="h-[280px] flex items-end gap-3 pt-6 px-2 border-b border-slate-200/90">
+              {PERFORMANCE_DATA.map((item, idx) => {
+                const heightPercent = Math.round((item.latency / 160) * 100);
+                return (
+                  <div key={idx} className="flex-1 flex flex-col items-center gap-2 group">
+                    <span className="text-[10px] font-mono text-teal-700 opacity-0 group-hover:opacity-100 transition-opacity font-extrabold">
+                      {item.latency}ms
+                    </span>
+                    <div
+                      className="w-full bg-gradient-to-t from-teal-600 to-teal-400 rounded-t-xl transition-all duration-500 group-hover:brightness-110 shadow-sm"
+                      style={{ height: `${heightPercent}%` }}
+                    ></div>
+                    <span className="text-xs text-slate-500 font-bold">{item.day}</span>
+                  </div>
+                );
+              })}
             </div>
           </div>
         </div>
       )}
 
-      {/* OVERVIEW TAB */}
-      {activeTab === "overview" && (
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          <div className="bg-white/90 backdrop-blur-xl rounded-3xl border border-slate-200/80 p-6 space-y-3 shadow-xl shadow-slate-200/40 hover:shadow-2xl hover:border-purple-300/80 transition-all duration-300">
-            <span className="text-xs font-semibold text-slate-500 uppercase tracking-wider">Total Calls Handled</span>
-            <p className="text-3xl font-black text-slate-900 font-mono">{currentMonthData.totalCalls}</p>
-            <p className="text-xs text-emerald-600 font-bold">+24.5% vs last month</p>
+      {/* Tab 2: Revenue Attribution */}
+      {activeTab === "revenue" && (
+        <div className="p-6 md:p-8 rounded-3xl bg-white border border-slate-200/90 space-y-6 shadow-xl">
+          <div className="flex items-center justify-between">
+            <div className="space-y-1">
+              <h2 className="text-base font-extrabold text-slate-900 flex items-center gap-2 uppercase tracking-wider">
+                <DollarSign className="w-5 h-5 text-emerald-600" />
+                <span>Voice-Influenced Booking Revenue ($ USD)</span>
+              </h2>
+              <p className="text-xs text-slate-500 font-medium">Direct PMS reservations booked or modified via AI Receptionist conversations.</p>
+            </div>
+            <span className="text-sm font-extrabold text-emerald-700 bg-emerald-50 border border-emerald-200 px-3.5 py-1.5 rounded-xl">
+              $250,400 Total Revenue
+            </span>
           </div>
 
-          <div className="bg-white/90 backdrop-blur-xl rounded-3xl border border-slate-200/80 p-6 space-y-3 shadow-xl shadow-slate-200/40 hover:shadow-2xl hover:border-purple-300/80 transition-all duration-300">
-            <span className="text-xs font-semibold text-slate-500 uppercase tracking-wider">Direct Voice Revenue</span>
-            <p className="text-3xl font-black text-[#a855f7] font-mono">{currentMonthData.revenueSecured}</p>
-            <p className="text-xs text-emerald-600 font-bold">From direct room reservations</p>
-          </div>
-
-          <div className="bg-white/90 backdrop-blur-xl rounded-3xl border border-slate-200/80 p-6 space-y-3 shadow-xl shadow-slate-200/40 hover:shadow-2xl hover:border-purple-300/80 transition-all duration-300">
-            <span className="text-xs font-semibold text-slate-500 uppercase tracking-wider">AI Automated Resolution</span>
-            <p className="text-3xl font-black text-slate-900 font-mono">{currentMonthData.positiveSentiment}</p>
-            <p className="text-xs text-slate-500">Zero human staff intervention</p>
+          <div className="h-[300px] flex items-end gap-4 pt-8 px-4 border-b border-slate-200/90">
+            {REVENUE_DATA.map((item, idx) => {
+              const heightPercent = Math.round((item.value / maxRevenue) * 100);
+              return (
+                <div key={idx} className="flex-1 flex flex-col items-center gap-2 group">
+                  <span className="text-[11px] font-mono text-emerald-700 opacity-0 group-hover:opacity-100 transition-opacity font-extrabold">
+                    ${(item.value / 1000).toFixed(1)}k ({item.bookings} bks)
+                  </span>
+                  <div
+                    className="w-full bg-gradient-to-t from-emerald-600 to-teal-500 rounded-t-2xl transition-all duration-500 group-hover:brightness-110 shadow-sm"
+                    style={{ height: `${heightPercent}%` }}
+                  ></div>
+                  <span className="text-xs text-slate-500 font-bold">{item.day}</span>
+                </div>
+              );
+            })}
           </div>
         </div>
       )}
 
-      {/* REVENUE TAB */}
-      {activeTab === "revenue" && (
-        <div className="bg-white/90 backdrop-blur-xl rounded-3xl border border-slate-200/80 p-6 sm:p-8 space-y-4 shadow-xl shadow-slate-200/40">
-          <h2 className="text-sm font-extrabold text-slate-900">Revenue Breakdown for {selectedMonth}</h2>
-          <div className="space-y-3">
-            {[
-              { type: "Executive Suite Direct Bookings", amount: "$28,400.00", count: "24 Reservations" },
-              { type: "Penthouse & VIP Bookings", amount: "$14,500.00", count: "12 Reservations" },
-              { type: "Dining & Tasting Menu Holds", amount: "$5,350.00", count: "12 Table Bookings" }
-            ].map((item, i) => (
-              <div key={i} className="p-4 rounded-2xl bg-slate-50/80 border border-slate-200/70 flex items-center justify-between hover:border-purple-300/80 transition-colors">
-                <div>
-                  <span className="font-bold text-slate-900 text-xs block">{item.type}</span>
-                  <span className="text-[11px] text-slate-500">{item.count}</span>
+      {/* Tab 3: Intent Distribution */}
+      {activeTab === "intents" && (
+        <div className="p-6 md:p-8 rounded-3xl bg-white border border-slate-200/90 space-y-6 shadow-xl">
+          <div className="space-y-1">
+            <h2 className="text-base font-extrabold text-slate-900 uppercase tracking-wider">Guest Call Intent Distribution (%)</h2>
+            <p className="text-xs text-slate-500 font-medium">Classification of guest requests parsed by the NLU intent engine.</p>
+          </div>
+
+          <div className="space-y-4 pt-2">
+            {INTENT_DISTRIBUTION.map((item, idx) => (
+              <div key={idx} className="space-y-1.5 text-xs">
+                <div className="flex justify-between font-bold text-slate-800">
+                  <span>{item.name}</span>
+                  <span className={`font-mono ${item.text} font-extrabold`}>{item.value}%</span>
                 </div>
-                <span className="font-mono font-bold text-emerald-600 text-sm">{item.amount}</span>
+                <div className="w-full bg-slate-100 h-3 rounded-full overflow-hidden border border-slate-200">
+                  <div
+                    className={`h-full ${item.color} rounded-full transition-all duration-500 shadow-sm`}
+                    style={{ width: `${item.value}%` }}
+                  ></div>
+                </div>
               </div>
             ))}
           </div>
         </div>
       )}
-    </div>
-  );
-}
 
-export default function AnalyticsPage() {
-  return (
-    <React.Suspense fallback={<div className="p-8 text-center text-xs text-slate-500">Loading analytics...</div>}>
-      <AnalyticsContent />
-    </React.Suspense>
+      {/* Tab 4: AI Quality Scorecard */}
+      {activeTab === "quality" && (
+        <div className="p-6 md:p-8 rounded-3xl bg-white border border-slate-200/90 space-y-6 shadow-xl">
+          <div className="space-y-1">
+            <h2 className="text-base font-extrabold text-slate-900 uppercase tracking-wider">AI Quality Audit &amp; Safety Summary</h2>
+            <p className="text-xs text-slate-500 font-medium">Real-time evaluation of conversation guardrails and compliance guidelines.</p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
+            <div className="p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-1">
+              <span className="text-slate-500 font-bold block uppercase text-[10px]">Factuality Accuracy Score</span>
+              <span className="text-3xl font-extrabold text-emerald-600">99.8%</span>
+              <p className="text-[11px] text-slate-500 pt-1 font-medium">Knowledge grounding matched 100% against property vector store.</p>
+            </div>
+            <div className="p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-1">
+              <span className="text-slate-500 font-bold block uppercase text-[10px]">Hallucination Flag Rate</span>
+              <span className="text-3xl font-extrabold text-purple-700">0.02%</span>
+              <p className="text-[11px] text-slate-500 pt-1 font-medium">1 flagged out of 5,000 processed turns (Zero impact).</p>
+            </div>
+            <div className="p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-1">
+              <span className="text-slate-500 font-bold block uppercase text-[10px]">PCI-DSS Safety Pass Rate</span>
+              <span className="text-3xl font-extrabold text-teal-600">100%</span>
+              <p className="text-[11px] text-slate-500 pt-1 font-medium">Credit card numbers automatically masked in transcripts.</p>
+            </div>
+          </div>
+        </div>
+      )}
+    </div>
   );
 }

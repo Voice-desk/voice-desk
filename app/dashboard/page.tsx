@@ -119,14 +119,14 @@ export default function SignatureDashboardOverview() {
 
           <a
             href="/dashboard/knowledge"
-            className="px-4 py-2.5 rounded-2xl bg-slate-800/80 hover:bg-slate-700/80 text-slate-100 border border-slate-700/60 font-bold text-xs transition-all flex items-center space-x-2 shadow-sm"
+            className="px-4 py-2.5 rounded-2xl bg-white hover:bg-slate-50 text-slate-700 border border-slate-200/90 font-bold text-xs transition-all flex items-center space-x-2 shadow-sm"
           >
-            <Sparkles className="w-4 h-4 text-purple-400" />
+            <Sparkles className="w-4 h-4 text-purple-600" />
             <span>Knowledge Base</span>
           </a>
 
-          <button className="p-2.5 rounded-2xl border border-slate-700/60 bg-slate-800/80 hover:bg-slate-700/80 text-slate-200 font-bold text-xs shadow-sm transition-colors" title="Export CSV Report">
-            <Download className="w-4 h-4 text-slate-300" />
+          <button className="p-2.5 rounded-2xl border border-slate-200/90 bg-white hover:bg-slate-50 text-slate-700 font-bold text-xs shadow-sm transition-colors" title="Export CSV Report">
+            <Download className="w-4 h-4 text-slate-600" />
           </button>
         </div>
       </div>
@@ -234,7 +234,7 @@ export default function SignatureDashboardOverview() {
                   <span className="text-slate-700">Automated Containment Rate</span>
                   <span className="text-[#a855f7] font-mono">94.8%</span>
                 </div>
-                <div className="w-full h-2.5 bg-slate-800/80 rounded-full overflow-hidden border border-slate-700/50">
+                <div className="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden border border-slate-200/80">
                   <div className="h-full bg-[#a855f7] rounded-full" style={{ width: "94.8%" }} />
                 </div>
                 <p className="text-[11px] text-slate-500 mt-1 font-medium">Only 5.2% transferred to front desk staff.</p>
@@ -243,9 +243,9 @@ export default function SignatureDashboardOverview() {
               <div>
                 <div className="flex justify-between text-xs font-bold mb-1">
                   <span className="text-slate-700">Average Speech Latency</span>
-                  <span className="text-emerald-500 font-mono">280ms</span>
+                  <span className="text-emerald-600 font-mono">280ms</span>
                 </div>
-                <div className="w-full h-2.5 bg-slate-800/80 rounded-full overflow-hidden border border-slate-700/50">
+                <div className="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden border border-slate-200/80">
                   <div className="h-full bg-emerald-500 rounded-full" style={{ width: "92%" }} />
                 </div>
                 <p className="text-[11px] text-slate-500 mt-1 font-medium">Sub-300ms conversational response speed.</p>
