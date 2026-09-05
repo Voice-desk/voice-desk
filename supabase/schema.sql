@@ -224,6 +224,122 @@ CREATE TABLE IF NOT EXISTS public.tool_permissions (
 );
 
 -- ==============================================================================
+-- SCHEMA MIGRATION / COLUMN GUARANTEES FOR PRE-EXISTING TABLES
+-- ==============================================================================
+ALTER TABLE public.profiles ADD COLUMN IF NOT EXISTS email TEXT;
+ALTER TABLE public.profiles ADD COLUMN IF NOT EXISTS full_name TEXT;
+ALTER TABLE public.profiles ADD COLUMN IF NOT EXISTS phone TEXT;
+ALTER TABLE public.profiles ADD COLUMN IF NOT EXISTS organization_name TEXT DEFAULT 'Grand Meridian Resort & Spa';
+ALTER TABLE public.profiles ADD COLUMN IF NOT EXISTS role TEXT DEFAULT 'owner';
+ALTER TABLE public.profiles ADD COLUMN IF NOT EXISTS avatar_url TEXT;
+
+ALTER TABLE public.organizations ADD COLUMN IF NOT EXISTS owner_id UUID REFERENCES auth.users(id) ON DELETE CASCADE;
+ALTER TABLE public.organizations ADD COLUMN IF NOT EXISTS name TEXT;
+ALTER TABLE public.organizations ADD COLUMN IF NOT EXISTS location TEXT DEFAULT 'Miami, FL';
+ALTER TABLE public.organizations ADD COLUMN IF NOT EXISTS timezone TEXT DEFAULT 'America/New_York';
+ALTER TABLE public.organizations ADD COLUMN IF NOT EXISTS pms_type TEXT DEFAULT 'Oracle Opera PMS 24.1';
+ALTER TABLE public.organizations ADD COLUMN IF NOT EXISTS pms_integration_status TEXT DEFAULT 'connected';
+ALTER TABLE public.organizations ADD COLUMN IF NOT EXISTS sip_lines_active INT DEFAULT 4;
+ALTER TABLE public.organizations ADD COLUMN IF NOT EXISTS plan_tier TEXT DEFAULT 'growth';
+
+ALTER TABLE public.organization_members ADD COLUMN IF NOT EXISTS organization_id UUID REFERENCES public.organizations(id) ON DELETE CASCADE;
+ALTER TABLE public.organization_members ADD COLUMN IF NOT EXISTS user_id UUID REFERENCES auth.users(id) ON DELETE CASCADE;
+ALTER TABLE public.organization_members ADD COLUMN IF NOT EXISTS role TEXT DEFAULT 'staff';
+ALTER TABLE public.organization_members ADD COLUMN IF NOT EXISTS status TEXT DEFAULT 'active';
+
+ALTER TABLE public.ai_receptionists ADD COLUMN IF NOT EXISTS organization_id UUID REFERENCES public.organizations(id) ON DELETE CASCADE;
+ALTER TABLE public.ai_receptionists ADD COLUMN IF NOT EXISTS name TEXT DEFAULT 'Victoria - AI Front Desk Executive';
+ALTER TABLE public.ai_receptionists ADD COLUMN IF NOT EXISTS voice_provider TEXT DEFAULT 'elevenlabs';
+ALTER TABLE public.ai_receptionists ADD COLUMN IF NOT EXISTS voice_id TEXT DEFAULT '21m00Tcm4TlvDq8ikWAM';
+ALTER TABLE public.ai_receptionists ADD COLUMN IF NOT EXISTS greeting_message TEXT DEFAULT 'Welcome to Grand Meridian Resort & Spa. How may I assist with your stay today?';
+ALTER TABLE public.ai_receptionists ADD COLUMN IF NOT EXISTS system_prompt TEXT DEFAULT 'You are a warm, highly professional 5-star hotel concierge and front desk AI assistant.';
+ALTER TABLE public.ai_receptionists ADD COLUMN IF NOT EXISTS language TEXT DEFAULT 'en-US';
+ALTER TABLE public.ai_receptionists ADD COLUMN IF NOT EXISTS temperature NUMERIC(3,2) DEFAULT 0.7;
+ALTER TABLE public.ai_receptionists ADD COLUMN IF NOT EXISTS is_active BOOLEAN DEFAULT true;
+
+ALTER TABLE public.phone_numbers ADD COLUMN IF NOT EXISTS organization_id UUID REFERENCES public.organizations(id) ON DELETE CASCADE;
+ALTER TABLE public.phone_numbers ADD COLUMN IF NOT EXISTS receptionist_id UUID REFERENCES public.ai_receptionists(id) ON DELETE SET NULL;
+ALTER TABLE public.phone_numbers ADD COLUMN IF NOT EXISTS phone_number TEXT;
+ALTER TABLE public.phone_numbers ADD COLUMN IF NOT EXISTS friendly_name TEXT;
+ALTER TABLE public.phone_numbers ADD COLUMN IF NOT EXISTS provider TEXT DEFAULT 'twilio';
+ALTER TABLE public.phone_numbers ADD COLUMN IF NOT EXISTS sip_uri TEXT;
+ALTER TABLE public.phone_numbers ADD COLUMN IF NOT EXISTS status TEXT DEFAULT 'active';
+
+ALTER TABLE public.call_logs ADD COLUMN IF NOT EXISTS organization_id UUID REFERENCES public.organizations(id) ON DELETE CASCADE;
+ALTER TABLE public.call_logs ADD COLUMN IF NOT EXISTS receptionist_id UUID REFERENCES public.ai_receptionists(id) ON DELETE SET NULL;
+ALTER TABLE public.call_logs ADD COLUMN IF NOT EXISTS call_id_code TEXT;
+ALTER TABLE public.call_logs ADD COLUMN IF NOT EXISTS caller_name TEXT;
+ALTER TABLE public.call_logs ADD COLUMN IF NOT EXISTS phone_number TEXT;
+ALTER TABLE public.call_logs ADD COLUMN IF NOT EXISTS direction TEXT DEFAULT 'inbound';
+ALTER TABLE public.call_logs ADD COLUMN IF NOT EXISTS intent TEXT;
+ALTER TABLE public.call_logs ADD COLUMN IF NOT EXISTS duration TEXT DEFAULT '2m 15s';
+ALTER TABLE public.call_logs ADD COLUMN IF NOT EXISTS duration_seconds INT DEFAULT 135;
+ALTER TABLE public.call_logs ADD COLUMN IF NOT EXISTS status TEXT DEFAULT 'completed';
+ALTER TABLE public.call_logs ADD COLUMN IF NOT EXISTS transcript TEXT;
+ALTER TABLE public.call_logs ADD COLUMN IF NOT EXISTS recording_url TEXT;
+ALTER TABLE public.call_logs ADD COLUMN IF NOT EXISTS sentiment_score NUMERIC(3,2) DEFAULT 0.95;
+ALTER TABLE public.call_logs ADD COLUMN IF NOT EXISTS pms_sync_status TEXT DEFAULT 'synced';
+ALTER TABLE public.call_logs ADD COLUMN IF NOT EXISTS pms_sync_note TEXT;
+
+ALTER TABLE public.reservations ADD COLUMN IF NOT EXISTS organization_id UUID REFERENCES public.organizations(id) ON DELETE CASCADE;
+ALTER TABLE public.reservations ADD COLUMN IF NOT EXISTS call_log_id UUID REFERENCES public.call_logs(id) ON DELETE SET NULL;
+ALTER TABLE public.reservations ADD COLUMN IF NOT EXISTS guest_name TEXT;
+ALTER TABLE public.reservations ADD COLUMN IF NOT EXISTS guest_email TEXT;
+ALTER TABLE public.reservations ADD COLUMN IF NOT EXISTS guest_phone TEXT;
+ALTER TABLE public.reservations ADD COLUMN IF NOT EXISTS room_type TEXT;
+ALTER TABLE public.reservations ADD COLUMN IF NOT EXISTS check_in DATE;
+ALTER TABLE public.reservations ADD COLUMN IF NOT EXISTS check_out DATE;
+ALTER TABLE public.reservations ADD COLUMN IF NOT EXISTS guests_count INT DEFAULT 2;
+ALTER TABLE public.reservations ADD COLUMN IF NOT EXISTS amount NUMERIC(10,2);
+ALTER TABLE public.reservations ADD COLUMN IF NOT EXISTS status TEXT DEFAULT 'confirmed';
+ALTER TABLE public.reservations ADD COLUMN IF NOT EXISTS pms_reservation_id TEXT;
+
+ALTER TABLE public.knowledge_base ADD COLUMN IF NOT EXISTS organization_id UUID REFERENCES public.organizations(id) ON DELETE CASCADE;
+ALTER TABLE public.knowledge_base ADD COLUMN IF NOT EXISTS title TEXT;
+ALTER TABLE public.knowledge_base ADD COLUMN IF NOT EXISTS category TEXT DEFAULT 'Hotel Policy';
+ALTER TABLE public.knowledge_base ADD COLUMN IF NOT EXISTS content TEXT;
+ALTER TABLE public.knowledge_base ADD COLUMN IF NOT EXISTS is_published BOOLEAN DEFAULT true;
+
+ALTER TABLE public.customers ADD COLUMN IF NOT EXISTS organization_id UUID REFERENCES public.organizations(id) ON DELETE CASCADE;
+ALTER TABLE public.customers ADD COLUMN IF NOT EXISTS name TEXT;
+ALTER TABLE public.customers ADD COLUMN IF NOT EXISTS phone TEXT;
+ALTER TABLE public.customers ADD COLUMN IF NOT EXISTS email TEXT;
+ALTER TABLE public.customers ADD COLUMN IF NOT EXISTS vip_tier TEXT DEFAULT 'gold';
+ALTER TABLE public.customers ADD COLUMN IF NOT EXISTS total_stays INT DEFAULT 1;
+ALTER TABLE public.customers ADD COLUMN IF NOT EXISTS total_spent NUMERIC(10,2) DEFAULT 0.00;
+ALTER TABLE public.customers ADD COLUMN IF NOT EXISTS notes TEXT;
+
+ALTER TABLE public.escalations ADD COLUMN IF NOT EXISTS organization_id UUID REFERENCES public.organizations(id) ON DELETE CASCADE;
+ALTER TABLE public.escalations ADD COLUMN IF NOT EXISTS call_log_id UUID REFERENCES public.call_logs(id) ON DELETE SET NULL;
+ALTER TABLE public.escalations ADD COLUMN IF NOT EXISTS reason TEXT;
+ALTER TABLE public.escalations ADD COLUMN IF NOT EXISTS priority TEXT DEFAULT 'medium';
+ALTER TABLE public.escalations ADD COLUMN IF NOT EXISTS transferred_to_number TEXT;
+ALTER TABLE public.escalations ADD COLUMN IF NOT EXISTS transferred_to_name TEXT DEFAULT 'Duty Manager';
+ALTER TABLE public.escalations ADD COLUMN IF NOT EXISTS status TEXT DEFAULT 'pending';
+
+ALTER TABLE public.audit_logs ADD COLUMN IF NOT EXISTS organization_id UUID REFERENCES public.organizations(id) ON DELETE CASCADE;
+ALTER TABLE public.audit_logs ADD COLUMN IF NOT EXISTS user_id UUID REFERENCES auth.users(id) ON DELETE SET NULL;
+ALTER TABLE public.audit_logs ADD COLUMN IF NOT EXISTS action TEXT;
+ALTER TABLE public.audit_logs ADD COLUMN IF NOT EXISTS details JSONB;
+ALTER TABLE public.audit_logs ADD COLUMN IF NOT EXISTS ip_address TEXT;
+
+ALTER TABLE public.super_admins ADD COLUMN IF NOT EXISTS user_id UUID REFERENCES auth.users(id) ON DELETE CASCADE;
+ALTER TABLE public.super_admins ADD COLUMN IF NOT EXISTS email TEXT;
+ALTER TABLE public.super_admins ADD COLUMN IF NOT EXISTS admin_level TEXT DEFAULT 'super_admin';
+ALTER TABLE public.super_admins ADD COLUMN IF NOT EXISTS granted_by UUID REFERENCES auth.users(id);
+
+ALTER TABLE public.system_tools ADD COLUMN IF NOT EXISTS name TEXT;
+ALTER TABLE public.system_tools ADD COLUMN IF NOT EXISTS purpose TEXT;
+ALTER TABLE public.system_tools ADD COLUMN IF NOT EXISTS category TEXT DEFAULT 'Booking';
+ALTER TABLE public.system_tools ADD COLUMN IF NOT EXISTS target_system TEXT;
+
+ALTER TABLE public.tool_permissions ADD COLUMN IF NOT EXISTS organization_id UUID REFERENCES public.organizations(id) ON DELETE CASCADE;
+ALTER TABLE public.tool_permissions ADD COLUMN IF NOT EXISTS tool_id UUID REFERENCES public.system_tools(id) ON DELETE CASCADE;
+ALTER TABLE public.tool_permissions ADD COLUMN IF NOT EXISTS permission TEXT DEFAULT 'Allowed';
+ALTER TABLE public.tool_permissions ADD COLUMN IF NOT EXISTS requires_confirmation TEXT DEFAULT 'No';
+ALTER TABLE public.tool_permissions ADD COLUMN IF NOT EXISTS enabled BOOLEAN DEFAULT true;
+
+-- ==============================================================================
 -- 14. AUTOMATIC PROFILE & ORGANIZATION PROVISIONING TRIGGER
 -- ==============================================================================
 CREATE OR REPLACE FUNCTION public.handle_new_user()
