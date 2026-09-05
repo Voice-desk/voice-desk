@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useActionState, useState } from "react";
 import { SYSTEM_BRAND_CONFIG } from "@/lib/brand-config";
 import { createClient } from "@/lib/supabase/client";
 import {
@@ -17,6 +17,7 @@ import {
   Loader2,
   Zap
 } from "lucide-react";
+import { ActionState, mutate } from "@/lib/actions/mutate";
 
 export default function LoginPage() {
   const [email, setEmail] = useState("");
@@ -25,7 +26,12 @@ export default function LoginPage() {
   const [remember, setRemember] = useState(false);
   const [loading, setLoading] = useState(false);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
-
+  const [state, formAction, isPending] = useActionState<ActionState, FormData>(
+    async (prevState: ActionState, formData: FormData) => {
+      return await mutate("/api/login", "POST", prevState, formData, "/dashboard");
+    },
+    { status: "idle" }
+  );
   const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault();
     setLoading(true);
@@ -54,7 +60,10 @@ export default function LoginPage() {
     setLoading(false);
     setErrorMessage("Google/Gmail sign-in is coming soon. Please log in with your email and password for now.");
   };
-
+  console.log(state)
+  const isLoading = isPending || loading;
+  const activeErrorMessage = errorMessage || (state.status === "error" ? state.message : null);
+  const isSuccess = state.status === "success";
   return (
     <div className="auth-page flex min-h-screen bg-slate-50 font-sans text-slate-900 selection:bg-[#a855f7] selection:text-white">
       {/* Left Sidebar Pane (Desktop) */}
@@ -160,21 +169,22 @@ export default function LoginPage() {
           </div>
 
           {/* Error Message Alert */}
-          {errorMessage && (
+          {activeErrorMessage && (
             <div className="p-3.5 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-xs font-semibold flex items-start gap-2 animate-fadeIn">
               <AlertCircle className="w-4 h-4 text-rose-600 shrink-0 mt-0.5" />
-              <span>{errorMessage}</span>
+              <span>{activeErrorMessage}</span>
             </div>
           )}
 
           {/* Form */}
-          <form onSubmit={handleLogin} className="space-y-4">
+          <form action={formAction} className="space-y-4">
             <div className="space-y-1.5">
               <label htmlFor="email" className="block text-xs font-bold text-slate-700 uppercase tracking-wider">
                 Email
               </label>
               <input
                 id="email"
+                name="email"
                 type="email"
                 required
                 value={email}
@@ -199,6 +209,7 @@ export default function LoginPage() {
               <div className="relative">
                 <input
                   id="password"
+                  name="password"
                   type={showPassword ? "text" : "password"}
                   required
                   value={password}
@@ -236,10 +247,10 @@ export default function LoginPage() {
 
             <button
               type="submit"
-              disabled={loading}
+              disabled={isLoading}
               className="w-full h-11 rounded-xl bg-[#a855f7] hover:bg-purple-700 disabled:opacity-70 text-white text-sm font-bold transition-all shadow-md shadow-purple-500/25 flex items-center justify-center gap-2"
             >
-              {loading ? <Loader2 className="w-4 h-4 animate-spin" /> : "Sign in"}
+              {isLoading ? <Loader2 className="w-4 h-4 animate-spin" /> : "Sign in"}
             </button>
           </form>
 
@@ -257,7 +268,7 @@ export default function LoginPage() {
           <button
             type="button"
             onClick={handleGoogleLogin}
-            disabled={loading}
+            disabled={isLoading}
             className="google-auth-button w-full h-10 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-xs font-bold transition-colors flex items-center justify-center gap-2 shadow-xs"
           >
             <svg className="size-4" viewBox="0 0 24 24">
