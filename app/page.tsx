@@ -33,6 +33,7 @@ import {
 
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import Link from "next/link";
 
 // ============================================================================
 // TYPES & MOCK DATA STRUCTURES FOR UI ENGINEERS
@@ -398,22 +399,22 @@ export default function PublicConversionHomepage() {
 
             {/* Hero Primary Actions */}
             <div className="pt-4 flex flex-col sm:flex-row items-center justify-center gap-4">
-              <a
+              <Link
                 href="/signup"
                 className="w-full sm:w-auto px-8 py-4 rounded-2xl bg-gradient-to-r from-indigo-600 via-blue-600 to-indigo-700 hover:from-indigo-700 hover:to-blue-800 text-white text-base sm:text-lg font-bold shadow-xl shadow-indigo-500/25 transition-all hover:scale-[1.02] active:scale-[0.98] flex items-center justify-center space-x-3"
               >
                 <PhoneIncoming className="w-5 h-5" />
                 <span>Start Free — Go Live in Minutes</span>
                 <ArrowRight className="w-5 h-5" />
-              </a>
+              </Link>
 
-              <a
+              <Link
                 href="/login"
                 className="w-full sm:w-auto px-8 py-4 rounded-2xl bg-white hover:bg-slate-100 text-slate-800 text-base sm:text-lg font-bold border border-slate-200/90 shadow-md transition-all flex items-center justify-center space-x-2"
               >
                 <Mic className="w-5 h-5 text-indigo-600" />
                 <span>Try Live Demo</span>
-              </a>
+              </Link>
             </div>
 
             <p className="text-xs text-slate-500 pt-1">
@@ -953,18 +954,18 @@ export default function PublicConversionHomepage() {
             Join hundreds of hotels and restaurants already saving hours and closing direct bookings 24/7.
           </p>
           <div className="pt-2 flex flex-col sm:flex-row items-center justify-center gap-4">
-            <a
+            <Link
               href="/signup"
               className="w-full sm:w-auto px-8 py-4 rounded-2xl bg-white text-indigo-700 hover:bg-slate-100 text-base font-bold shadow-xl transition-all"
             >
               Start Your 1 Month Free Trial
-            </a>
-            <a
+            </Link>
+            <Link
               href="/login"
               className="w-full sm:w-auto px-8 py-4 rounded-2xl bg-indigo-500/30 hover:bg-indigo-500/50 text-white border border-indigo-300/40 text-base font-bold transition-all"
             >
               Try Live Demo
-            </a>
+            </Link>
           </div>
         </div>
       </section>

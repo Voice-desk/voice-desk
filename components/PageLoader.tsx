@@ -9,7 +9,7 @@ export default function PageLoader() {
     const startedAt = performance.now();
 
     const hideLoader = () => {
-      const remainingTime = Math.max(0, 1400 - (performance.now() - startedAt));
+      const remainingTime = Math.max(0, 150 - (performance.now() - startedAt));
       window.setTimeout(() => {
         window.requestAnimationFrame(() => setVisible(false));
       }, remainingTime);
