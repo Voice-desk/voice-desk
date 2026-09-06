@@ -26,6 +26,7 @@ import {
 } from "lucide-react";
 
 import VoicePreviewer from "@/components/VoicePreviewer";
+import { useUserOrg } from "@/lib/hooks/useUserOrg";
 
 // Real-world operational guest call records
 interface LiveGuestCall {
@@ -43,6 +44,10 @@ interface LiveGuestCall {
 
 export default function SignatureDashboardOverview() {
   const [timeFilter, setTimeFilter] = useState<"24H" | "7D" | "30D" | "90D">("30D");
+  const { user, organization, receptionist, hasCallLogs, isDemoMode, toggleDemoMode } = useUserOrg();
+
+  const activeOrgName = organization?.name || "Your Hotel & Hospitality Workspace";
+  const recepName = receptionist?.name || "Victoria - Front Desk Executive";
 
   // Hand-curated guest calls with realistic hospitality scenarios
   const activeGuestCalls: LiveGuestCall[] = useMemo(() => [
@@ -94,21 +99,33 @@ export default function SignatureDashboardOverview() {
           <div className="flex items-center space-x-2">
             <span className="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse" />
             <span className="text-xs font-bold text-slate-500 uppercase tracking-wider">
-              Live Property Operations ·{" "}
-              <span>Oracle Opera PMS 24.1 Synced</span>
+              {activeOrgName} ·{" "}
+              <span>{organization?.pmsType || "Oracle Opera PMS 24.1"} Synced</span>
             </span>
           </div>
 
           <h1 className="text-2xl sm:text-4xl font-black tracking-tight text-slate-900">
-            Operations Command Center
+            {activeOrgName} Command Center
           </h1>
           <p className="text-xs sm:text-sm text-slate-600 max-w-2xl leading-relaxed">
-            Your virtual receptionist Victoria handled <strong className="text-slate-900">1,482 guest calls</strong> this month with 0 missed inquiries and instant room inventory locking.
+            Your virtual receptionist <strong className="text-slate-900">{recepName}</strong> is online and ready for 24/7 guest reservations, FAQs, and phone assistance.
           </p>
         </div>
 
         {/* Action Controls */}
         <div className="flex flex-wrap items-center gap-3">
+          <button
+            onClick={toggleDemoMode}
+            className={`px-4 py-2.5 rounded-2xl font-bold text-xs transition-all flex items-center space-x-2 border shadow-sm ${
+              isDemoMode
+                ? "bg-purple-100 text-purple-800 border-purple-300"
+                : "bg-slate-100 hover:bg-slate-200 text-slate-700 border-slate-200"
+            }`}
+          >
+            <Sparkles className="w-4 h-4 text-purple-600" />
+            <span>{isDemoMode ? "Showing Demo Data" : "Preview Demo Data"}</span>
+          </button>
+
           <a
             href="/dashboard/ai"
             className="px-4 py-2.5 rounded-2xl bg-[#a855f7] hover:bg-[#9333ea] text-white font-bold text-xs shadow-md shadow-purple-500/20 transition-all flex items-center space-x-2"
@@ -118,18 +135,91 @@ export default function SignatureDashboardOverview() {
           </a>
 
           <a
-            href="/dashboard/knowledge"
+            href="/onboarding"
             className="px-4 py-2.5 rounded-2xl bg-white hover:bg-slate-50 text-slate-700 border border-slate-200/90 font-bold text-xs transition-all flex items-center space-x-2 shadow-sm"
           >
-            <Sparkles className="w-4 h-4 text-purple-600" />
-            <span>Knowledge Base</span>
+            <Zap className="w-4 h-4 text-purple-600" />
+            <span>Setup Wizard</span>
           </a>
-
-          <button className="p-2.5 rounded-2xl border border-slate-200/90 bg-white hover:bg-slate-50 text-slate-700 font-bold text-xs shadow-sm transition-colors" title="Export CSV Report">
-            <Download className="w-4 h-4 text-slate-600" />
-          </button>
         </div>
       </div>
+
+      {/* Fresh Account Welcome & Onboarding Banner if account is fresh & not in demo mode */}
+      {!hasCallLogs && !isDemoMode && (
+        <div className="bg-gradient-to-r from-purple-900 via-indigo-900 to-slate-900 text-white rounded-3xl p-6 sm:p-8 shadow-2xl space-y-6 relative overflow-hidden">
+          <div className="pointer-events-none absolute -right-16 -top-16 w-72 h-72 bg-purple-500/20 rounded-full blur-3xl" />
+          <div className="relative z-10 space-y-3">
+            <div className="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-white/10 text-purple-200 text-xs font-extrabold backdrop-blur-md border border-white/10">
+              <Sparkles className="w-3.5 h-3.5 text-purple-300" />
+              <span>Fresh Account Setup Checklist</span>
+            </div>
+            <h2 className="text-xl sm:text-3xl font-extrabold tracking-tight text-white">
+              Welcome to Voice Desk AI, {user?.fullName || "Partner"}!
+            </h2>
+            <p className="text-xs sm:text-sm text-purple-200 max-w-2xl leading-relaxed">
+              Your new workspace for <strong>{activeOrgName}</strong> has been initialized with default AI receptionist <strong>{recepName}</strong>. Follow the quick start checklist below to go live.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 relative z-10 pt-2">
+            <a
+              href="/onboarding"
+              className="p-4 rounded-2xl bg-white/10 hover:bg-white/15 border border-white/15 transition-all space-y-2 group"
+            >
+              <div className="w-8 h-8 rounded-xl bg-purple-500/30 text-purple-200 flex items-center justify-center font-bold text-xs group-hover:scale-110 transition-transform">
+                1
+              </div>
+              <h3 className="font-bold text-sm text-white flex items-center justify-between">
+                <span>Activation Wizard</span>
+                <ArrowRight className="w-3.5 h-3.5 text-purple-300 group-hover:translate-x-1 transition-transform" />
+              </h3>
+              <p className="text-xs text-purple-200">Configure check-in times, amenities, and hotel policies in 14 guided steps.</p>
+            </a>
+
+            <a
+              href="/dashboard/ai/test-lab"
+              className="p-4 rounded-2xl bg-white/10 hover:bg-white/15 border border-white/15 transition-all space-y-2 group"
+            >
+              <div className="w-8 h-8 rounded-xl bg-purple-500/30 text-purple-200 flex items-center justify-center font-bold text-xs group-hover:scale-110 transition-transform">
+                2
+              </div>
+              <h3 className="font-bold text-sm text-white flex items-center justify-between">
+                <span>Test Call Lab</span>
+                <ArrowRight className="w-3.5 h-3.5 text-purple-300 group-hover:translate-x-1 transition-transform" />
+              </h3>
+              <p className="text-xs text-purple-200">Test talking with your AI receptionist live in your browser before connecting phone lines.</p>
+            </a>
+
+            <a
+              href="/dashboard/knowledge"
+              className="p-4 rounded-2xl bg-white/10 hover:bg-white/15 border border-white/15 transition-all space-y-2 group"
+            >
+              <div className="w-8 h-8 rounded-xl bg-purple-500/30 text-purple-200 flex items-center justify-center font-bold text-xs group-hover:scale-110 transition-transform">
+                3
+              </div>
+              <h3 className="font-bold text-sm text-white flex items-center justify-between">
+                <span>Knowledge Base</span>
+                <ArrowRight className="w-3.5 h-3.5 text-purple-300 group-hover:translate-x-1 transition-transform" />
+              </h3>
+              <p className="text-xs text-purple-200">Add hotel FAQs, dining hours, room rates, and guest services info.</p>
+            </a>
+
+            <a
+              href="/dashboard/phone-numbers"
+              className="p-4 rounded-2xl bg-white/10 hover:bg-white/15 border border-white/15 transition-all space-y-2 group"
+            >
+              <div className="w-8 h-8 rounded-xl bg-purple-500/30 text-purple-200 flex items-center justify-center font-bold text-xs group-hover:scale-110 transition-transform">
+                4
+              </div>
+              <h3 className="font-bold text-sm text-white flex items-center justify-between">
+                <span>Phone Lines &amp; SIP</span>
+                <ArrowRight className="w-3.5 h-3.5 text-purple-300 group-hover:translate-x-1 transition-transform" />
+              </h3>
+              <p className="text-xs text-purple-200">Provision a toll-free or local phone number to take live guest calls.</p>
+            </a>
+          </div>
+        </div>
+      )}
 
       {/* ============================================================================
           2. PRIMARY METRICS GRID
@@ -143,13 +233,17 @@ export default function SignatureDashboardOverview() {
             </div>
             <span className="inline-flex items-center space-x-1 px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200/80 text-xs font-bold">
               <TrendingUp className="w-3.5 h-3.5 mr-0.5 text-emerald-600" />
-              <span>+12.8%</span>
+              <span>{hasCallLogs || isDemoMode ? "+12.8%" : "0.0%"}</span>
             </span>
           </div>
           <div>
-            <span className="text-xs font-semibold text-slate-500 block">Total Calls Processed (30d)</span>
-            <p className="text-3xl font-black text-slate-900 font-mono tracking-tight mt-1">1,284</p>
-            <p className="text-xs text-slate-400 mt-1">100% answer rate within 1 ring</p>
+            <span className="text-xs font-semibold text-slate-500 block">Total Calls Processed</span>
+            <p className="text-3xl font-black text-slate-900 font-mono tracking-tight mt-1">
+              {hasCallLogs || isDemoMode ? "1,284" : "0"}
+            </p>
+            <p className="text-xs text-slate-400 mt-1">
+              {hasCallLogs || isDemoMode ? "100% answer rate within 1 ring" : "Ready to take incoming guest calls"}
+            </p>
           </div>
         </div>
 
@@ -161,13 +255,15 @@ export default function SignatureDashboardOverview() {
             </div>
             <span className="inline-flex items-center space-x-1 px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200/80 text-xs font-bold">
               <TrendingUp className="w-3.5 h-3.5 mr-0.5 text-emerald-600" />
-              <span>+18.4%</span>
+              <span>{hasCallLogs || isDemoMode ? "+18.4%" : "0.0%"}</span>
             </span>
           </div>
           <div>
             <span className="text-xs font-semibold text-slate-500 block">Direct Voice Bookings</span>
-            <p className="text-3xl font-black text-slate-900 font-mono tracking-tight mt-1">186</p>
-            <p className="text-xs text-slate-400 mt-1">Direct Opera PMS reservations</p>
+            <p className="text-3xl font-black text-slate-900 font-mono tracking-tight mt-1">
+              {hasCallLogs || isDemoMode ? "186" : "0"}
+            </p>
+            <p className="text-xs text-slate-400 mt-1">Direct PMS room reservations</p>
           </div>
         </div>
 
@@ -179,12 +275,14 @@ export default function SignatureDashboardOverview() {
             </div>
             <span className="inline-flex items-center space-x-1 px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200/80 text-xs font-bold">
               <TrendingUp className="w-3.5 h-3.5 mr-0.5 text-emerald-600" />
-              <span>+2.1%</span>
+              <span>{hasCallLogs || isDemoMode ? "+2.1%" : "0.0%"}</span>
             </span>
           </div>
           <div>
             <span className="text-xs font-semibold text-slate-500 block">Booking Conversion Rate</span>
-            <p className="text-3xl font-black text-slate-900 font-mono tracking-tight mt-1">14.5%</p>
+            <p className="text-3xl font-black text-slate-900 font-mono tracking-tight mt-1">
+              {hasCallLogs || isDemoMode ? "14.5%" : "0.0%"}
+            </p>
             <p className="text-xs text-slate-400 mt-1">Caller to deposit link conversion</p>
           </div>
         </div>
@@ -198,15 +296,17 @@ export default function SignatureDashboardOverview() {
             </div>
             <span className="inline-flex items-center space-x-1 px-2.5 py-1 rounded-full bg-white/20 text-white text-xs font-bold backdrop-blur-md">
               <TrendingUp className="w-3.5 h-3.5 mr-0.5 text-white" />
-              <span>+16.7%</span>
+              <span>{hasCallLogs || isDemoMode ? "+16.7%" : "0.0%"}</span>
             </span>
           </div>
           <div className="relative z-10">
             <span className="text-xs font-semibold text-purple-200 block">Direct Revenue Secured</span>
             <p className="text-3xl font-black text-white font-mono tracking-tight mt-1">
-              {SYSTEM_BRAND_CONFIG.currency}4,820,000.00
+              {SYSTEM_BRAND_CONFIG.currency}{hasCallLogs || isDemoMode ? "4,820,000.00" : "0.00"}
             </p>
-            <p className="text-xs text-purple-200 mt-1">From 48 room reservations</p>
+            <p className="text-xs text-purple-200 mt-1">
+              {hasCallLogs || isDemoMode ? "From 48 room reservations" : "0 room reservations processed"}
+            </p>
           </div>
         </div>
       </div>
@@ -232,12 +332,16 @@ export default function SignatureDashboardOverview() {
               <div>
                 <div className="flex justify-between text-xs font-bold mb-1">
                   <span className="text-slate-700">Automated Containment Rate</span>
-                  <span className="text-[#a855f7] font-mono">94.8%</span>
+                  <span className="text-[#a855f7] font-mono">
+                    {hasCallLogs || isDemoMode ? "94.8%" : "100.0%"}
+                  </span>
                 </div>
                 <div className="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden border border-slate-200/80">
-                  <div className="h-full bg-[#a855f7] rounded-full" style={{ width: "94.8%" }} />
+                  <div className="h-full bg-[#a855f7] rounded-full" style={{ width: hasCallLogs || isDemoMode ? "94.8%" : "100%" }} />
                 </div>
-                <p className="text-[11px] text-slate-500 mt-1 font-medium">Only 5.2% transferred to front desk staff.</p>
+                <p className="text-[11px] text-slate-500 mt-1 font-medium">
+                  {hasCallLogs || isDemoMode ? "Only 5.2% transferred to front desk staff." : "All guest inquiries ready to be answered autonomously."}
+                </p>
               </div>
 
               <div>
@@ -271,7 +375,7 @@ export default function SignatureDashboardOverview() {
             <span className="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-ping" />
             <h2 className="text-sm font-extrabold text-slate-900">Live Incoming Guest Activity</h2>
             <span className="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-600 border border-slate-200">
-              3 active
+              {hasCallLogs || isDemoMode ? "3 active" : "0 active"}
             </span>
           </div>
 
@@ -296,28 +400,56 @@ export default function SignatureDashboardOverview() {
               </tr>
             </thead>
             <tbody className="divide-y divide-slate-100">
-              {activeGuestCalls.map((call) => (
-                <tr key={call.id} className="hover:bg-purple-50/40 transition-colors">
-                  <td className="py-3 px-3 font-bold text-slate-900">
-                    <span className="block">{call.callerName}</span>
-                    <span className="text-[11px] text-slate-400 font-mono">{call.phoneNumber}</span>
-                  </td>
-                  <td className="py-3 px-3">
-                    <span className={`px-2.5 py-0.5 rounded-md text-[10px] font-bold border ${call.intentBadgeClass}`}>
-                      {call.intent}
-                    </span>
-                  </td>
-                  <td className="py-3 px-3 text-slate-600 font-medium">
-                    {call.assignedProperty}
-                  </td>
-                  <td className="py-3 px-3 font-mono text-slate-600">
-                    {call.duration}
-                  </td>
-                  <td className="py-3 px-3 font-mono text-[#a855f7] font-bold">
-                    {call.pmsSyncNote}
+              {hasCallLogs || isDemoMode ? (
+                activeGuestCalls.map((call) => (
+                  <tr key={call.id} className="hover:bg-purple-50/40 transition-colors">
+                    <td className="py-3 px-3 font-bold text-slate-900">
+                      <span className="block">{call.callerName}</span>
+                      <span className="text-[11px] text-slate-400 font-mono">{call.phoneNumber}</span>
+                    </td>
+                    <td className="py-3 px-3">
+                      <span className={`px-2.5 py-0.5 rounded-md text-[10px] font-bold border ${call.intentBadgeClass}`}>
+                        {call.intent}
+                      </span>
+                    </td>
+                    <td className="py-3 px-3 text-slate-600 font-medium">
+                      {activeOrgName}
+                    </td>
+                    <td className="py-3 px-3 font-mono text-slate-600">
+                      {call.duration}
+                    </td>
+                    <td className="py-3 px-3 font-mono text-[#a855f7] font-bold">
+                      {call.pmsSyncNote}
+                    </td>
+                  </tr>
+                ))
+              ) : (
+                <tr>
+                  <td colSpan={5} className="py-12 text-center text-slate-500 space-y-3">
+                    <div className="w-12 h-12 rounded-2xl bg-purple-50 text-[#a855f7] border border-purple-100 flex items-center justify-center mx-auto">
+                      <PhoneCall className="w-6 h-6 text-[#a855f7]" />
+                    </div>
+                    <p className="font-extrabold text-sm text-slate-900">No live calls logged yet for {activeOrgName}</p>
+                    <p className="text-xs text-slate-500 max-w-md mx-auto">
+                      Your virtual receptionist <strong>{recepName}</strong> is ready. Make a test call in the Test Call Lab or connect your hotel phone line.
+                    </p>
+                    <div className="pt-2 flex justify-center gap-3">
+                      <a
+                        href="/dashboard/ai/test-lab"
+                        className="px-4 py-2 rounded-xl bg-[#a855f7] text-white font-bold text-xs shadow-sm hover:bg-purple-700 transition-colors"
+                      >
+                        Launch Test Call Lab
+                      </a>
+                      <button
+                        onClick={toggleDemoMode}
+                        className="px-4 py-2 rounded-xl bg-slate-100 text-slate-700 font-bold text-xs hover:bg-slate-200 border border-slate-200 transition-colors"
+                      >
+                        Preview Demo Calls
+                      </button>
+                    </div>
                   </td>
                 </tr>
-              ))}
+              )}
             </tbody>
           </table>
         </div>

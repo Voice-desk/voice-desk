@@ -16,12 +16,18 @@ import {
   Bot
 } from "lucide-react";
 
+import { useUserOrg } from "@/lib/hooks/useUserOrg";
+
 function SignatureAIContent() {
   const searchParams = useSearchParams();
   const tabParam = searchParams.get("tab");
   const [activeTab, setActiveTab] = useState<"persona" | "voice" | "tools">("persona");
   const [saved, setSaved] = useState(false);
   const [isPlayingPreview, setIsPlayingPreview] = useState(false);
+  const { organization, receptionist } = useUserOrg();
+
+  const activeOrgName = organization?.name || "Your Hotel & Hospitality Workspace";
+  const recepName = receptionist?.name || "Victoria - Front Desk Executive";
 
   // Personality Sliders
   const [professionalTone, setProfessionalTone] = useState(80);
@@ -186,7 +192,8 @@ function SignatureAIContent() {
               </label>
               <textarea
                 rows={3}
-                defaultValue="Good afternoon! Thank you for calling Grand Meridian Resort & Spa. My name is Victoria, your virtual receptionist. How may I assist your stay today?"
+                key={activeOrgName}
+                defaultValue={`Good afternoon! Thank you for calling ${activeOrgName}. My name is ${recepName.split(' ')[0]}, your virtual receptionist. How may I assist your stay today?`}
                 className="w-full p-4 rounded-2xl border border-slate-200 text-xs text-slate-900 focus:ring-1 focus:ring-[#a855f7] bg-slate-50 font-medium"
               />
             </div>

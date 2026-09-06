@@ -17,7 +17,7 @@ CREATE TABLE IF NOT EXISTS public.profiles (
   full_name TEXT,
   phone TEXT,
   organization_name TEXT DEFAULT 'Grand Meridian Resort & Spa',
-  role TEXT DEFAULT 'owner' CHECK (role IN ('owner', 'admin', 'staff', 'receptionist')),
+  role TEXT DEFAULT 'owner' CHECK (role IN ('owner', 'admin', 'staff', 'receptionist', 'manager', 'frontdesk', 'it', 'other')),
   avatar_url TEXT,
   created_at TIMESTAMPTZ DEFAULT NOW(),
   updated_at TIMESTAMPTZ DEFAULT NOW()
@@ -357,6 +357,11 @@ BEGIN
   user_role := COALESCE(new.raw_user_meta_data->>'role', 'owner');
   user_phone_num := new.raw_user_meta_data->>'phone';
 
+  -- Sanitize role to ensure valid profile role
+  IF user_role NOT IN ('owner', 'admin', 'staff', 'receptionist', 'manager', 'frontdesk', 'it', 'other') THEN
+    user_role := 'owner';
+  END IF;
+
   -- 1. Insert User Profile
   INSERT INTO public.profiles (id, email, full_name, phone, organization_name, role)
   VALUES (
@@ -432,6 +437,9 @@ DROP POLICY IF EXISTS "Users can update their own profile." ON public.profiles;
 
 DROP POLICY IF EXISTS "Owners and members can view organization." ON public.organizations;
 DROP POLICY IF EXISTS "Owners can update organization." ON public.organizations;
+DROP POLICY IF EXISTS "Owners and Admins can update organization." ON public.organizations;
+DROP POLICY IF EXISTS "Members can view team roster." ON public.organization_members;
+DROP POLICY IF EXISTS "Owners and Admins can manage team roster." ON public.organization_members;
 
 DROP POLICY IF EXISTS "Members can view call logs." ON public.call_logs;
 DROP POLICY IF EXISTS "Members can view reservations." ON public.reservations;
@@ -440,6 +448,7 @@ DROP POLICY IF EXISTS "Members can view knowledge base." ON public.knowledge_bas
 DROP POLICY IF EXISTS "Members can view phone numbers." ON public.phone_numbers;
 DROP POLICY IF EXISTS "Members can view customers." ON public.customers;
 DROP POLICY IF EXISTS "Members can view escalations." ON public.escalations;
+DROP POLICY IF EXISTS "Members can view audit logs." ON public.audit_logs;
 
 -- Profiles Policies
 CREATE POLICY "Users can view their own profile."
@@ -458,9 +467,15 @@ CREATE POLICY "Owners and members can view organization."
     id IN (SELECT organization_id FROM public.organization_members WHERE user_id = auth.uid())
   );
 
-CREATE POLICY "Owners can update organization."
+CREATE POLICY "Owners and Admins can update organization."
   ON public.organizations FOR UPDATE
-  USING (auth.uid() = owner_id);
+  USING (
+    auth.uid() = owner_id OR
+    id IN (
+      SELECT organization_id FROM public.organization_members 
+      WHERE user_id = auth.uid() AND role IN ('owner', 'admin')
+    )
+  );
 
 -- Organization Members Policies
 CREATE POLICY "Members can view team roster."
@@ -468,6 +483,16 @@ CREATE POLICY "Members can view team roster."
   USING (
     organization_id IN (
       SELECT organization_id FROM public.organization_members WHERE user_id = auth.uid()
+    )
+  );
+
+CREATE POLICY "Owners and Admins can manage team roster."
+  ON public.organization_members FOR ALL
+  USING (
+    organization_id IN (
+      SELECT id FROM public.organizations WHERE owner_id = auth.uid()
+      UNION
+      SELECT organization_id FROM public.organization_members WHERE user_id = auth.uid() AND role IN ('owner', 'admin')
     )
   );
 

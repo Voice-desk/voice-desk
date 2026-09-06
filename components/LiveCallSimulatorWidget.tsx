@@ -2,11 +2,16 @@
 
 import React, { useState } from "react";
 import { PhoneCall, PhoneIncoming, X, Mic, CheckCircle2, Play } from "lucide-react";
+import { useUserOrg } from "@/lib/hooks/useUserOrg";
 
 export default function LiveCallSimulatorWidget() {
   const [isOpen, setIsOpen] = useState(false);
   const [callState, setCallState] = useState<"idle" | "calling" | "active" | "ended">("idle");
   const [turnIndex, setTurnIndex] = useState(0);
+  const { organization, receptionist } = useUserOrg();
+
+  const activeOrgName = organization?.name || "Your Hotel";
+  const recepFirstName = (receptionist?.name || "Victoria").split(" ")[0];
 
   const handleStartCall = () => {
     setCallState("calling");
@@ -64,7 +69,7 @@ export default function LiveCallSimulatorWidget() {
             {callState === "idle" && (
               <div className="text-center py-4 space-y-3">
                 <p className="text-slate-600 leading-relaxed">
-                  Test your AI receptionist's greeting script, room pricing quotes, and Opera PMS inventory lookup.
+                  Test your AI receptionist&apos;s greeting script, room pricing quotes, and PMS inventory lookup for <strong>{activeOrgName}</strong>.
                 </p>
                 <button
                   onClick={handleStartCall}
@@ -81,7 +86,7 @@ export default function LiveCallSimulatorWidget() {
                 <div className="w-10 h-10 rounded-full bg-purple-100 text-[#a855f7] mx-auto flex items-center justify-center animate-bounce">
                   <PhoneCall className="w-5 h-5" />
                 </div>
-                <p className="font-bold text-purple-700">Connecting to Cloud Gateway...</p>
+                <p className="font-bold text-purple-700">Connecting to {activeOrgName} Gateway...</p>
               </div>
             )}
 
@@ -91,9 +96,9 @@ export default function LiveCallSimulatorWidget() {
                   <span className="text-[10px] font-bold text-[#a855f7] uppercase block">AI Speech Response</span>
                   <p className="font-medium leading-relaxed">
                     {[
-                      "Good afternoon! Thank you for calling Grand Meridian. I am Victoria, your virtual receptionist. How may I assist your stay?",
-                      "I have an Executive King Suite available starting Friday at $250 per night. Would you like me to hold this suite?",
-                      "Perfect! I've reserved the King Suite under your cell number and dispatched your instant deposit link."
+                      `Good afternoon! Thank you for calling ${activeOrgName}. I am ${recepFirstName}, your virtual receptionist. How may I assist your stay?`,
+                      "I have an Executive Suite available starting Friday at $250 per night. Would you like me to hold this suite?",
+                      "Perfect! I've reserved the suite under your cell number and dispatched your instant deposit link."
                     ][turnIndex]}
                   </p>
                 </div>

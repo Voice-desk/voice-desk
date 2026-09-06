@@ -8,8 +8,10 @@ import {
   Search,
   Bot,
   MapPin,
-  Radio
+  Radio,
+  Sparkles
 } from "lucide-react";
+import { useUserOrg } from "@/lib/hooks/useUserOrg";
 
 interface ManagedPhoneNumber {
   id: string;
@@ -24,49 +26,40 @@ interface ManagedPhoneNumber {
   status: "Active" | "Porting" | "Inactive";
 }
 
-const MOCK_NUMBERS: ManagedPhoneNumber[] = [
-  {
-    id: "num-1",
-    number: "+1 (888) 400-8942",
-    label: "Grand Meridian Main Concierge Line",
-    location: "Miami Oceanfront Resort",
-    provider: "Twilio SIP",
-    assignedReceptionist: "Victoria (Voice Desk AI Executive)",
-    routingMode: "24/7 AI Answering",
-    recordingEnabled: true,
-    sipUri: "sip:miami-main@voicedesk-cloud.net",
-    status: "Active"
-  },
-  {
-    id: "num-2",
-    number: "+1 (305) 942-8810",
-    label: "VIP Penthouse & Suite Hotline",
-    location: "Miami Oceanfront Resort",
-    provider: "Twilio SIP",
-    assignedReceptionist: "Victoria (Voice Desk AI Executive)",
-    routingMode: "24/7 AI Answering",
-    recordingEnabled: true,
-    sipUri: "sip:miami-vip@voicedesk-cloud.net",
-    status: "Active"
-  },
-  {
-    id: "num-3",
-    number: "+44 20 7946 0912",
-    label: "Danube Boutique Front Desk",
-    location: "Vienna, Austria",
-    provider: "Telnyx Gateway",
-    assignedReceptionist: "Sofia (Multilingual Spa Specialist)",
-    routingMode: "After-Hours Only",
-    recordingEnabled: true,
-    sipUri: "sip:vienna-desk@voicedesk-cloud.net",
-    status: "Active"
-  }
-];
-
-export default function PhoneNumbersConsolePage() {
-  const [numbers, setNumbers] = useState<ManagedPhoneNumber[]>(MOCK_NUMBERS);
+export default function SignaturePhoneNumbersPage() {
   const [searchQuery, setSearchQuery] = useState("");
   const [notification, setNotification] = useState<string | null>(null);
+  const { organization, receptionist, isDemoMode, toggleDemoMode } = useUserOrg();
+
+  const activeOrgName = organization?.name || "Your Hospitality Organization";
+  const recepName = receptionist?.name || "Victoria (Voice Desk AI Executive)";
+
+  const [numbers, setNumbers] = useState<ManagedPhoneNumber[]>([
+    {
+      id: "num-1",
+      number: "+1 (888) 400-8942",
+      label: `${activeOrgName} Main Concierge Line`,
+      location: organization?.location || "Miami, FL",
+      provider: "Twilio SIP",
+      assignedReceptionist: recepName,
+      routingMode: "24/7 AI Answering",
+      recordingEnabled: true,
+      sipUri: "sip:main@voicedesk-cloud.net",
+      status: "Active"
+    },
+    {
+      id: "num-2",
+      number: "+1 (305) 942-8810",
+      label: `${activeOrgName} VIP Suite Hotline`,
+      location: organization?.location || "Miami, FL",
+      provider: "Twilio SIP",
+      assignedReceptionist: recepName,
+      routingMode: "24/7 AI Answering",
+      recordingEnabled: true,
+      sipUri: "sip:vip@voicedesk-cloud.net",
+      status: "Active"
+    }
+  ]);
 
   const filteredNumbers = numbers.filter(
     (n) =>

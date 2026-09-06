@@ -1,9 +1,7 @@
 "use server";
 
-import { cookies } from "next/headers";
+import { cookies, headers } from "next/headers";
 import { redirect } from "next/navigation";
-
-const BASE_URL = "https://tech-titans-sooty.vercel.app";
 
 export type ActionState<T = unknown> =
   | { status: "idle" }
@@ -11,6 +9,29 @@ export type ActionState<T = unknown> =
   | { status: "success"; data: T };
 
 type Method = "POST" | "PUT" | "PATCH" | "DELETE";
+
+async function getBaseUrl(): Promise<string> {
+  if (process.env.NEXT_PUBLIC_APP_URL) {
+    return process.env.NEXT_PUBLIC_APP_URL.replace(/\/$/, "");
+  }
+  if (process.env.VERCEL_URL) {
+    const url = process.env.VERCEL_URL.startsWith("http")
+      ? process.env.VERCEL_URL
+      : `https://${process.env.VERCEL_URL}`;
+    return url.replace(/\/$/, "");
+  }
+  try {
+    const headersList = await headers();
+    const host = headersList.get("host");
+    const proto = headersList.get("x-forwarded-proto") || "https";
+    if (host) {
+      return `${proto}://${host}`;
+    }
+  } catch {
+    // Ignore error if called outside request context
+  }
+  return "http://localhost:3000";
+}
 
 export async function mutate<T = unknown>(
   path: string,
@@ -39,10 +60,11 @@ export async function mutate<T = unknown>(
   let result: ActionState<T>;
 
   try {
+    const baseUrl = await getBaseUrl();
     const cookieStore = await cookies();
     const token = cookieStore.get("token")?.value;
 
-    const res = await fetch(`${BASE_URL}${path}`, {
+    const res = await fetch(`${baseUrl}${path}`, {
       method,
       headers: {
         "Content-Type": "application/json",

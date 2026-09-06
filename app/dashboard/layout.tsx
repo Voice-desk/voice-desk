@@ -44,6 +44,7 @@ import NotificationCenterModal from "@/components/NotificationCenterModal";
 import CommandPalette from "@/components/CommandPalette";
 import LiveCallSimulatorWidget from "@/components/LiveCallSimulatorWidget";
 import { createClient } from "@/lib/supabase/client";
+import { useUserOrg } from "@/lib/hooks/useUserOrg";
 
 export default function SignatureDashboardLayout({
   children
@@ -58,15 +59,32 @@ export default function SignatureDashboardLayout({
   const [isNotificationOpen, setIsNotificationOpen] = useState(false);
 
   const supabase = createClient();
+  const { user, organization } = useUserOrg();
+
+  const activeOrgName = organization?.name || "My Organization";
+  const userDisplayName = user?.fullName || "Account Owner";
+  const userInitials = user?.initials || "AO";
+  const userRole = user?.role || "Owner";
 
   const [selectedProperty, setSelectedProperty] = useState({
-    name: "Grand Meridian Oceanfront Resort",
-    location: "Miami, FL",
-    lines: "4 SIP Lines Active"
+    name: activeOrgName,
+    location: organization?.location || "Miami, FL",
+    lines: `${organization?.sipLinesActive || 4} SIP Lines Active`
   });
 
+  // Keep selected property updated if organization changes
+  React.useEffect(() => {
+    if (organization?.name) {
+      setSelectedProperty({
+        name: organization.name,
+        location: organization.location || "Miami, FL",
+        lines: `${organization.sipLinesActive || 4} SIP Lines Active`
+      });
+    }
+  }, [organization]);
+
   const properties = [
-    { name: "Grand Meridian Oceanfront Resort", location: "Miami, FL", lines: "4 SIP Lines Active" },
+    { name: activeOrgName, location: organization?.location || "Miami, FL", lines: `${organization?.sipLinesActive || 4} SIP Lines Active` },
     { name: "Danube Boutique Hotel", location: "Vienna, Austria", lines: "2 SIP Lines Active" },
     { name: "Cedar & Co Fine Dining", location: "Lagos, Nigeria", lines: "2 SIP Lines Active" }
   ];
@@ -317,14 +335,14 @@ export default function SignatureDashboardLayout({
           <div className="flex items-center justify-between">
             <div className="flex items-center space-x-2.5 overflow-hidden">
               <div className="w-8 h-8 rounded-full bg-gradient-to-tr from-[#a855f7] to-purple-700 text-white font-black text-xs flex items-center justify-center flex-shrink-0 shadow-xs">
-                EA
+                {userInitials}
               </div>
               <div className="overflow-hidden">
                 <span className="text-xs font-bold text-slate-900 block truncate">
-                  Eleanor Adeyemi
+                  {userDisplayName}
                 </span>
-                <span className="text-[10px] text-slate-400 block truncate font-medium">
-                  Owner · Grand Meridian
+                <span className="text-[10px] text-slate-400 block truncate font-medium capitalize">
+                  {userRole} · {activeOrgName}
                 </span>
               </div>
             </div>
@@ -384,8 +402,8 @@ export default function SignatureDashboardLayout({
             </button>
 
             {/* Profile Avatar */}
-            <div className="w-8 h-8 rounded-full bg-gradient-to-tr from-[#a855f7] to-purple-700 text-white font-black text-xs flex items-center justify-center shadow-xs">
-              EA
+            <div className="w-8 h-8 rounded-full bg-gradient-to-tr from-[#a855f7] to-purple-700 text-white font-black text-xs flex items-center justify-center shadow-xs" title={userDisplayName}>
+              {userInitials}
             </div>
           </div>
         </header>

@@ -26,6 +26,8 @@ import {
   AlertTriangle
 } from "lucide-react";
 
+import { useUserOrg } from "@/lib/hooks/useUserOrg";
+
 interface StepInfo {
   num: number;
   title: string;
@@ -53,11 +55,21 @@ const ONBOARDING_STEPS: StepInfo[] = [
 export default function GuidedOnboardingWizardPage() {
   const [currentStep, setCurrentStep] = useState(1);
   const [activated, setActivated] = useState(false);
+  const { user, organization } = useUserOrg();
 
-  // Form State
-  const [businessName, setBusinessName] = useState("Grand Meridian Resort & Spa");
+  // Form State initialized dynamically from user organization
+  const [businessName, setBusinessName] = useState(organization?.name || "My Hotel Workspace");
   const [propertyType, setPropertyType] = useState("Luxury Hotel & Spa");
-  const [contactEmail, setContactEmail] = useState("concierge@grandmeridian.com");
+  const [contactEmail, setContactEmail] = useState(user?.email || "concierge@hotel.com");
+
+  React.useEffect(() => {
+    if (organization?.name) {
+      setBusinessName(organization.name);
+    }
+    if (user?.email) {
+      setContactEmail(user.email);
+    }
+  }, [organization, user]);
   
   const [address, setAddress] = useState("4400 Ocean Drive, Miami Beach, FL 33139");
   const [timezone, setTimezone] = useState("America/New_York (EST)");

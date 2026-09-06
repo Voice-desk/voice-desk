@@ -36,7 +36,7 @@
 - `/login` - Customer Sign In (Instant UI Bypass & Supabase Auth)
 - `/signup` - Business Registration & 30-Day Free Trial
 - `/forgot-password` - Account Security & Single-Use Password Recovery
-- `/onboarding` - 14-Step Guided Property Activation Wizard
+- `/onboarding` - Guided Property Activation Wizard
 - `/auth/callback` - Supabase PKCE OAuth & Auth Callback Handler
 
 #### 🏨 Property Manager Dashboard (`/dashboard`)
@@ -44,6 +44,7 @@
 - `/dashboard/live` - Real-Time Incoming Calls, Call Queues & Live Call Simulator
 - `/dashboard/ai` - AI Persona Settings & Neural Audio Voice Studio
 - `/dashboard/ai/test-lab` - Real-Time AI Test Call Lab & Decision Trace Inspector
+- `/dashboard/receptionist` - Virtual Receptionist Profile & Voice Customization
 - `/dashboard/flows` - IVR & Conversational AI Call Flow Builder
 - `/dashboard/knowledge` - Hotel FAQs, Knowledge Base & Policy RAG Vector Index
 - `/dashboard/analytics` - Executive Voice Intelligence, Sub-150ms Latency & Revenue Attribution
@@ -53,11 +54,21 @@
 - `/dashboard/quality` - Call Sentiment Audits & AI Handoff Rates
 - `/dashboard/escalation` - Human Front-Desk Transfer & Escalation Rules
 - `/dashboard/roles` - Custom RBAC Permissions & 8-Role Matrix
+- `/dashboard/team` - Property Staff Roster & User Access Governance
 - `/dashboard/reservations` - Direct Voice Room & Table Bookings (Oracle Opera PMS)
+- `/dashboard/appointments` - Guest Appointment & Service Booking Calendar
 - `/dashboard/customers` - Guest CRM Directory & VIP Tier Management
 - `/dashboard/calls` - Audio Transcripts & Voice Recording Playback
+- `/dashboard/logs` - Comprehensive AI Interaction & Telephony Event Logs
+- `/dashboard/messaging` - Guest SMS & Multi-Channel Messaging Gateway
+- `/dashboard/notifications` - Real-Time Staff Alert Rules & Notification Center
 - `/dashboard/outbound` - Automated Guest Outbound Voice Campaigns
+- `/dashboard/services` - Hotel Amenities, Dining & Guest Services Catalog
+- `/dashboard/locations` - Multi-Property Locations & Venue Directory
+- `/dashboard/business-hours` - Property Operating Hours & Schedule Routing
+- `/dashboard/payments` - Guest Payment Collections & Deposit Sync
 - `/dashboard/billing` - Stripe Metered Plans, Invoices & Minute Usage
+- `/dashboard/audit-logs` - System Security & Operational Audit Trail
 - `/dashboard/system-status` - System Status, Service Uptime & Infrastructure Health
 - `/dashboard/settings` - Property Configuration & General Settings
 
@@ -72,6 +83,11 @@
 - `/admin/billing` - Global Stripe MRR, Revenue & Metered Usage
 - `/admin/system` - System Credentials & Secret API Key Vault
 - `/admin/settings` - Master Brand Config, Announcement Banners & Footer/Legal CMS Control
+
+#### ⚡ Backend API Endpoints (`/api`)
+- `/api/register` - Tenant Business Registration & Account Provisioning
+- `/api/login` - User Authentication & Session Management
+- `/api/debug-env` - Environment Configuration Diagnostics
 
 The homepage uses a remote Unsplash hospitality image for its animated hero background. An internet connection is required for that image and the Google Fonts used by the interface.
 
