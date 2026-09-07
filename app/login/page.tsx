@@ -1,8 +1,9 @@
 "use client";
 
-import React, { useActionState, useState } from "react";
+import React, { useState } from "react";
 import { SYSTEM_BRAND_CONFIG } from "@/lib/brand-config";
 import { createClient } from "@/lib/supabase/client";
+import { getSupabaseConfig } from "@/lib/supabase/config";
 import {
   PhoneCall,
   Phone,
@@ -17,7 +18,6 @@ import {
   Loader2,
   Zap
 } from "lucide-react";
-import { ActionState, mutate } from "@/lib/actions/mutate";
 
 export default function LoginPage() {
   const [email, setEmail] = useState("");
@@ -26,12 +26,6 @@ export default function LoginPage() {
   const [remember, setRemember] = useState(false);
   const [loading, setLoading] = useState(false);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
-  const [state, formAction, isPending] = useActionState<ActionState, FormData>(
-    async (prevState: ActionState, formData: FormData) => {
-      return await mutate("/api/login", "POST", prevState, formData, "/dashboard");
-    },
-    { status: "idle" }
-  );
   const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault();
     setLoading(true);
@@ -57,13 +51,38 @@ export default function LoginPage() {
   };
 
   const handleGoogleLogin = async () => {
-    setLoading(false);
-    setErrorMessage("Google/Gmail sign-in is coming soon. Please log in with your email and password for now.");
+    if (!getSupabaseConfig().isConfigured) {
+      setErrorMessage("Supabase authentication is not configured yet.");
+      return;
+    }
+
+    setLoading(true);
+    setErrorMessage(null);
+
+    try {
+      const supabase = createClient();
+      const { error } = await supabase.auth.signInWithOAuth({
+        provider: "google",
+        options: {
+          redirectTo: `${window.location.origin}/auth/callback`,
+        },
+      });
+
+      if (error) {
+        setErrorMessage(
+          error.message?.includes("not enabled") || error.message?.includes("Unsupported provider")
+            ? "Google OAuth is not enabled in your Supabase project yet."
+            : error.message
+        );
+      }
+    } catch (err: any) {
+      setErrorMessage(err.message || "Google sign-in could not be started.");
+    } finally {
+      setLoading(false);
+    }
   };
-  console.log(state)
-  const isLoading = isPending || loading;
-  const activeErrorMessage = errorMessage || (state.status === "error" ? state.message : null);
-  const isSuccess = state.status === "success";
+  const isLoading = loading;
+  const activeErrorMessage = errorMessage;
   return (
     <div className="auth-page flex min-h-screen bg-slate-50 font-sans text-slate-900 selection:bg-[#a855f7] selection:text-white">
       {/* Left Sidebar Pane (Desktop) */}
@@ -177,7 +196,7 @@ export default function LoginPage() {
           )}
 
           {/* Form */}
-          <form action={formAction} className="space-y-4">
+          <form onSubmit={handleLogin} className="space-y-4">
             <div className="space-y-1.5">
               <label htmlFor="email" className="block text-xs font-bold text-slate-700 uppercase tracking-wider">
                 Email

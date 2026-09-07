@@ -1,8 +1,9 @@
 "use client";
 
-import React, { useActionState, useState } from "react";
+import React, { useState } from "react";
 import { SYSTEM_BRAND_CONFIG } from "@/lib/brand-config";
 import { createClient } from "@/lib/supabase/client";
+import { getSupabaseConfig } from "@/lib/supabase/config";
 import {
   PhoneCall,
   Phone,
@@ -17,46 +18,100 @@ import {
   AlertCircle,
   Loader2,
 } from "lucide-react";
-import { ActionState, mutate } from "@/lib/actions/mutate";
 
 export default function SignupPage() {
   const [showPassword, setShowPassword] = useState(false);
   const [googleLoading, setGoogleLoading] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
+  const [successMessage, setSuccessMessage] = useState<string | null>(null);
 
-  const registerAction = mutate.bind(null, "/api/register", "POST");
-  const [state, formAction, isPending] = useActionState(registerAction, {
-    status: "idle",
-  } as ActionState);
+  const handleSignup = async (event: React.FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    const form = event.currentTarget;
+    setIsSubmitting(true);
+    setErrorMessage(null);
+    setSuccessMessage(null);
+
+    const formData = new FormData(form);
+    const businessName = String(formData.get("businessName") ?? "").trim();
+    const fullName = String(formData.get("fullName") ?? "").trim();
+    const email = String(formData.get("email") ?? "").trim().toLowerCase();
+    const password = String(formData.get("password") ?? "");
+    const phone = String(formData.get("phone") ?? "").trim();
+    const role = String(formData.get("role") ?? "owner");
+
+    if (!getSupabaseConfig().isConfigured) {
+      setErrorMessage("Supabase authentication is not configured yet.");
+      setIsSubmitting(false);
+      return;
+    }
+
+    try {
+      const supabase = createClient();
+      const { data, error } = await supabase.auth.signUp({
+        email,
+        password,
+        options: {
+          data: {
+            full_name: fullName,
+            organization_name: businessName,
+            role,
+            phone,
+          },
+          emailRedirectTo: `${(process.env.NEXT_PUBLIC_AUTH_REDIRECT_URL || window.location.origin).replace(/\/$/, "")}/auth/callback?next=/dashboard`,
+        },
+      });
+
+      if (error) {
+        setErrorMessage(error.message);
+      } else if (data.session) {
+        window.location.href = "/dashboard";
+      } else {
+        setSuccessMessage("Account created. Check your email to verify your account before signing in.");
+        form.reset();
+      }
+    } catch (error) {
+      setErrorMessage(error instanceof Error ? error.message : "Account creation failed. Please try again.");
+    } finally {
+      setIsSubmitting(false);
+    }
+  };
 
   const handleGoogleSignup = async () => {
+    if (!getSupabaseConfig().isConfigured) {
+      setErrorMessage("Supabase authentication is not configured yet.");
+      return;
+    }
 
-  
-  
-      // const supabase = createClient();
-      // const { error } = await supabase.auth.signInWithOAuth({
-      //   provider: "google",
-      //   options: {
-      //     redirectTo: `${window.location.origin}/auth/callback`,
-      //   },
-      // });
-      // if (error) {
-      //   setGoogleError(
-      //     error.message?.includes("not enabled") || error.message?.includes("Unsupported provider")
-      //       ? "Google OAuth is not enabled in your Supabase project yet."
-      //       : error.message
-      //   );
-        // setGoogleLoading(false);
-            setErrorMessage("Google/Gmail sign-in is coming soon. Please log in with your email and password for now.");
+    setGoogleLoading(true);
+    setErrorMessage(null);
 
+    try {
+      const supabase = createClient();
+      const { error } = await supabase.auth.signInWithOAuth({
+        provider: "google",
+        options: {
+          redirectTo: `${window.location.origin}/auth/callback`,
+        },
+      });
 
-   
+      if (error) {
+        setErrorMessage(
+          error.message?.includes("not enabled") || error.message?.includes("Unsupported provider")
+            ? "Google OAuth is not enabled in your Supabase project yet."
+            : error.message
+        );
+      }
+    } catch (err: any) {
+      setErrorMessage(err.message || "Google sign-in could not be started.");
+    } finally {
+      setGoogleLoading(false);
+    }
   };
-console.log("state",state)
-  const isLoading = isPending || googleLoading;
-  const activeErrorMessage = errorMessage || (state.status === "error" ? state.message : null);
-  const isSuccess = state.status === "success";
-  const successData = isSuccess ? (state.data as any) : null;
+  const isLoading = isSubmitting || googleLoading;
+  const activeErrorMessage = errorMessage;
+  const isSuccess = Boolean(successMessage);
 
   return (
     <div className="auth-page flex min-h-screen bg-slate-50 font-sans text-slate-900 selection:bg-[#a855f7] selection:text-white">
@@ -171,14 +226,12 @@ console.log("state",state)
             <div className="p-3.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-700 text-xs font-semibold flex items-start gap-2 animate-fadeIn">
               <Shield className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
               <span>
-                {successData?.message ||
-                  "Account created! Check your email to verify your account."}
+                {successMessage}
               </span>
             </div>
           )}
 
-          {/* Pass formAction directly to action attribute */}
-          <form action={formAction} className="space-y-4">
+          <form onSubmit={handleSignup} className="space-y-4">
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div className="space-y-1">
                 <label
@@ -340,7 +393,7 @@ console.log("state",state)
               disabled={isLoading}
               className="w-full h-11 rounded-xl bg-[#a855f7] hover:bg-purple-700 disabled:opacity-70 text-white text-sm font-bold transition-all shadow-md shadow-purple-500/25 flex items-center justify-center gap-2"
             >
-              {isPending ? (
+              {isSubmitting ? (
                 <Loader2 className="w-4 h-4 animate-spin" />
               ) : (
                 "Create business account"

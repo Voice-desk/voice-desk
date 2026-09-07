@@ -11,6 +11,10 @@ export type ActionState<T = unknown> =
 type Method = "POST" | "PUT" | "PATCH" | "DELETE";
 
 async function getBaseUrl(): Promise<string> {
+  if (process.env.NODE_ENV === "development") {
+    return "http://127.0.0.1:3000";
+  }
+
   if (process.env.NEXT_PUBLIC_APP_URL) {
     return process.env.NEXT_PUBLIC_APP_URL.replace(/\/$/, "");
   }
@@ -30,7 +34,7 @@ async function getBaseUrl(): Promise<string> {
   } catch {
     // Ignore error if called outside request context
   }
-  return "http://localhost:3000";
+  return "http://127.0.0.1:3000";
 }
 
 export async function mutate<T = unknown>(

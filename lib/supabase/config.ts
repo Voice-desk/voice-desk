@@ -8,9 +8,16 @@ const PLACEHOLDER_SUPABASE_KEYS = [
   "your-supabase-anon-key",
 ];
 
+function normalizeSupabaseUrl(value: string) {
+  return value.trim().replace(/\/+$/, "").replace(/\/rest\/v1\/?$/, "");
+}
+
 export function getSupabaseConfig() {
-  const url = process.env.NEXT_PUBLIC_SUPABASE_URL?.trim() ?? "";
+  const url = normalizeSupabaseUrl(process.env.NEXT_PUBLIC_SUPABASE_URL ?? "");
   const anonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY?.trim() ?? "";
+  const normalizedPlaceholders = PLACEHOLDER_SUPABASE_URLS.map((item) =>
+    normalizeSupabaseUrl(item)
+  );
 
   return {
     url,
@@ -18,7 +25,7 @@ export function getSupabaseConfig() {
     isConfigured:
       Boolean(url) &&
       Boolean(anonKey) &&
-      !PLACEHOLDER_SUPABASE_URLS.includes(url) &&
+      !normalizedPlaceholders.includes(url) &&
       !PLACEHOLDER_SUPABASE_KEYS.includes(anonKey),
   };
 }
