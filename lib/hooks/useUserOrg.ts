@@ -2,6 +2,7 @@
 
 import { useEffect, useState, useCallback } from "react";
 import { createClient } from "@/lib/supabase/client";
+import { getSupabaseConfig } from "@/lib/supabase/config";
 
 export interface UserProfile {
   id: string;
@@ -55,6 +56,25 @@ export function useUserOrg() {
 
   const fetchUserData = useCallback(async () => {
     setLoading(true);
+
+    if (!getSupabaseConfig().isConfigured) {
+      setUser(null);
+      setOrganization({
+        name: "My Hospitality Organization",
+        location: "Miami, FL",
+        timezone: "America/New_York",
+        pmsType: "Oracle Opera PMS 24.1",
+        sipLinesActive: 4,
+        planTier: "growth",
+      });
+      setReceptionist(null);
+      setHasCallLogs(false);
+      setHasReservations(false);
+      setIsDemoMode(false);
+      setLoading(false);
+      return;
+    }
+
     const supabase = createClient();
 
     try {
