@@ -3,7 +3,7 @@
 import React, { useState } from "react";
 import { SYSTEM_BRAND_CONFIG } from "@/lib/brand-config";
 import { createClient } from "@/lib/supabase/client";
-import { getSupabaseConfig } from "@/lib/supabase/config";
+import { getAuthRedirectOrigin, getSupabaseConfig } from "@/lib/supabase/config";
 import {
   PhoneCall,
   Phone,
@@ -59,7 +59,7 @@ export default function SignupPage() {
             role,
             phone,
           },
-          emailRedirectTo: `${(process.env.NEXT_PUBLIC_AUTH_REDIRECT_URL || window.location.origin).replace(/\/$/, "")}/auth/callback?next=/dashboard`,
+          emailRedirectTo: `${getAuthRedirectOrigin(window.location.origin)}/auth/callback?next=/dashboard`,
         },
       });
 
@@ -89,10 +89,7 @@ export default function SignupPage() {
 
     try {
       const supabase = createClient();
-      const isLocalhost = ["localhost", "127.0.0.1"].includes(window.location.hostname);
-      const redirectOrigin = isLocalhost
-        ? window.location.origin
-        : (process.env.NEXT_PUBLIC_AUTH_REDIRECT_URL || window.location.origin).replace(/\/$/, "");
+      const redirectOrigin = getAuthRedirectOrigin(window.location.origin);
       const { error } = await supabase.auth.signInWithOAuth({
         provider: "google",
         options: {

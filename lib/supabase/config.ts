@@ -30,6 +30,11 @@ export function getSupabaseConfig() {
   };
 }
 
+export function getAuthRedirectOrigin(fallbackOrigin: string) {
+  const configuredOrigin = process.env.NEXT_PUBLIC_AUTH_REDIRECT_URL?.trim();
+  return (configuredOrigin || fallbackOrigin).replace(/\/$/, "");
+}
+
 export function requireSupabaseConfig() {
   const config = getSupabaseConfig();
 
