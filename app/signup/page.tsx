@@ -89,10 +89,14 @@ export default function SignupPage() {
 
     try {
       const supabase = createClient();
+      const isLocalhost = ["localhost", "127.0.0.1"].includes(window.location.hostname);
+      const redirectOrigin = isLocalhost
+        ? window.location.origin
+        : (process.env.NEXT_PUBLIC_AUTH_REDIRECT_URL || window.location.origin).replace(/\/$/, "");
       const { error } = await supabase.auth.signInWithOAuth({
         provider: "google",
         options: {
-          redirectTo: `${window.location.origin}/auth/callback`,
+          redirectTo: `${redirectOrigin}/auth/callback`,
         },
       });
 
