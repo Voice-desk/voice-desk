@@ -45,7 +45,12 @@ export default function HomePage() {
         <div className="landing-hero-inner">
           <div className="landing-hero-copy">
             <div className="landing-kicker reveal-one"><span className="live-dot" /> Your AI front desk is ready</div>
-            <h1 className="reveal-two">The voice that keeps your business <em>moving.</em></h1>
+            <h1 className="hero-title" aria-label="The voice that keeps your business moving.">
+              <span className="hero-title-line" aria-hidden="true"><span>The voice</span></span>
+              <span className="hero-title-line" aria-hidden="true"><span>that keeps</span></span>
+              <span className="hero-title-line" aria-hidden="true"><span>your business</span></span>
+              <span className="hero-title-line" aria-hidden="true"><span><em className="hero-title-accent">moving.</em></span></span>
+            </h1>
             <p className="landing-hero-text reveal-three">Ringlya answers every call with context, completes routine requests, and knows exactly when a human should step in.</p>
             <div className="landing-hero-actions reveal-four">
               <Link href="/signup" className="landing-primary">Build your receptionist <ArrowUpRight aria-hidden="true" /></Link>
