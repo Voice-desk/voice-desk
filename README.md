@@ -9,6 +9,8 @@ The product has four dashboard screens:
 - **Business details** — profile, hours, services, policies, and quick knowledge
 - **Settings** — account, summary emails, and Vapi phone number
 
+The public site includes the redesigned product story at `/` and the launch pricing model at `/pricing`.
+
 ## Stack
 
 - Next.js App Router and Next API routes
@@ -43,6 +45,10 @@ Open `http://localhost:3000`. The local UI and account flow need `DATABASE_URL` 
 6. Make a real test call. Verify a completed outcome, an AI-requested transfer, and staff takeover.
 
 Call recording starts disabled. Turn it on only after implementing the disclosure and consent needed for the countries where calls are made and received.
+
+## Pricing display
+
+The pricing page stays in an honest “Opening soon” state until commercial terms are approved. Set `PRICING_CURRENCY_SYMBOL`, `PRICING_MONTHLY_AMOUNT`, `PRICING_INCLUDED_MINUTES`, and `PRICING_OVERAGE_PER_MINUTE` to publish the final figures without changing page code.
 
 ## Commands
 
