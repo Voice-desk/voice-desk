@@ -1,5 +1,7 @@
 # Tech Titans - Required API Endpoints for Frontend
 
+The simplified redesign now selects **Vapi** for voice orchestration. See [the Vapi integration plan](VAPI_INTEGRATION.md) and [the project flowchart](project-flowchart.html) for the current first-version scope. The endpoint inventory below describes the earlier, larger product; it is not the first-version implementation checklist.
+
 This document outlines all the API endpoints that the frontend application will need based on the current database schema and dashboard features.
 
 ## Status Legend
