@@ -45,11 +45,9 @@ export default function HomePage() {
         <div className="landing-hero-inner">
           <div className="landing-hero-copy">
             <div className="landing-kicker reveal-one"><span className="live-dot" /> Your AI front desk is ready</div>
-            <h1 className="hero-title" aria-label="The voice that keeps your business moving.">
-              <span className="hero-title-line" aria-hidden="true"><span>The voice</span></span>
-              <span className="hero-title-line" aria-hidden="true"><span>that keeps</span></span>
-              <span className="hero-title-line" aria-hidden="true"><span>your business</span></span>
-              <span className="hero-title-line" aria-hidden="true"><span><em className="hero-title-accent">moving.</em></span></span>
+            <h1 className="hero-title" aria-label="Every call. Handled.">
+              <span className="hero-title-line" aria-hidden="true"><span>Every call.</span></span>
+              <span className="hero-title-line" aria-hidden="true"><span><em className="hero-title-accent">Handled.</em></span></span>
             </h1>
             <p className="landing-hero-text reveal-three">Ringlya answers every call with context, completes routine requests, and knows exactly when a human should step in.</p>
             <div className="landing-hero-actions reveal-four">
@@ -101,7 +99,7 @@ export default function HomePage() {
         <div className="intro-orbit" aria-hidden="true">
           <div className="intro-orbit-ring intro-ring-one" />
           <div className="intro-orbit-ring intro-ring-two" />
-          <div className="intro-core"><Image src="/assets/ringlya-logo.png" width={92} height={92} alt="" /></div>
+          <div className="intro-core"><Image src="/assets/ringlya-logo-black.png" width={92} height={92} alt="" /></div>
           <span className="orbit-label orbit-label-one"><BookOpenText />Business facts</span>
           <span className="orbit-label orbit-label-two"><PhoneCall />Live caller</span>
           <span className="orbit-label orbit-label-three"><CalendarCheck2 />Action</span>
@@ -186,7 +184,7 @@ export default function HomePage() {
         <div className="architecture-panel">
           <div className="architecture-copy"><p className="landing-overline light">Built as one system</p><h2>Voice, knowledge, action, and memory.</h2><p>Vapi runs the conversation. Ringlya supplies the approved context, receives authenticated events, saves each outcome in PostgreSQL, and controls transfers from the server.</p><Link href="/pricing" className="text-link-light">Explore pricing <ArrowUpRight /></Link></div>
           <div className="architecture-graphic" aria-label="Ringlya technical flow">
-            <div className="architecture-core"><Image src="/assets/ringlya-logo.png" width={74} height={74} alt="Ringlya" /></div>
+            <div className="architecture-core"><Image src="/assets/ringlya-logo-black.png" width={74} height={74} alt="Ringlya" /></div>
             <div className="architecture-node node-vapi"><Radio /><span>Vapi<small>Conversation</small></span></div>
             <div className="architecture-node node-knowledge"><BookOpenText /><span>Knowledge<small>Approved facts</small></span></div>
             <div className="architecture-node node-data"><Database /><span>PostgreSQL<small>Call memory</small></span></div>
@@ -226,7 +224,7 @@ export default function HomePage() {
 
       <section className="final-cta-section">
         <div className="final-cta-orb orb-left" aria-hidden="true" /><div className="final-cta-orb orb-right" aria-hidden="true" />
-        <span className="final-logo"><Image src="/assets/ringlya-logo.png" width={72} height={72} alt="" /></span>
+        <span className="final-logo"><Image src="/assets/ringlya-logo-black.png" width={72} height={72} alt="" /></span>
         <p className="landing-overline light">Your next call can be different</p>
         <h2>Let Ringlya pick up.</h2>
         <p>Build the AI receptionist around the facts, voice, and transfer rules of your business.</p>
