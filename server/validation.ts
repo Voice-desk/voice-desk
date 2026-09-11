@@ -51,6 +51,12 @@ export const settingsSchema = z.object({
   email_notifications: z.boolean(),
 }).strict();
 
+export const phoneNumberSchema = z.object({
+  vapi_phone_number_id: shortText(120).min(3),
+  number: phone,
+  label: shortText(80).min(2),
+}).strict();
+
 export const captureRequestSchema = z.object({
   kind: z.enum(["booking", "service", "callback"]),
   guest_name: shortText(120).min(1),

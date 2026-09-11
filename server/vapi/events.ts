@@ -39,7 +39,7 @@ export function toolCalls(message: Record<string, unknown>) {
 }
 
 export function eventKey(callId: string, message: Record<string, unknown>) {
-  return createHash("sha256").update(JSON.stringify([callId, message.type, message.timestamp, message.status, message.endedReason, message.artifact ?? null])).digest("hex");
+  return createHash("sha256").update(JSON.stringify([callId, message])).digest("hex");
 }
 
 export function callUpdate(message: Record<string, unknown>) {
@@ -51,13 +51,17 @@ export function callUpdate(message: Record<string, unknown>) {
   const final = message.type === "end-of-call-report" || message.status === "ended";
   const missed = Boolean(reason && /no-answer|did-not-answer|busy|failed-to-connect|customer-did-not-answer|dial-failed/.test(reason));
   // A forwarded call indicates an attempt, not proof that a staff member answered.
-  const status = final ? (missed ? "missed" : reason?.includes("error") ? "failed" : reason?.includes("forwarded") ? "transfer_attempted" : "completed") : "in_progress";
+  const status = message.type === "transfer-update"
+    ? "transferred"
+    : final
+      ? (missed ? "missed" : reason?.includes("error") ? "failed" : reason?.includes("forwarded") ? "transfer_attempted" : "completed")
+      : "in_progress";
   return {
     caller_name: asText(customer.name, 120) ?? "Unknown guest",
     phone_number: asText(customer.number, 40) ?? "Withheld",
     direction: call.type === "outboundPhoneCall" ? "outbound" : "inbound",
     status,
-    event_rank: message.type === "end-of-call-report" ? 3 : final ? 2 : 1,
+    event_rank: message.type === "end-of-call-report" ? 4 : final ? 3 : message.type === "transfer-update" ? 2 : 1,
     started_at: started && Number.isFinite(Date.parse(started)) ? started : null,
     ended_at: ended && Number.isFinite(Date.parse(ended)) ? ended : null,
     duration_seconds: duration !== null && Number.isFinite(duration) ? duration : null,
