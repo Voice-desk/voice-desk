@@ -28,7 +28,7 @@ export const PUT = route(async request => {
        status = 'draft', last_sync_error = NULL, updated_at = now()
      WHERE organization_id = $1
      RETURNING name, greeting_message, language, voice_id, transfer_phone, transfer_hours,
-               recording_enabled, vapi_assistant_id, status`,
+               recording_enabled, vapi_assistant_id, status, last_sync_error`,
     [workspace.id, input.name, input.greeting_message, input.language, input.voice_id,
       input.transfer_phone, JSON.stringify(input.transfer_hours), input.recording_enabled],
   );
