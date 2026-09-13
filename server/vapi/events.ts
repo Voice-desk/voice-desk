@@ -46,7 +46,7 @@ export function callUpdate(message: Record<string, unknown>) {
   const call = asRecord(message.call), artifact = asRecord(message.artifact ?? call.artifact), customer = asRecord(call.customer);
   const analysis = asRecord(message.analysis ?? call.analysis);
   const reason = asText(message.endedReason ?? call.endedReason, 200);
-  const started = asText(call.startedAt), ended = asText(call.endedAt);
+  const started = asText(call.startedAt ?? message.startedAt), ended = asText(call.endedAt ?? message.endedAt);
   const duration = started && ended ? Math.max(0, Math.round((Date.parse(ended) - Date.parse(started)) / 1000)) : null;
   const final = message.type === "end-of-call-report" || message.status === "ended";
   const missed = Boolean(reason && /no-answer|did-not-answer|busy|failed-to-connect|customer-did-not-answer|dial-failed/.test(reason));
@@ -66,7 +66,7 @@ export function callUpdate(message: Record<string, unknown>) {
     ended_at: ended && Number.isFinite(Date.parse(ended)) ? ended : null,
     duration_seconds: duration !== null && Number.isFinite(duration) ? duration : null,
     transcript: asText(artifact.transcript ?? message.transcript ?? call.transcript),
-    summary: asText(analysis.summary, 5000),
+    summary: asText(analysis.summary ?? message.summary ?? call.summary, 5000),
     ended_reason: reason,
   };
 }

@@ -2,8 +2,9 @@ import { body, json, route } from "@/server/http";
 import { query } from "@/server/db";
 import { ApiError } from "@/server/errors";
 import { captureRequestSchema, isWithinHours } from "@/server/validation";
+import { storeVapiCall } from "@/server/vapi/calls";
 import { transferLiveCall } from "@/server/vapi/control";
-import { asRecord, asText, authenticateVapi, callUpdate, eventKey, eventSchema, toolCalls } from "@/server/vapi/events";
+import { asRecord, asText, authenticateVapi, eventKey, eventSchema, toolCalls } from "@/server/vapi/events";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -30,35 +31,6 @@ async function organizationForCall(call: Record<string, unknown>): Promise<Organ
   );
   if (!result.rows[0]) throw new ApiError(404, "No workspace is connected to this Vapi call.", "workspace_not_found");
   return result.rows[0];
-}
-
-async function storeCall(organizationId: string, call: Record<string, unknown>, message: Record<string, unknown>) {
-  const vapiCallId = asText(call.id, 120);
-  if (!vapiCallId) throw new ApiError(400, "The Vapi call ID is missing.");
-  const monitor = asRecord(call.monitor);
-  const update = callUpdate(message);
-  const result = await query<{ id: string }>(
-    `INSERT INTO calls (
-       organization_id, vapi_call_id, caller_name, phone_number, direction, status, summary,
-       transcript, ended_reason, duration_seconds, event_rank, control_url, listen_url, started_at, ended_at
-     ) VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15)
-     ON CONFLICT (vapi_call_id) DO UPDATE SET
-       caller_name = CASE WHEN EXCLUDED.caller_name = 'Unknown guest' THEN calls.caller_name ELSE EXCLUDED.caller_name END,
-       phone_number = CASE WHEN EXCLUDED.phone_number = 'Withheld' THEN calls.phone_number ELSE EXCLUDED.phone_number END,
-       status = CASE WHEN EXCLUDED.event_rank >= calls.event_rank THEN EXCLUDED.status ELSE calls.status END,
-       summary = COALESCE(EXCLUDED.summary, calls.summary), transcript = COALESCE(EXCLUDED.transcript, calls.transcript),
-       ended_reason = COALESCE(EXCLUDED.ended_reason, calls.ended_reason),
-       duration_seconds = COALESCE(EXCLUDED.duration_seconds, calls.duration_seconds),
-       event_rank = GREATEST(calls.event_rank, EXCLUDED.event_rank),
-       control_url = COALESCE(EXCLUDED.control_url, calls.control_url), listen_url = COALESCE(EXCLUDED.listen_url, calls.listen_url),
-       started_at = COALESCE(EXCLUDED.started_at, calls.started_at), ended_at = COALESCE(EXCLUDED.ended_at, calls.ended_at),
-       updated_at = now()
-     RETURNING id`,
-    [organizationId, vapiCallId, update.caller_name, update.phone_number, update.direction, update.status,
-      update.summary, update.transcript, update.ended_reason, update.duration_seconds, update.event_rank,
-      asText(monitor.controlUrl, 2000), asText(monitor.listenUrl, 2000), update.started_at, update.ended_at],
-  );
-  return { id: result.rows[0].id, vapiCallId, update };
 }
 
 async function handleToolCalls(
@@ -139,7 +111,7 @@ export const POST = route(async request => {
   if (!reserved.rows[0]) return json({ received: true, duplicate: true });
 
   try {
-    const stored = await storeCall(organization.id, call, message);
+    const stored = await storeVapiCall(organization.id, message);
     if (message.type === "tool-calls") {
       return json({ results: await handleToolCalls(message, organization, stored.id) });
     }

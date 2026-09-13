@@ -13,6 +13,7 @@ All application routes use Next.js App Router handlers and share code under `ser
 | `/api/receptionist/publish` | POST | Create or update the Vapi assistant |
 | `/api/phone-numbers` | GET, POST | List phone lines or attach an existing Vapi number |
 | `/api/calls` | GET | Recent and live calls for the workspace |
+| `/api/calls/sync` | POST | Backfill matching call history from Vapi for the workspace |
 | `/api/calls/:id` | GET | Call summary and transcript |
 | `/api/calls/:id/takeover` | POST | Transfer a live call to the authenticated staff phone |
 | `/api/settings` | GET, PUT | Account name and call-summary email preferences |

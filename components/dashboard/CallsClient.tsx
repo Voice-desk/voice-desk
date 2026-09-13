@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { ArrowUpRight, CheckCircle2, Clock3, Headphones, PhoneCall, PhoneIncoming, RefreshCw, Sparkles } from "lucide-react";
 
@@ -28,17 +28,37 @@ export default function CallsClient({ initialCalls, takeoverPhone }: { initialCa
   const [calls, setCalls] = useState(initialCalls);
   const [busy, setBusy] = useState<string | null>(null);
   const [message, setMessage] = useState("");
+  const [syncWarning, setSyncWarning] = useState("");
+  const [syncing, setSyncing] = useState(false);
   const live = calls.find(call => ["in_progress", "transfer_requested"].includes(call.status));
   const today = useMemo(() => calls.filter(call => new Date(call.started_at || call.created_at).toDateString() === new Date().toDateString()), [calls]);
 
-  useEffect(() => {
-    const refresh = async () => {
+  const refreshCalls = useCallback(async (sync = false) => {
+    if (sync) setSyncing(true);
+    try {
+      if (sync) {
+        const syncResponse = await fetch("/api/calls/sync", { method: "POST" });
+        setSyncWarning(syncResponse.ok ? "" : "Vapi history could not be refreshed. Showing saved calls instead.");
+      }
       const response = await fetch("/api/calls?limit=50", { cache: "no-store" });
-      if (response.ok) setCalls((await response.json()).calls);
-    };
-    const timer = window.setInterval(refresh, 5000);
-    return () => window.clearInterval(timer);
+      if (!response.ok) {
+        if (sync) setSyncWarning("Call history could not be loaded. Please try again.");
+        return;
+      }
+      const result = await response.json();
+      setCalls(result.calls);
+    } catch {
+      if (sync) setSyncWarning("Vapi history could not be refreshed. Please try again.");
+    } finally {
+      if (sync) setSyncing(false);
+    }
   }, []);
+
+  useEffect(() => {
+    void refreshCalls(true);
+    const timer = window.setInterval(() => void refreshCalls(), 5000);
+    return () => window.clearInterval(timer);
+  }, [refreshCalls]);
 
   async function takeOver(callId: string) {
     if (!takeoverPhone) return;
@@ -53,6 +73,7 @@ export default function CallsClient({ initialCalls, takeoverPhone }: { initialCa
     <div className="space-y-8">
       <div className="page-heading"><div><p className="eyebrow">Call desk</p><h1>Calls that finish the job.</h1><p>Ringlya answers first. Step in only when you choose.</p></div><span className="status-pill"><span className="live-dot" />AI is answering</span></div>
       {message && <div className="notice">{message}</div>}
+      {syncWarning && <div className="form-error">{syncWarning}</div>}
       <section className="grid gap-4 sm:grid-cols-3">
         <Metric icon={PhoneIncoming} label="Calls today" value={String(today.length)} />
         <Metric icon={CheckCircle2} label="Completed" value={String(today.filter(call => call.status === "completed").length)} />
@@ -61,7 +82,7 @@ export default function CallsClient({ initialCalls, takeoverPhone }: { initialCa
 
       {live ? <section className="live-call-card"><div className="flex flex-wrap items-start justify-between gap-5"><div className="flex items-center gap-4"><span className="voice-pulse"><PhoneCall className="size-6" /></span><div><div className="flex items-center gap-2"><span className="live-dot" /><p className="text-xs font-bold uppercase tracking-[.13em] text-[#77b99d]">Live call</p></div><h2 className="mt-2 font-display text-2xl font-bold">{live.caller_name}</h2><p className="text-sm text-[#a7c0b5]">{live.phone_number} · {duration(live.duration_seconds)}</p></div></div><button disabled={busy === live.id || !takeoverPhone || !live.can_take_over} onClick={() => takeOver(live.id)} className="takeover-button">{busy === live.id ? <RefreshCw className="size-4 animate-spin" /> : <Headphones className="size-4" />}Take over on my phone</button></div><div className="mt-8 rounded-3xl bg-white/[.07] p-5"><p className="text-xs font-bold uppercase tracking-[.12em] text-[#8eb2a3]">What’s happening</p><p className="mt-2 text-base text-white">{live.intent || live.summary || "Ringlya is listening and resolving the caller’s request."}</p></div>{!takeoverPhone && <p className="mt-4 text-sm text-[#f5b68e]">Add a staff transfer number in <Link className="underline" href="/dashboard/receptionist">Receptionist</Link> before taking over.</p>}</section> : <section className="empty-live"><span className="grid size-14 place-items-center rounded-3xl bg-[#dceadf]"><Sparkles className="size-6 text-[#2c7358]" /></span><div><h2 className="font-display text-xl font-bold">No active call</h2><p className="mt-1 text-sm text-[#71877f]">The AI will appear here as soon as a call starts.</p></div></section>}
 
-      <section><div className="mb-4 flex items-end justify-between"><div><p className="eyebrow">Recent outcomes</p><h2 className="mt-1 font-display text-2xl font-bold">Call history</h2></div><p className="text-xs text-[#71877f]">Refreshes every 5 seconds</p></div><div className="data-list">{calls.length ? calls.map(call => <article className="data-row" key={call.id}><span className={`call-icon ${call.status === "completed" ? "complete" : ""}`}><PhoneCall className="size-4" /></span><div className="min-w-0 flex-1"><div className="flex items-center gap-2"><p className="truncate font-bold">{call.caller_name}</p><span className="call-status">{call.status.replaceAll("_", " ")}</span></div><p className="mt-1 truncate text-sm text-[#71877f]">{call.summary || call.intent || "No summary yet"}</p></div><div className="hidden text-right sm:block"><p className="text-sm font-semibold">{duration(call.duration_seconds)}</p><p className="text-xs text-[#84968f]">{relative(call.started_at || call.created_at)}</p></div><Link href={`/dashboard/calls/${call.id}`} aria-label="Open call" className="grid size-9 place-items-center rounded-xl border border-[#d7ddd7]"><ArrowUpRight className="size-4" /></Link></article>) : <div className="p-10 text-center text-sm text-[#71877f]">Your first completed call will appear here.</div>}</div></section>
+      <section><div className="mb-4 flex items-end justify-between gap-4"><div><p className="eyebrow">Recent outcomes</p><h2 className="mt-1 font-display text-2xl font-bold">Call history</h2></div><button type="button" onClick={() => void refreshCalls(true)} disabled={syncing} className="secondary-button min-h-0 px-3 py-2 text-xs">{syncing ? <RefreshCw className="size-3.5 animate-spin" /> : <RefreshCw className="size-3.5" />}{syncing ? "Syncing" : "Sync Vapi history"}</button></div><div className="data-list">{calls.length ? calls.map(call => <article className="data-row" key={call.id}><span className={`call-icon ${call.status === "completed" ? "complete" : ""}`}><PhoneCall className="size-4" /></span><div className="min-w-0 flex-1"><div className="flex items-center gap-2"><p className="truncate font-bold">{call.caller_name}</p><span className="call-status">{call.status.replaceAll("_", " ")}</span></div><p className="mt-1 truncate text-sm text-[#71877f]">{call.summary || call.intent || "No summary yet"}</p></div><div className="hidden text-right sm:block"><p className="text-sm font-semibold">{duration(call.duration_seconds)}</p><p className="text-xs text-[#84968f]">{relative(call.started_at || call.created_at)}</p></div><Link href={`/dashboard/calls/${call.id}`} aria-label="Open call" className="grid size-9 place-items-center rounded-xl border border-[#d7ddd7]"><ArrowUpRight className="size-4" /></Link></article>) : <div className="p-10 text-center text-sm text-[#71877f]">No calls have synced yet.</div>}</div></section>
     </div>
   );
 }
