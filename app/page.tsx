@@ -35,7 +35,7 @@ const frequentlyAsked = [
 
 export default function HomePage() {
   return (
-    <main className="marketing-page">
+    <main className="marketing-page landing-page">
       <MarketingNav />
 
       <section className="landing-hero">
@@ -63,7 +63,7 @@ export default function HomePage() {
 
           <div className="hero-visual reveal-three" aria-label="Illustration of Ringlya handling a business call">
             <div className="hero-image-shell">
-              <Image src="/assets/ringlya-hero.png" fill priority sizes="(max-width: 1024px) 100vw, 54vw" alt="Glowing voice orb connecting calls to business actions" />
+              <Image src="/assets/ringlya-hero-v2.png" fill priority sizes="(max-width: 1024px) 100vw, 54vw" alt="3D AI receptionist connecting a phone call to calendar, message, and human handoff actions" />
               <div className="hero-image-shade" />
             </div>
             <div className="hero-call-card float-slow">
