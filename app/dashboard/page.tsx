@@ -10,7 +10,8 @@ export default async function CallsPage() {
   const [calls, receptionist] = await Promise.all([
     query<CallRow>(`SELECT id, caller_name, phone_number, direction, status, intent, summary, duration_seconds,
       started_at, ended_at, created_at, (control_url IS NOT NULL) AS can_take_over
-      FROM calls WHERE organization_id = $1 ORDER BY COALESCE(started_at, created_at) DESC LIMIT 50`, [workspace.id]),
+      FROM calls WHERE organization_id = $1
+      ORDER BY COALESCE(started_at, created_at) DESC, created_at DESC LIMIT 50`, [workspace.id]),
     query<{ transfer_phone: string | null; outbound_ready: boolean }>(
       `SELECT r.transfer_phone,
               (r.vapi_assistant_id IS NOT NULL AND EXISTS (

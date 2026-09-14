@@ -15,7 +15,7 @@ export const GET = route(async request => {
     `SELECT id, caller_name, phone_number, direction, status, intent, summary, duration_seconds,
             started_at, ended_at, created_at, (control_url IS NOT NULL) AS can_take_over
      FROM calls WHERE organization_id = $1
-     ORDER BY COALESCE(started_at, created_at) DESC LIMIT $2`,
+     ORDER BY COALESCE(started_at, created_at) DESC, created_at DESC LIMIT $2`,
     [workspace.id, limit],
   );
   return json({ calls: result.rows });

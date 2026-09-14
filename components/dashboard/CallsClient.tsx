@@ -24,8 +24,16 @@ function duration(seconds: number | null) {
   return `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, "0")}`;
 }
 
+function newestCallsFirst(rows: CallRow[]) {
+  return [...rows].sort((left, right) => {
+    const leftTime = new Date(left.started_at || left.created_at).getTime();
+    const rightTime = new Date(right.started_at || right.created_at).getTime();
+    return rightTime - leftTime || right.created_at.localeCompare(left.created_at);
+  });
+}
+
 export default function CallsClient({ initialCalls, takeoverPhone, outboundReady }: { initialCalls: CallRow[]; takeoverPhone: string | null; outboundReady: boolean }) {
-  const [calls, setCalls] = useState(initialCalls);
+  const [calls, setCalls] = useState(() => newestCallsFirst(initialCalls));
   const [busy, setBusy] = useState<string | null>(null);
   const [calling, setCalling] = useState(false);
   const [dialer, setDialer] = useState({ customer_name: "", customer_number: "", purpose: "", consent_confirmed: false });
@@ -48,7 +56,7 @@ export default function CallsClient({ initialCalls, takeoverPhone, outboundReady
         return;
       }
       const result = await response.json();
-      setCalls(result.calls);
+      setCalls(newestCallsFirst(result.calls));
     } catch {
       if (sync) setSyncWarning("Vapi history could not be refreshed. Please try again.");
     } finally {
