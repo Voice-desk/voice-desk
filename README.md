@@ -4,7 +4,7 @@ Ringlya is an autonomous AI receptionist for service businesses. Vapi answers th
 
 The product has four dashboard screens:
 
-- **Calls** — live call, takeover action, and completed outcomes
+- **Calls** — inbound history, one-off outbound dialing, live calls, takeover, and completed outcomes
 - **Receptionist** — voice, greeting, recording choice, and transfer phone
 - **Business details** — profile, hours, services, policies, and quick knowledge
 - **Settings** — account, summary emails, and automatically managed phone line

@@ -13,7 +13,7 @@ All application routes use Next.js App Router handlers and share code under `ser
 | `/api/receptionist/publish` | POST | Create or update the Vapi assistant |
 | `/api/phone-numbers` | GET, POST | List assigned lines or reserve/import/bind an owned Twilio number |
 | `/api/phone-numbers/available` | GET | List voice-capable master Twilio numbers not assigned to another workspace |
-| `/api/calls` | GET | Recent and live calls for the workspace |
+| `/api/calls` | GET, POST | Read call history or start a consent-confirmed one-off outbound call |
 | `/api/calls/sync` | POST | Backfill matching call history from Vapi for the workspace |
 | `/api/calls/:id` | GET | Call summary and transcript |
 | `/api/calls/:id/takeover` | POST | Transfer a live call to the authenticated staff phone |
@@ -24,4 +24,4 @@ All application routes use Next.js App Router handlers and share code under `ser
 
 Mutating browser routes enforce same-origin requests and validate JSON with Zod. Workspace access always comes from the authenticated session and membership table; clients never select arbitrary organization IDs.
 
-Deferred APIs include billing, team invitations, CRM/PMS/calendar integrations, outbound campaigns, analytics, and browser-based call takeover. Add one only when its workflow and provider have been selected.
+Deferred APIs include billing, team invitations, CRM/PMS/calendar integrations, bulk outbound campaigns, analytics, and browser-based call takeover. Add one only when its workflow and provider have been selected.

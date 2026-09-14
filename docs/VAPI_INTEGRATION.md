@@ -8,6 +8,8 @@ A staff transfer is allowed when the caller explicitly asks for a person, a safe
 
 The Calls screen also supports explicit staff takeover. The current implementation transfers the live PSTN call to a phone number supplied by the authenticated workspace. Browser audio takeover would require a separate WebRTC/SIP design.
 
+Authenticated workspace users can also place a one-off outbound call from the Calls screen. `POST /api/calls` accepts a recipient name, E.164 number, call purpose, and an explicit consent confirmation. The server selects the workspace's published assistant and active phone number, applies an outbound-specific first message, calls Vapi, and immediately stores the queued call locally. Per-minute and rolling 24-hour limits are controlled by `OUTBOUND_CALLS_PER_MINUTE` and `OUTBOUND_CALLS_PER_DAY`.
+
 ## Assistant publication
 
 `POST /api/receptionist/publish` loads the business profile, receptionist, and published knowledge entries from PostgreSQL. It creates or updates one Vapi assistant and stores `vapi_assistant_id`. The payload includes:

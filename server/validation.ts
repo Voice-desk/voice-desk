@@ -56,6 +56,13 @@ export const phoneNumberSchema = z.object({
   label: shortText(80).min(2).default("Main line"),
 }).strict();
 
+export const outboundCallSchema = z.object({
+  customer_name: shortText(120).optional().default(""),
+  customer_number: phone,
+  purpose: shortText(300).min(5, "Add a short reason for the call."),
+  consent_confirmed: z.literal(true, { error: "Confirm that you have permission to place this call." }),
+}).strict();
+
 export const captureRequestSchema = z.object({
   kind: z.enum(["booking", "service", "callback"]),
   guest_name: shortText(120).min(1),
