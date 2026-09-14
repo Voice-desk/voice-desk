@@ -55,9 +55,10 @@ The pricing page stays in an honest “Opening soon” state until commercial te
 ```bash
 npm run check
 npm run build
+npm run build:checked
 npm run db:schema
 ```
 
-`npm run build` runs the TypeScript check first in a separate process, then starts the low-memory Next.js production build. This keeps type errors blocking deployment while avoiding the higher peak memory caused by Next running compilation and type analysis in the same build lifecycle.
+`npm run build` is the low-memory production-server build and skips TypeScript analysis inside Next.js. Run `npm run build:checked` on a development or CI machine with more memory so type errors are checked before compilation. Webpack memory optimizations remain enabled for both commands.
 
 The implementation details and routes are documented in [docs/VAPI_INTEGRATION.md](docs/VAPI_INTEGRATION.md) and [docs/API_ENDPOINTS_NEEDED.md](docs/API_ENDPOINTS_NEEDED.md). The redesign decision flow remains in [docs/project-flowchart.html](docs/project-flowchart.html).

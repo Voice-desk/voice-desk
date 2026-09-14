@@ -1,8 +1,8 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   reactStrictMode: true,
-  // `prebuild` runs tsc in a separate process so its heap is released before
-  // Next compiles the application. Do not duplicate that check inside Next.
+  // The 256 MB production builder cannot run TypeScript analysis. Run
+  // `npm run build:checked` on a development or CI machine with more memory.
   typescript: {
     ignoreBuildErrors: true,
   },
