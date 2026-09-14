@@ -16,7 +16,11 @@ export function proxy(request: NextRequest) {
   if (target) return NextResponse.redirect(new URL(target, request.url));
   const sessionCookie = request.cookies.get("ringlya.session_token")?.value || request.cookies.get("__Secure-ringlya.session_token")?.value;
   if ((path.startsWith("/dashboard") || path.startsWith("/onboarding")) && !sessionCookie) return NextResponse.redirect(new URL(`/login?next=${encodeURIComponent(path)}`, request.url));
-  if ((path === "/login" || path === "/signup") && sessionCookie) return NextResponse.redirect(new URL("/dashboard", request.url));
+
+  // A cookie can outlive its database session (for example after sessions are
+  // truncated). Let the login and signup pages load in that case instead of
+  // creating a /dashboard <-> /login redirect loop. Protected pages perform
+  // the authoritative session check on the server.
   return NextResponse.next();
 }
 
