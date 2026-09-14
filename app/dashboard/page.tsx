@@ -23,5 +23,5 @@ export default async function CallsPage() {
       [workspace.id],
     ),
   ]);
-  return <CallsClient initialCalls={calls.rows.map(row => ({ ...row, started_at: row.started_at ? String(row.started_at) : null, ended_at: row.ended_at ? String(row.ended_at) : null, created_at: String(row.created_at) }))} takeoverPhone={receptionist.rows[0]?.transfer_phone || null} outboundReady={Boolean(receptionist.rows[0]?.outbound_ready)} />;
+  return <CallsClient initialCalls={calls.rows.map(row => ({ ...row, started_at: row.started_at ? String(row.started_at) : null, ended_at: row.ended_at ? String(row.ended_at) : null, created_at: String(row.created_at) }))} takeoverPhone={receptionist.rows[0]?.transfer_phone || null} outboundReady={Boolean(receptionist.rows[0]?.outbound_ready)} onboardingComplete={workspace.onboarding_complete} />;
 }
