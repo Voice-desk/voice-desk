@@ -52,9 +52,8 @@ export const settingsSchema = z.object({
 }).strict();
 
 export const phoneNumberSchema = z.object({
-  vapi_phone_number_id: shortText(120).min(3),
-  number: phone,
-  label: shortText(80).min(2),
+  twilio_phone_number_sid: z.string().regex(/^PN[a-fA-F0-9]{32}$/, "Choose a valid Twilio phone number."),
+  label: shortText(80).min(2).default("Main line"),
 }).strict();
 
 export const captureRequestSchema = z.object({

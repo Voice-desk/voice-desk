@@ -23,6 +23,12 @@ The Calls screen also supports explicit staff takeover. The current implementati
 
 The private Vapi key and live-control URLs stay in server code and PostgreSQL. The browser receives only a `can_take_over` boolean.
 
+## Phone-number provisioning
+
+The first onboarding step loads voice-capable numbers owned by the server's master Twilio account. Ringlya removes numbers reserved by another workspace and numbers already bound to an unrelated Vapi assistant. The browser receives only each line's Twilio SID, display number, label, and capabilities—never provider credentials.
+
+`POST /api/phone-numbers` verifies the selected SID against Twilio, atomically reserves it in PostgreSQL, creates or updates the workspace assistant, imports the Twilio number into Vapi with SMS webhook changes disabled, and binds the assistant and authenticated Ringlya webhook. The unique Twilio SID index prevents concurrent claims. A failed external request leaves the reservation in `error` state so the same workspace can retry without exposing the line to another user.
+
 ## Webhook behavior
 
 `POST /api/webhooks/vapi` checks the Custom Credential bearer token with timing-safe comparison, limits JSON payload size, resolves the workspace from the assistant or phone-number ID, and deduplicates events.
@@ -40,7 +46,7 @@ The Calls screen requests a server-side history sync when it opens and also offe
 
 ## Required credentials
 
-See `.env.example`. Vapi needs a private API key, server Custom Credential ID, and webhook bearer secret. `NEXT_PUBLIC_APP_URL` must be public HTTPS before an assistant can be published. Phone numbers must use E.164 format.
+See `.env.example`. Twilio needs the master Account SID and Auth Token. Vapi needs a private API key, server Custom Credential ID, and webhook bearer secret. `NEXT_PUBLIC_APP_URL` must be public HTTPS before an assistant or line can be provisioned. Provider credentials stay server-side.
 
 ## Validation before launch
 

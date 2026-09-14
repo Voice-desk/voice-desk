@@ -93,7 +93,7 @@ CREATE TABLE IF NOT EXISTS receptionists (
   organization_id uuid NOT NULL UNIQUE REFERENCES organizations(id) ON DELETE CASCADE,
   name varchar(80) NOT NULL DEFAULT 'Rina',
   language varchar(30) NOT NULL DEFAULT 'en',
-  voice_id varchar(100) NOT NULL DEFAULT '',
+  voice_id varchar(100) NOT NULL DEFAULT 'Elliot',
   greeting_message varchar(1500) NOT NULL DEFAULT 'Hello, thanks for calling. How can I help you today?',
   transfer_phone varchar(20),
   transfer_hours jsonb NOT NULL DEFAULT '[]'::jsonb,
@@ -108,12 +108,23 @@ CREATE TABLE IF NOT EXISTS receptionists (
 CREATE TABLE IF NOT EXISTS phone_numbers (
   id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
   organization_id uuid NOT NULL REFERENCES organizations(id) ON DELETE CASCADE,
-  vapi_phone_number_id varchar(100) NOT NULL UNIQUE,
+  twilio_phone_number_sid varchar(34),
+  vapi_phone_number_id varchar(100) UNIQUE,
   number varchar(20) NOT NULL,
   label varchar(80) NOT NULL DEFAULT 'Main line',
   status varchar(20) NOT NULL DEFAULT 'pending' CHECK (status IN ('pending', 'active', 'inactive', 'error')),
   created_at timestamptz NOT NULL DEFAULT now()
 );
+
+-- Safe to rerun against databases created before Twilio inventory provisioning.
+ALTER TABLE phone_numbers ADD COLUMN IF NOT EXISTS twilio_phone_number_sid varchar(34);
+ALTER TABLE phone_numbers ALTER COLUMN vapi_phone_number_id DROP NOT NULL;
+CREATE UNIQUE INDEX IF NOT EXISTS phone_numbers_twilio_sid_key
+  ON phone_numbers (twilio_phone_number_sid);
+CREATE INDEX IF NOT EXISTS phone_numbers_org_idx
+  ON phone_numbers (organization_id, created_at DESC);
+
+ALTER TABLE receptionists ALTER COLUMN voice_id SET DEFAULT 'Elliot';
 
 CREATE TABLE IF NOT EXISTS knowledge_entries (
   id uuid PRIMARY KEY DEFAULT gen_random_uuid(),

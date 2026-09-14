@@ -1,6 +1,5 @@
 import "server-only";
 import { query } from "../db";
-import { ApiError } from "../errors";
 import { businessContext, readableKnowledge } from "../workspace-data";
 import { vapi, vapiServer } from "./client";
 
@@ -21,7 +20,7 @@ Transfer to staff only when the caller explicitly asks for a person, there is an
 Business details:
 - Type: ${business.business_type}
 - Address: ${business.address || "Not provided"}
-- Timezone: ${business.timezone}
+- Timezone: ${business.timezone || "Not provided"}
 - Description: ${business.description || "Not provided"}
 - Services: ${business.services || "Not provided"}
 - Policies: ${business.policies || "Not provided"}
@@ -81,8 +80,7 @@ function functionTools() {
 export async function syncAssistant(organizationId: string) {
   const context = await businessContext(organizationId);
   const receptionist = context.receptionist as Record<string, unknown>;
-  if (!context.business.country || !context.business.timezone) throw new ApiError(409, "Complete the business country and timezone before publishing.", "business_details_required");
-  if (!receptionist.voice_id) throw new ApiError(409, "Choose a Vapi voice before publishing the receptionist.", "voice_required");
+  const voiceId = String(receptionist.voice_id || process.env.VAPI_DEFAULT_VOICE_ID || "Elliot");
 
   const payload = {
     name: `${context.business.name} · ${receptionist.name}`.slice(0, 80),
@@ -97,8 +95,8 @@ export async function syncAssistant(organizationId: string) {
       tools: functionTools(),
     },
     voice: {
-      provider: process.env.VAPI_VOICE_PROVIDER || "11labs",
-      voiceId: receptionist.voice_id,
+      provider: process.env.VAPI_VOICE_PROVIDER || "vapi",
+      voiceId,
     },
     server: vapiServer(),
     serverMessages: ["assistant.started", "status-update", "tool-calls", "transfer-update", "end-of-call-report"],

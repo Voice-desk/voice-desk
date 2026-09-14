@@ -45,13 +45,15 @@ export async function syncVapiCallHistory(organizationId: string) {
       `SELECT vapi_assistant_id FROM receptionists WHERE organization_id = $1`,
       [organizationId],
     ),
-    query<{ vapi_phone_number_id: string }>(
+    query<{ vapi_phone_number_id: string | null }>(
       `SELECT vapi_phone_number_id FROM phone_numbers WHERE organization_id = $1`,
       [organizationId],
     ),
   ]);
   const assistantId = receptionist.rows[0]?.vapi_assistant_id || null;
-  const phoneNumberIds = phoneNumbers.rows.map(row => row.vapi_phone_number_id);
+  const phoneNumberIds = phoneNumbers.rows
+    .map(row => row.vapi_phone_number_id)
+    .filter((id): id is string => Boolean(id));
   const filters = [
     ...(assistantId ? [{ assistantId }] : []),
     ...phoneNumberIds.map(phoneNumberId => ({ phoneNumberId })),

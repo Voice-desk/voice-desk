@@ -40,7 +40,7 @@ export default function SignupPage() {
     <main className="auth-shell">
       <section className="auth-story">
         <BrandMark inverse />
-        <div className="max-w-lg"><p className="eyebrow text-[#91cfb3]">Four-step setup</p><h1 className="mt-5 font-display text-5xl font-bold leading-[1.02] tracking-[-.055em] text-[#fbf7ed] sm:text-6xl">Teach it once. Let it answer every time.</h1><div className="mt-9 space-y-4 text-sm text-[#c3d5cd]">{['Add your business facts', 'Choose the voice and greeting', 'Connect a Vapi phone number'].map(item => <p className="flex items-center gap-3" key={item}><span className="grid size-6 place-items-center rounded-full bg-white/10"><Check className="size-3.5 text-[#f4aa78]" /></span>{item}</p>)}</div></div>
+        <div className="max-w-lg"><p className="eyebrow text-[#91cfb3]">Four-step setup</p><h1 className="mt-5 font-display text-5xl font-bold leading-[1.02] tracking-[-.055em] text-[#fbf7ed] sm:text-6xl">Teach it once. Let it answer every time.</h1><div className="mt-9 space-y-4 text-sm text-[#c3d5cd]">{['Choose your Ringlya number', 'Add your business facts', 'Choose the voice and greeting'].map(item => <p className="flex items-center gap-3" key={item}><span className="grid size-6 place-items-center rounded-full bg-white/10"><Check className="size-3.5 text-[#f4aa78]" /></span>{item}</p>)}</div></div>
         <p className="text-xs text-[#819f92]">No pricing has been applied to this build.</p>
       </section>
       <section className="auth-form-wrap">

@@ -7,7 +7,7 @@ The product has four dashboard screens:
 - **Calls** — live call, takeover action, and completed outcomes
 - **Receptionist** — voice, greeting, recording choice, and transfer phone
 - **Business details** — profile, hours, services, policies, and quick knowledge
-- **Settings** — account, summary emails, and Vapi phone number
+- **Settings** — account, summary emails, and automatically managed phone line
 
 The public site includes the redesigned product story at `/` and the launch pricing model at `/pricing`.
 
@@ -33,15 +33,15 @@ npm run db:schema
 npm run dev
 ```
 
-Open `http://localhost:3000`. The local UI and account flow need `DATABASE_URL` and `BETTER_AUTH_SECRET`. Publishing a receptionist also needs the Vapi private key, Custom Credential ID, webhook secret, and a public HTTPS `NEXT_PUBLIC_APP_URL` that Vapi can reach.
+Open `http://localhost:3000`. The local UI and account flow need `DATABASE_URL` and `BETTER_AUTH_SECRET`. Provisioning a phone line also needs the master Twilio Account SID/Auth Token, the Vapi private key, Custom Credential ID, webhook secret, and a public HTTPS `NEXT_PUBLIC_APP_URL` that Vapi can reach.
 
-## Vapi setup
+## Twilio and Vapi setup
 
-1. Create a Vapi private API key.
-2. Create a bearer Custom Credential whose token matches `VAPI_WEBHOOK_SECRET`; save its ID as `VAPI_SERVER_CREDENTIAL_ID`.
-3. Add a supported voice in Vapi and enter its ID during onboarding.
-4. Create or import a Vapi phone number, then enter its phone-number ID and E.164 number in onboarding.
-5. Publish the receptionist. Ringlya creates the assistant, configures the authenticated webhook, enables live control, and attaches the phone number.
+1. Add `TWILIO_ACCOUNT_SID` and `TWILIO_AUTH_TOKEN` for the master Twilio account that owns the phone-number inventory.
+2. Create a Vapi private API key.
+3. Create a bearer Custom Credential whose token matches `VAPI_WEBHOOK_SECRET`; save its ID as `VAPI_SERVER_CREDENTIAL_ID`.
+4. Set `VAPI_VOICE_PROVIDER=vapi` and keep `VAPI_DEFAULT_VOICE_ID=Elliot`, or choose another supported built-in Vapi voice.
+5. Apply the database schema. During onboarding, Ringlya lists only unassigned voice-capable Twilio numbers. Selecting one atomically reserves it, creates the Vapi assistant, imports the Twilio line, configures the authenticated webhook, and binds the line to the assistant.
 6. Make a real test call. Verify a completed outcome, an AI-requested transfer, and staff takeover.
 
 Call recording starts disabled. Turn it on only after implementing the disclosure and consent needed for the countries where calls are made and received.

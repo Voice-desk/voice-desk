@@ -11,7 +11,8 @@ All application routes use Next.js App Router handlers and share code under `ser
 | `/api/knowledge/:id` | PUT, DELETE | Update or remove one quick answer |
 | `/api/receptionist` | GET, PUT | Greeting, voice, transfer number/hours, and recording choice |
 | `/api/receptionist/publish` | POST | Create or update the Vapi assistant |
-| `/api/phone-numbers` | GET, POST | List phone lines or attach an existing Vapi number |
+| `/api/phone-numbers` | GET, POST | List assigned lines or reserve/import/bind an owned Twilio number |
+| `/api/phone-numbers/available` | GET | List voice-capable master Twilio numbers not assigned to another workspace |
 | `/api/calls` | GET | Recent and live calls for the workspace |
 | `/api/calls/sync` | POST | Backfill matching call history from Vapi for the workspace |
 | `/api/calls/:id` | GET | Call summary and transcript |
