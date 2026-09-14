@@ -10,4 +10,4 @@ Ringlya uses a standalone PostgreSQL database. Supabase is not required.
    psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f database/schema.sql
    ```
 
-The Better Auth tables and product tables live in the same database. The SQL is safe to rerun because tables, additive alterations, and indexes are idempotent. For an existing deployment, apply numbered migrations under `database/migrations/` in order; `001_twilio_inventory.sql` adds atomic Twilio-number reservations.
+The Better Auth tables and product tables live in the same database. The SQL is safe to rerun because tables, additive alterations, and indexes are idempotent. For an existing deployment, apply numbered migrations under `database/migrations/` in order; `001_twilio_inventory.sql` adds atomic Twilio-number reservations
