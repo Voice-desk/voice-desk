@@ -52,7 +52,7 @@ export const settingsSchema = z.object({
 }).strict();
 
 export const phoneNumberSchema = z.object({
-  twilio_phone_number_sid: z.string().regex(/^PN[a-fA-F0-9]{32}$/, "Choose a valid Twilio phone number."),
+  twilio_phone_number_sid: z.string().regex(/^PN[a-fA-F0-9]{32}$/, "Choose a valid phone number."),
   label: shortText(80).min(2).default("Main line"),
 }).strict();
 

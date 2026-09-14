@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Building2, LogOut, Menu, PhoneCall, Settings, Sparkles, X } from "lucide-react";
+import { ArrowRight, Building2, LogOut, Menu, PhoneCall, Settings, Sparkles, X } from "lucide-react";
 import BrandMark from "@/components/BrandMark";
 import { signOut } from "@/lib/auth-client";
 
@@ -13,7 +13,7 @@ const navigation = [
   { href: "/dashboard/settings", label: "Settings", icon: Settings },
 ];
 
-export default function DashboardShell({ children, userName, workspaceName }: { children: React.ReactNode; userName: string; workspaceName: string }) {
+export default function DashboardShell({ children, userName, workspaceName, onboardingComplete }: { children: React.ReactNode; userName: string; workspaceName: string; onboardingComplete: boolean }) {
   const pathname = usePathname();
   return (
     <div className="dashboard-frame">
@@ -26,7 +26,14 @@ export default function DashboardShell({ children, userName, workspaceName }: { 
       </aside>
       <div className="min-w-0 flex-1">
         <header className="dashboard-mobile-header"><BrandMark /><label htmlFor="dashboard-menu" className="grid size-10 place-items-center rounded-2xl border border-[#cad7cf]"><Menu className="size-5" /></label></header>
-        <main className="dashboard-content">{children}</main>
+        <main className="dashboard-content">
+          {!onboardingComplete && <aside className="setup-reminder" aria-label="Finish account setup">
+            <span className="setup-reminder-icon"><Sparkles className="size-5" /></span>
+            <div className="min-w-0 flex-1"><p>Finish setting up your receptionist</p><span>Choose your business number, add your details, and get ready to answer calls.</span></div>
+            <Link href="/onboarding">Continue setup <ArrowRight className="size-4" /></Link>
+          </aside>}
+          {children}
+        </main>
       </div>
     </div>
   );

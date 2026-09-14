@@ -51,12 +51,12 @@ export default function ReceptionistClient({ initial }: { initial: Receptionist 
       const result = await response.json();
       if (response.ok) {
         setForm(current => ({ ...current, status: "active", last_sync_error: null }));
-        setMessage("Saved and published to Vapi. New calls will use this receptionist.");
+        setMessage("Your receptionist is live. New calls will use these settings.");
       } else {
-        setMessage(result.error || "Could not publish to Vapi.");
+        setMessage(result.error || "Could not publish your receptionist.");
       }
     } catch {
-      setMessage("Could not publish to Vapi. Please try again.");
+      setMessage("Could not publish your receptionist. Please try again.");
     } finally {
       setBusy(null);
     }
@@ -72,6 +72,6 @@ export default function ReceptionistClient({ initial }: { initial: Receptionist 
       <section className="panel space-y-6"><div className="section-title"><span><PhoneForwarded className="size-5" /></span><div><h2>Human handoff</h2><p>AI keeps working unless these rules apply.</p></div></div><div className="rounded-3xl bg-[#e8f0ea] p-4 text-sm leading-6 text-[#49675d]"><strong className="text-[#173e33]">Ringlya stays on every call.</strong> It transfers when the caller asks, safety is urgent, or human authorization is required. Staff can also take over from Calls.</div><label className="field-label">Staff phone for transfers<input className="field-input" value={form.transfer_phone || ""} onChange={event => update("transfer_phone", event.target.value)} placeholder="+2348012345678" /><small>Transfers use the opening hours saved under Business details.</small></label><label className="flex items-center justify-between rounded-2xl border border-[#d8dfd8] p-4"><span><strong className="block text-sm">Record call audio</strong><small className="text-[#71877f]">Enable only after setting the consent flow required in your region.</small></span><input type="checkbox" checked={form.recording_enabled} onChange={event => update("recording_enabled", event.target.checked)} className="size-5 accent-[#e87654]" /></label></section>
       </fieldset>
     </div>
-    <div className="flex flex-wrap justify-end gap-3"><button onClick={save} disabled={busy !== null} className="secondary-button">{busy === "save" ? <LoaderCircle className="size-4 animate-spin" /> : <Save className="size-4" />}Save draft</button><button onClick={publish} disabled={busy !== null} className="primary-button">{busy === "publish" ? <LoaderCircle className="size-4 animate-spin" /> : <Radio className="size-4" />}Save &amp; publish to Vapi</button></div>
+    <div className="flex flex-wrap justify-end gap-3"><button onClick={save} disabled={busy !== null} className="secondary-button">{busy === "save" ? <LoaderCircle className="size-4 animate-spin" /> : <Save className="size-4" />}Save draft</button><button onClick={publish} disabled={busy !== null} className="primary-button">{busy === "publish" ? <LoaderCircle className="size-4 animate-spin" /> : <Radio className="size-4" />}Save &amp; go live</button></div>
   </div>;
 }

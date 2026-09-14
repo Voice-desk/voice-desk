@@ -29,7 +29,7 @@ const frequentlyAsked = [
   ["Does a staff member need to accept every call?", "No. Ringlya answers first and remains on the call. Staff join only after an approved transfer or when someone clicks takeover."],
   ["What happens when Ringlya does not know an answer?", "It says the information is unavailable, keeps helping with what it knows, and records or transfers the request according to your rules."],
   ["Can it confirm a booking?", "Yes when an approved booking or calendar system is connected. Without one, it captures the exact request and never invents availability or confirmation."],
-  ["Can my team take over a live conversation?", "Yes. The current workflow transfers the active Vapi call to the staff phone saved in the workspace."],
+  ["Can my team take over a live conversation?", "Yes. Ringlya transfers the active call to the staff phone saved in the workspace."],
   ["Are calls recorded?", "Recording starts off. You can enable it after setting the disclosure, consent, and retention approach required in your markets."],
 ];
 
@@ -182,17 +182,17 @@ export default function HomePage() {
 
       <section className="landing-section architecture-section">
         <div className="architecture-panel">
-          <div className="architecture-copy"><p className="landing-overline light">Built as one system</p><h2>Voice, knowledge, action, and memory.</h2><p>Vapi runs the conversation. Ringlya supplies the approved context, receives authenticated events, saves each outcome in PostgreSQL, and controls transfers from the server.</p><Link href="/pricing" className="text-link-light">Explore pricing <ArrowUpRight /></Link></div>
+          <div className="architecture-copy"><p className="landing-overline light">Built as one system</p><h2>Voice, knowledge, action, and memory.</h2><p>Ringlya runs the conversation with your approved context, securely saves each outcome, and keeps every transfer under your control.</p><Link href="/pricing" className="text-link-light">Explore pricing <ArrowUpRight /></Link></div>
           <div className="architecture-graphic" aria-label="Ringlya technical flow">
             <div className="architecture-core"><Image src="/assets/ringlya-logo-black.png" width={74} height={74} alt="Ringlya" /></div>
-            <div className="architecture-node node-vapi"><Radio /><span>Vapi<small>Conversation</small></span></div>
+            <div className="architecture-node node-vapi"><Radio /><span>Voice engine<small>Conversation</small></span></div>
             <div className="architecture-node node-knowledge"><BookOpenText /><span>Knowledge<small>Approved facts</small></span></div>
-            <div className="architecture-node node-data"><Database /><span>PostgreSQL<small>Call memory</small></span></div>
+            <div className="architecture-node node-data"><Database /><span>Call records<small>Secure memory</small></span></div>
             <div className="architecture-node node-team"><Headphones /><span>Your team<small>Live control</small></span></div>
             <svg viewBox="0 0 640 420" role="presentation"><path d="M318 210 C250 150 205 112 116 88"/><path d="M318 210 C395 145 443 112 532 88"/><path d="M318 210 C245 276 196 317 106 338"/><path d="M318 210 C394 276 448 316 536 338"/></svg>
           </div>
         </div>
-        <div className="technology-strip"><span>Powered by</span><b><Radio />Vapi</b><b><Database />PostgreSQL</b><b><ShieldCheck />Better Auth</b><b><MailCheck />Resend</b><b><Sparkles />Your approved AI model</b></div>
+        <div className="technology-strip"><span>Built for</span><b><Radio />Natural conversations</b><b><Database />Reliable call records</b><b><ShieldCheck />Secure access</b><b><MailCheck />Clear outcomes</b><b><Sparkles />Approved business knowledge</b></div>
       </section>
 
       <section id="industries" className="landing-section industries-section">

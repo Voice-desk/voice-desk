@@ -18,5 +18,5 @@ export async function transferLiveCall(controlUrl: string, phone: string, conten
     signal: AbortSignal.timeout(12_000),
     cache: "no-store",
   });
-  if (!response.ok) throw new ApiError(502, "Vapi could not transfer this call. The AI is still connected.", "transfer_failed");
+  if (!response.ok) throw new ApiError(502, "The call could not be transferred. The receptionist is still connected.", "transfer_failed");
 }

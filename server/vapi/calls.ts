@@ -88,7 +88,7 @@ export async function storeVapiCall(
 ) {
   const call = asRecord(message.call);
   const vapiCallId = asText(call.id, 120);
-  if (!vapiCallId) throw new ApiError(400, "The Vapi call ID is missing.");
+  if (!vapiCallId) throw new ApiError(400, "The call service did not return a call ID.");
   const monitor = asRecord(call.monitor);
   const update = callUpdate(message);
   const result = await query<{ id: string }>(

@@ -45,9 +45,9 @@ export default function PhoneNumberPicker({
 
   useEffect(() => { void load(); }, [load]);
 
-  if (loading) return <div className="flex min-h-36 items-center justify-center rounded-3xl border border-[#d8dfd8] bg-white/60 text-sm text-[#647d74]"><LoaderCircle className="mr-2 size-4 animate-spin" />Loading your Twilio numbers…</div>;
+  if (loading) return <div className="flex min-h-36 items-center justify-center rounded-3xl border border-[#d8dfd8] bg-white/60 text-sm text-[#647d74]"><LoaderCircle className="mr-2 size-4 animate-spin" />Loading available phone numbers…</div>;
   if (error) return <div className="rounded-3xl border border-[#e6b9ad] bg-[#fff4ef] p-5"><p className="text-sm text-[#8a4635]">{error}</p><button type="button" onClick={load} className="secondary-button mt-4"><RefreshCw className="size-4" />Try again</button></div>;
-  if (!numbers.length) return <div className="rounded-3xl border border-[#d8dfd8] bg-white/60 p-6 text-sm leading-6 text-[#647d74]">No unassigned voice numbers are available in the connected Twilio account. Add a number to the master Twilio account, then refresh this page.</div>;
+  if (!numbers.length) return <div className="rounded-3xl border border-[#d8dfd8] bg-white/60 p-6 text-sm leading-6 text-[#647d74]">No phone numbers are available right now. Please check again soon.</div>;
 
   return <div className="grid gap-3 sm:grid-cols-2">
     {numbers.map(item => {

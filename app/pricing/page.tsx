@@ -14,7 +14,7 @@ export const metadata: Metadata = {
 
 const included = [
   "One AI receptionist workspace",
-  "One connected Vapi phone line",
+  "One connected Ringlya phone line",
   "Business hours, services, policies, and knowledge",
   "Live calls, summaries, and transcripts",
   "Rule-based transfer to a staff phone",
@@ -25,7 +25,7 @@ const included = [
 const pricingFaq = [
   ["Why is the exact launch amount not shown yet?", "The product has not been assigned an approved currency, base subscription, included minutes, or overage rate. The page will display those figures as soon as they are added to the deployment environment."],
   ["How will usage be measured?", "The planned model is a workspace subscription with metered call minutes. Final billing rules and rounding still need approval before payments are enabled."],
-  ["Are Vapi and carrier costs included?", "That commercial decision has not been finalized. Voice, model, carrier, and destination-country costs can vary, so they must be defined in the approved launch price."],
+  ["Are call-service costs included?", "That commercial decision has not been finalized. Voice, AI, phone, and destination-country costs can vary, so they must be defined in the approved launch price."],
   ["Will there be a free trial?", "No trial length or credit amount has been approved. Creating a workspace currently does not collect payment."],
   ["Do custom booking integrations cost extra?", "Integration work depends on the selected booking, calendar, PMS, or field-service provider. Ringlya will scope that work after the provider and workflow are known."],
 ];
@@ -103,7 +103,7 @@ export default function PricingPage() {
           <div className="value-copy"><p className="landing-overline light">What shapes your quote</p><h2>Price follows the way your phone actually works.</h2><p>These details affect provider cost and integration effort. Choosing them first prevents a made-up plan from becoming a surprise later.</p></div>
           <div className="value-grid">
             <article><Globe2 /><span><strong>Calling countries</strong><small>Number availability and carrier rates</small></span></article>
-            <article><Waves /><span><strong>Voice and AI model</strong><small>Provider combination used by Vapi</small></span></article>
+            <article><Waves /><span><strong>Voice and AI model</strong><small>The voice experience selected for your business</small></span></article>
             <article><PhoneCall /><span><strong>Expected minutes</strong><small>Normal and peak monthly call volume</small></span></article>
             <article><CalendarCheck2 /><span><strong>Connected actions</strong><small>Booking, calendar, PMS, or service tools</small></span></article>
           </div>
@@ -115,11 +115,11 @@ export default function PricingPage() {
         <div className="comparison-table" role="table" aria-label="Ringlya capability availability">
           <div className="comparison-head" role="row"><span role="columnheader">Capability</span><span role="columnheader">Core plan</span><span role="columnheader">Launch setup</span></div>
           {[
-            ["AI receptionist and greeting", "Included", "Choose Vapi voice"],
+            ["AI receptionist and greeting", "Included", "Choose a Ringlya voice"],
             ["Business knowledge", "Included", "Add approved facts"],
-            ["Call summaries and transcripts", "Included", "Connect Vapi webhook"],
+            ["Call summaries and transcripts", "Included", "Configured automatically"],
             ["Staff phone transfer and takeover", "Included", "Add staff number and hours"],
-            ["Email account and call notifications", "Included", "Connect Resend"],
+            ["Email account and call notifications", "Included", "Add notification email"],
             ["Confirmed booking or calendar actions", "Integration", "Choose operating system"],
             ["Call recording", "Optional", "Approve consent and retention"],
             ["Subscription collection", "Planned", "Approve prices and Stripe setup"],

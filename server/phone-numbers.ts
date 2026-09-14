@@ -33,24 +33,30 @@ async function listVapiPhoneNumbers() {
 }
 
 export async function availablePhoneNumbers(organizationId: string) {
-  const [twilioNumbers, localResult, vapiNumbers] = await Promise.all([
+  const [twilioNumbers, localResult, assistantResult, vapiNumbers] = await Promise.all([
     listOwnedVoiceNumbers(),
     query<LocalPhoneNumber>(
       `SELECT id, organization_id, twilio_phone_number_sid, vapi_phone_number_id, number, label, status
        FROM phone_numbers`,
+    ),
+    query<{ organization_id: string; vapi_assistant_id: string }>(
+      `SELECT organization_id, vapi_assistant_id FROM receptionists
+       WHERE vapi_assistant_id IS NOT NULL`,
     ),
     listVapiPhoneNumbers(),
   ]);
 
   const localBySid = new Map(localResult.rows.filter(row => row.twilio_phone_number_sid).map(row => [row.twilio_phone_number_sid, row]));
   const vapiByNumber = new Map(vapiNumbers.filter(row => row.number).map(row => [normalizedNumber(row.number), row]));
+  const workspaceByAssistant = new Map(assistantResult.rows.map(row => [row.vapi_assistant_id, row.organization_id]));
 
   return twilioNumbers.flatMap(number => {
     const local = localBySid.get(number.sid);
     const imported = vapiByNumber.get(normalizedNumber(number.phone_number));
     const belongsToWorkspace = local?.organization_id === organizationId;
+    const attachedWorkspace = imported?.assistantId ? workspaceByAssistant.get(imported.assistantId) : undefined;
     if (local && !belongsToWorkspace) return [];
-    if (!belongsToWorkspace && imported?.assistantId) return [];
+    if (!belongsToWorkspace && attachedWorkspace && attachedWorkspace !== organizationId) return [];
     return [{
       twilio_phone_number_sid: number.sid,
       number: number.phone_number,
@@ -92,7 +98,7 @@ async function reserveNumber(client: PoolClient, organizationId: string, sid: st
 export async function provisionPhoneNumber(organizationId: string, twilioSid: string, requestedLabel: string) {
   const owned = await getOwnedVoiceNumber(twilioSid);
   const label = (requestedLabel.trim() || owned.friendly_name || "Main line").slice(0, 80);
-  const reserved = await transaction(client => reserveNumber(client, organizationId, owned.sid, owned.phone_number, label));
+  await transaction(client => reserveNumber(client, organizationId, owned.sid, owned.phone_number, label));
 
   try {
     const assistant = await syncAssistant(organizationId);
@@ -101,8 +107,14 @@ export async function provisionPhoneNumber(organizationId: string, twilioSid: st
     let phone: VapiPhoneNumber;
 
     if (imported) {
-      if (imported.assistantId && imported.assistantId !== assistant.id && imported.id !== reserved.vapi_phone_number_id) {
-        throw new ApiError(409, "That number is already connected to another Vapi assistant.", "phone_number_in_use");
+      if (imported.assistantId && imported.assistantId !== assistant.id) {
+        const attachedWorkspace = await query<{ organization_id: string }>(
+          `SELECT organization_id FROM receptionists WHERE vapi_assistant_id = $1 LIMIT 1`,
+          [imported.assistantId],
+        );
+        if (attachedWorkspace.rows[0]?.organization_id && attachedWorkspace.rows[0].organization_id !== organizationId) {
+          throw new ApiError(409, "That phone number is already assigned to another workspace.", "phone_number_in_use");
+        }
       }
       phone = await vapi<VapiPhoneNumber>(`/phone-number/${encodeURIComponent(imported.id)}`, "PATCH", {
         assistantId: assistant.id,

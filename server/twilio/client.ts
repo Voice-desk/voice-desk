@@ -11,8 +11,8 @@ export type TwilioIncomingPhoneNumber = {
 
 function credentials() {
   return {
-    accountSid: requireValue(process.env.TWILIO_ACCOUNT_SID, "Twilio Account SID"),
-    authToken: requireValue(process.env.TWILIO_AUTH_TOKEN, "Twilio Auth Token"),
+    accountSid: requireValue(process.env.TWILIO_ACCOUNT_SID, "Phone-number service"),
+    authToken: requireValue(process.env.TWILIO_AUTH_TOKEN, "Phone-number service"),
   };
 }
 
@@ -26,16 +26,16 @@ async function twilio<T>(path: string): Promise<T> {
       cache: "no-store",
     });
   } catch {
-    throw new ApiError(502, "Twilio is unavailable right now. Please retry.", "twilio_unavailable");
+    throw new ApiError(502, "The phone-number service is unavailable right now. Please retry.", "phone_service_unavailable");
   }
   if (!response.ok) {
-    console.error("Twilio API rejected request", { status: response.status });
+    console.error("Phone-number provider rejected request", { status: response.status });
     throw new ApiError(
       502,
       response.status === 401
-        ? "The Twilio account credentials need to be checked."
-        : "Twilio could not load the phone-number inventory. Please retry.",
-      "twilio_request_failed",
+        ? "The phone-number service needs attention. Please contact support."
+        : "Phone numbers could not be loaded. Please retry.",
+      "phone_service_request_failed",
     );
   }
   return response.json() as Promise<T>;
@@ -55,7 +55,7 @@ export async function listOwnedVoiceNumbers() {
 export async function getOwnedVoiceNumber(sid: string) {
   const number = await twilio<TwilioIncomingPhoneNumber>(`/IncomingPhoneNumbers/${encodeURIComponent(sid)}.json`);
   if (number.capabilities?.voice === false) {
-    throw new ApiError(409, "That Twilio number cannot receive voice calls.", "voice_not_supported");
+    throw new ApiError(409, "That phone number cannot receive voice calls.", "voice_not_supported");
   }
   return number;
 }
