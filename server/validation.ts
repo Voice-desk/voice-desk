@@ -43,6 +43,9 @@ export const receptionistSchema = z.object({
   transfer_phone: optionalPhone,
   transfer_hours: hoursSchema,
   recording_enabled: z.boolean(),
+  after_hours_enabled: z.boolean().optional().default(false),
+  after_hours_greeting: shortText(1500).optional().default("Thank you for calling after business hours. Our office is currently closed, but I can record your message or urgent request."),
+  after_hours_behavior: z.enum(["record_message", "disallow_transfer", "emergency_only"]).optional().default("record_message"),
 }).strict();
 
 export const settingsSchema = z.object({

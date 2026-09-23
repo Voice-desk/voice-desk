@@ -15,6 +15,7 @@ import {
   Trash2,
   X,
 } from "lucide-react";
+import SelfLearningInbox from "./SelfLearningInbox";
 
 type Hours = Array<{ day: number; open: boolean; from: string; to: string }>;
 type Business = {
@@ -338,6 +339,23 @@ export default function BusinessClient({
           </button>
         </div>
       </section>
+
+      {/* Self-Learning Knowledge Inbox */}
+      <SelfLearningInbox
+        onAddEntry={async (data) => {
+          const response = await fetch("/api/knowledge", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ ...data, is_published: true }),
+          });
+          const result = await response.json();
+          if (response.ok) {
+            setEntries((current) => [result.entry, ...current]);
+          } else {
+            throw new Error(result.error || "Failed to add knowledge entry.");
+          }
+        }}
+      />
 
       {/* Upgraded Knowledge Base Panel */}
       <section className="panel space-y-6">

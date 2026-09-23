@@ -7,6 +7,12 @@ function slugify(value: string) {
   return value.toLowerCase().normalize("NFKD").replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "").slice(0, 72) || "workspace";
 }
 
+const hasValidResendKey = Boolean(
+  process.env.RESEND_API_KEY &&
+  !process.env.RESEND_API_KEY.includes("replace") &&
+  process.env.RESEND_API_KEY.startsWith("re_")
+);
+
 export const auth = betterAuth({
   appName: "Ringlya",
   database: pool,
@@ -14,14 +20,14 @@ export const auth = betterAuth({
     enabled: true,
     minPasswordLength: 8,
     maxPasswordLength: 128,
-    requireEmailVerification: Boolean(process.env.RESEND_API_KEY),
+    requireEmailVerification: hasValidResendKey,
     sendResetPassword: async ({ user, url }) => sendAccountEmail({
       to: user.email, subject: "Reset your Ringlya password", heading: "Reset your password",
       message: "Use the secure link below to choose a new password.", action: "Reset password", url,
     }),
   },
   emailVerification: {
-    sendOnSignUp: Boolean(process.env.RESEND_API_KEY),
+    sendOnSignUp: hasValidResendKey,
     autoSignInAfterVerification: true,
     sendVerificationEmail: async ({ user, url }) => sendAccountEmail({
       to: user.email, subject: "Verify your Ringlya email", heading: "Verify your email",

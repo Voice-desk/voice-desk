@@ -6,6 +6,7 @@ import {
   Bell,
   CheckCircle2,
   CircleUserRound,
+  CreditCard,
   Database,
   Globe,
   LoaderCircle,
@@ -19,6 +20,7 @@ import {
   Zap,
 } from "lucide-react";
 import PhoneNumberPicker from "@/components/PhoneNumberPicker";
+import BillingTab from "@/components/billing/BillingTab";
 
 type Settings = { full_name: string; notification_email: string; email_notifications: boolean };
 type PhoneNumber = {
@@ -53,6 +55,7 @@ export default function SettingsClient({
   initial: Settings;
   initialNumbers: PhoneNumber[];
 }) {
+  const [activeTab, setActiveTab] = useState<"general" | "billing">("general");
   const [form, setForm] = useState(initial);
   const [numbers, setNumbers] = useState(initialNumbers);
   const [twilioSid, setTwilioSid] = useState("");
@@ -126,188 +129,217 @@ export default function SettingsClient({
 
   return (
     <div className="space-y-8">
-      <div className="page-heading">
+      {/* Top Header & Tab Buttons */}
+      <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#dedfe6] pb-4">
         <div>
           <p className="eyebrow">Settings</p>
-          <h1>Account and connections.</h1>
-          <p>Keep notifications, phone lines, and platform integrations in one place.</p>
+          <h1 className="font-display text-3xl font-bold text-[#202024]">Account &amp; Workspace Settings</h1>
+          <p className="text-sm text-[#62646e]">Notifications, phone lines, integrations, and workspace subscription billing.</p>
+        </div>
+
+        <div className="flex items-center gap-2 rounded-2xl bg-white p-1.5 border border-[#dedfe6] shadow-sm">
+          <button
+            type="button"
+            onClick={() => setActiveTab("general")}
+            className={`flex items-center gap-2 rounded-xl px-4 py-2 text-xs font-bold transition-all ${
+              activeTab === "general"
+                ? "bg-[#202024] text-white shadow-sm"
+                : "text-[#62646e] hover:bg-[#f0f1f6]"
+            }`}
+          >
+            <CircleUserRound className="size-4" /> Account &amp; Lines
+          </button>
+          <button
+            type="button"
+            onClick={() => setActiveTab("billing")}
+            className={`flex items-center gap-2 rounded-xl px-4 py-2 text-xs font-bold transition-all ${
+              activeTab === "billing"
+                ? "bg-[#7073aa] text-white shadow-sm"
+                : "text-[#62646e] hover:bg-[#f0f1f6]"
+            }`}
+          >
+            <CreditCard className="size-4" /> Billing &amp; Add-ons
+          </button>
         </div>
       </div>
 
       {message && <div className="notice">{message}</div>}
 
-      <div className="grid gap-6 xl:grid-cols-2">
-        {/* Account Settings Panel */}
-        <section className="panel space-y-6">
-          <div className="section-title">
-            <span>
-              <CircleUserRound className="size-5" />
-            </span>
-            <div>
-              <h2>Your account</h2>
-              <p>How Ringlya addresses and contacts you.</p>
-            </div>
-          </div>
-          <label className="field-label">
-            Full name
-            <input
-              className="field-input"
-              value={form.full_name}
-              onChange={(e) => setForm({ ...form, full_name: e.target.value })}
-            />
-          </label>
-          <label className="field-label">
-            Call summary email
-            <input
-              className="field-input"
-              type="email"
-              value={form.notification_email}
-              onChange={(e) => setForm({ ...form, notification_email: e.target.value })}
-            />
-          </label>
-          <label className="flex items-center justify-between rounded-2xl border border-[#dedfe6] p-4">
-            <span className="flex items-center gap-3">
-              <Bell className="size-5 text-[#66699f]" />
-              <span>
-                <strong className="block text-sm">Email call summaries</strong>
-                <small className="text-[#73757f]">Sent after a call ends.</small>
-              </span>
-            </span>
-            <input
-              type="checkbox"
-              checked={form.email_notifications}
-              onChange={(e) => setForm({ ...form, email_notifications: e.target.checked })}
-              className="size-5 accent-[#7073aa]"
-            />
-          </label>
-          <button disabled={busy} onClick={save} className="primary-button">
-            {busy ? <LoaderCircle className="size-4 animate-spin" /> : <Save className="size-4" />}
-            Save settings
-          </button>
-        </section>
-
-        {/* Ringlya Phone Line Panel */}
-        <section className="panel space-y-6">
-          <div className="section-title">
-            <span>
-              <Phone className="size-5" />
-            </span>
-            <div>
-              <h2>Ringlya phone line</h2>
-              <p>Selected and managed securely inside your workspace.</p>
-            </div>
-          </div>
-          {activeLine ? (
-            <div className="rounded-3xl bg-[#f0f1f6] p-5">
-              <div className="flex items-center justify-between gap-4">
-                <div>
-                  <p className="font-bold">{activeLine.label}</p>
-                  <p className="mt-1 font-mono text-sm text-[#62646e]">{activeLine.number}</p>
-                </div>
-                <span className="status-pill">
-                  <span className="live-dot" />
-                  active
+      {/* Render Billing Tab or General Tab */}
+      {activeTab === "billing" ? (
+        <BillingTab />
+      ) : (
+        <>
+          <div className="grid gap-6 xl:grid-cols-2">
+            {/* Account Settings Panel */}
+            <section className="panel space-y-6">
+              <div className="section-title">
+                <span>
+                  <CircleUserRound className="size-5" />
                 </span>
+                <div>
+                  <h2>Your account</h2>
+                  <p>How Ringlya addresses and contacts you.</p>
+                </div>
               </div>
-              <p className="mt-4 text-sm leading-6 text-[#686a75]">
-                This number is connected to your current receptionist and ready for calls.
-              </p>
-            </div>
-          ) : (
-            <form onSubmit={connect} className="space-y-4">
-              <PhoneNumberPicker value={twilioSid} onChange={chooseNumber} disabled={busy} />
-              <button disabled={busy || !twilioSid} className="secondary-button">
-                {busy ? <LoaderCircle className="size-4 animate-spin" /> : <Sparkles className="size-4" />}
-                Set up selected number
+              <label className="field-label">
+                Full name
+                <input
+                  className="field-input"
+                  value={form.full_name}
+                  onChange={(e) => setForm({ ...form, full_name: e.target.value })}
+                />
+              </label>
+              <label className="field-label">
+                Call summary email
+                <input
+                  className="field-input"
+                  type="email"
+                  value={form.notification_email}
+                  onChange={(e) => setForm({ ...form, notification_email: e.target.value })}
+                />
+              </label>
+              <label className="flex items-center justify-between rounded-2xl border border-[#dedfe6] p-4">
+                <span className="flex items-center gap-3">
+                  <Bell className="size-5 text-[#66699f]" />
+                  <span>
+                    <strong className="block text-sm">Email call summaries</strong>
+                    <small className="text-[#73757f]">Sent after a call ends.</small>
+                  </span>
+                </span>
+                <input
+                  type="checkbox"
+                  checked={form.email_notifications}
+                  onChange={(e) => setForm({ ...form, email_notifications: e.target.checked })}
+                  className="size-5 accent-[#7073aa]"
+                />
+              </label>
+              <button disabled={busy} onClick={save} className="primary-button">
+                {busy ? <LoaderCircle className="size-4 animate-spin" /> : <Save className="size-4" />}
+                Save settings
               </button>
-            </form>
-          )}
-        </section>
-      </div>
+            </section>
 
-      {/* Integrations & System Connection Health Panel */}
-      <section className="panel space-y-6">
-        <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#eeeef4] pb-4">
-          <div className="section-title">
-            <span>
-              <Zap className="size-5" />
-            </span>
-            <div>
-              <h2>System Integrations &amp; Connections</h2>
-              <p>Live health monitoring for connected platforms and underlying services.</p>
+            {/* Ringlya Phone Line Panel */}
+            <section className="panel space-y-6">
+              <div className="section-title">
+                <span>
+                  <Phone className="size-5" />
+                </span>
+                <div>
+                  <h2>Ringlya phone line</h2>
+                  <p>Selected and managed securely inside your workspace.</p>
+                </div>
+              </div>
+              {activeLine ? (
+                <div className="rounded-3xl bg-[#f0f1f6] p-5">
+                  <div className="flex items-center justify-between gap-4">
+                    <div>
+                      <p className="font-bold">{activeLine.label}</p>
+                      <p className="mt-1 font-mono text-sm text-[#62646e]">{activeLine.number}</p>
+                    </div>
+                    <span className="status-pill">
+                      <span className="live-dot" />
+                      active
+                    </span>
+                  </div>
+                  <p className="mt-4 text-sm leading-6 text-[#686a75]">
+                    This number is connected to your current receptionist and ready for calls.
+                  </p>
+                </div>
+              ) : (
+                <form onSubmit={connect} className="space-y-4">
+                  <PhoneNumberPicker value={twilioSid} onChange={chooseNumber} disabled={busy} />
+                  <button disabled={busy || !twilioSid} className="secondary-button">
+                    {busy ? <LoaderCircle className="size-4 animate-spin" /> : <Sparkles className="size-4" />}
+                    Set up selected number
+                  </button>
+                </form>
+              )}
+            </section>
+          </div>
+
+          {/* Integrations & System Connection Health Panel */}
+          <section className="panel space-y-6">
+            <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#eeeef4] pb-4">
+              <div className="section-title">
+                <span>
+                  <Zap className="size-5" />
+                </span>
+                <div>
+                  <h2>System Integrations &amp; Connections</h2>
+                  <p>Live health monitoring for connected platforms and underlying services.</p>
+                </div>
+              </div>
+
+              <button
+                type="button"
+                onClick={() => void runHealthCheck()}
+                disabled={healthLoading}
+                className="secondary-button text-xs py-1.5 px-3 min-h-0"
+              >
+                {healthLoading ? (
+                  <RefreshCw className="size-3.5 animate-spin" />
+                ) : (
+                  <Activity className="size-3.5" />
+                )}
+                {healthLoading ? "Testing..." : "Test Connections"}
+              </button>
             </div>
-          </div>
 
-          <button
-            type="button"
-            onClick={() => void runHealthCheck()}
-            disabled={healthLoading}
-            className="secondary-button text-xs py-1.5 px-3 min-h-0"
-          >
-            {healthLoading ? (
-              <RefreshCw className="size-3.5 animate-spin" />
-            ) : (
-              <Activity className="size-3.5" />
+            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+              <IntegrationCard
+                icon={Server}
+                title="Vapi Voice AI"
+                service={healthData?.services.vapi}
+                fallbackText="Vapi Assistant & Engine"
+              />
+
+              <IntegrationCard
+                icon={Phone}
+                title="Twilio PSTN"
+                service={healthData?.services.twilio}
+                fallbackText="Carrier & Numbers"
+              />
+
+              <IntegrationCard
+                icon={Mail}
+                title="Resend Email"
+                service={healthData?.services.resend}
+                fallbackText="Call Summaries Delivery"
+              />
+
+              <IntegrationCard
+                icon={Database}
+                title="PostgreSQL DB"
+                service={healthData?.services.database}
+                fallbackText="Session & History Data"
+              />
+            </div>
+
+            {healthData?.timestamp && (
+              <p className="text-right text-[11px] text-[#8e8ea2]">
+                Last verified: {new Date(healthData.timestamp).toLocaleTimeString()}
+              </p>
             )}
-            {healthLoading ? "Testing..." : "Test Connections"}
-          </button>
-        </div>
+          </section>
 
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {/* Vapi Card */}
-          <IntegrationCard
-            icon={Server}
-            title="Vapi Voice AI"
-            service={healthData?.services.vapi}
-            fallbackText="Vapi Assistant & Engine"
-          />
-
-          {/* Twilio Card */}
-          <IntegrationCard
-            icon={Phone}
-            title="Twilio PSTN"
-            service={healthData?.services.twilio}
-            fallbackText="Carrier & Numbers"
-          />
-
-          {/* Resend Card */}
-          <IntegrationCard
-            icon={Mail}
-            title="Resend Email"
-            service={healthData?.services.resend}
-            fallbackText="Call Summaries Delivery"
-          />
-
-          {/* Postgres DB Card */}
-          <IntegrationCard
-            icon={Database}
-            title="PostgreSQL DB"
-            service={healthData?.services.database}
-            fallbackText="Session & History Data"
-          />
-        </div>
-
-        {healthData?.timestamp && (
-          <p className="text-right text-[11px] text-[#8e8ea2]">
-            Last verified: {new Date(healthData.timestamp).toLocaleTimeString()}
-          </p>
-        )}
-      </section>
-
-      {/* Security Assurance Panel */}
-      <section className="panel">
-        <div className="flex items-start gap-4">
-          <span className="grid size-11 place-items-center rounded-2xl bg-[#e9e9f4]">
-            <ShieldCheck className="size-5 text-[#62659a]" />
-          </span>
-          <div>
-            <h2 className="font-display text-lg font-bold">Securely managed by Ringlya</h2>
-            <p className="mt-2 max-w-3xl text-sm leading-6 text-[#73757f]">
-              Your phone connection and receptionist configuration are handled securely in the background. Everything you need stays inside your workspace.
-            </p>
-          </div>
-        </div>
-      </section>
+          {/* Security Assurance Panel */}
+          <section className="panel">
+            <div className="flex items-start gap-4">
+              <span className="grid size-11 place-items-center rounded-2xl bg-[#e9e9f4]">
+                <ShieldCheck className="size-5 text-[#62659a]" />
+              </span>
+              <div>
+                <h2 className="font-display text-lg font-bold">Securely managed by Ringlya</h2>
+                <p className="mt-2 max-w-3xl text-sm leading-6 text-[#73757f]">
+                  Your phone connection and receptionist configuration are handled securely in the background. Everything you need stays inside your workspace.
+                </p>
+              </div>
+            </div>
+          </section>
+        </>
+      )}
     </div>
   );
 }

@@ -1,8 +1,9 @@
 "use client";
 
 import { useState } from "react";
-import { Check, LoaderCircle, Mic2, PhoneForwarded, Radio, Save, Sparkles } from "lucide-react";
+import { Check, LoaderCircle, Mic2, Moon, PhoneForwarded, Radio, Save, Sparkles, Sun } from "lucide-react";
 import EscalationBox from "./EscalationBox";
+import AgentPlayground from "./AgentPlayground";
 
 type Hours = Array<{ day: number; open: boolean; from: string; to: string }>;
 type Receptionist = {
@@ -13,16 +14,27 @@ type Receptionist = {
   transfer_phone: string | null;
   transfer_hours: Hours;
   recording_enabled: boolean;
+  after_hours_enabled: boolean;
+  after_hours_greeting: string;
+  after_hours_behavior: string;
   status: string;
   last_sync_error: string | null;
 };
+
 const voices = ["Elliot", "Savannah", "Rohan", "Emma", "Clara", "Nico", "Sid", "Naina"];
 
 export default function ReceptionistClient({ initial }: { initial: Receptionist }) {
-  const [form, setForm] = useState({ ...initial, voice_id: initial.voice_id || "Elliot" });
+  const [form, setForm] = useState({
+    ...initial,
+    voice_id: initial.voice_id || "Elliot",
+    after_hours_enabled: initial.after_hours_enabled ?? false,
+    after_hours_greeting: initial.after_hours_greeting || "Thank you for calling after business hours. Our office is currently closed, but I can record your message or urgent request.",
+    after_hours_behavior: initial.after_hours_behavior || "record_message",
+  });
   const [busy, setBusy] = useState<"save" | "publish" | null>(null);
   const [message, setMessage] = useState("");
-  const update = <K extends keyof Receptionist>(key: K, value: Receptionist[K]) =>
+
+  const update = <K extends keyof typeof form>(key: K, value: (typeof form)[K]) =>
     setForm((current) => ({ ...current, [key]: value }));
 
   async function persistDraft(showSuccessMessage: boolean) {
@@ -37,6 +49,9 @@ export default function ReceptionistClient({ initial }: { initial: Receptionist 
         transfer_phone: form.transfer_phone || "",
         transfer_hours: form.transfer_hours,
         recording_enabled: form.recording_enabled,
+        after_hours_enabled: form.after_hours_enabled,
+        after_hours_greeting: form.after_hours_greeting,
+        after_hours_behavior: form.after_hours_behavior,
       }),
     });
     const result = await response.json();
@@ -91,7 +106,7 @@ export default function ReceptionistClient({ initial }: { initial: Receptionist 
         <div>
           <p className="eyebrow">Receptionist</p>
           <h1>Shape how Ringlya speaks.</h1>
-          <p>One voice, one greeting, and clear rules for the rare human transfer.</p>
+          <p>Voice, greetings, night mode, and interactive bot simulator.</p>
         </div>
         <span className={`status-pill ${form.status === "active" ? "" : "draft"}`}>
           <span className="live-dot" />
@@ -103,6 +118,14 @@ export default function ReceptionistClient({ initial }: { initial: Receptionist 
       {form.last_sync_error && (
         <div className="form-error">Last publish error: {form.last_sync_error}</div>
       )}
+
+      {/* Interactive Agent Playground Simulator */}
+      <AgentPlayground
+        receptionistName={form.name}
+        greetingMessage={form.greeting_message}
+        afterHoursGreeting={form.after_hours_greeting}
+        afterHoursEnabled={form.after_hours_enabled}
+      />
 
       <div className="grid gap-6 xl:grid-cols-[1.15fr_.85fr]">
         <fieldset disabled={busy !== null} className="contents">
@@ -156,7 +179,7 @@ export default function ReceptionistClient({ initial }: { initial: Receptionist 
               <small>Choose a built-in voice directly in Ringlya.</small>
             </label>
             <label className="field-label">
-              Greeting
+              Daytime Greeting
               <textarea
                 className="field-input min-h-28 resize-y"
                 value={form.greeting_message}
@@ -165,8 +188,64 @@ export default function ReceptionistClient({ initial }: { initial: Receptionist 
             </label>
           </section>
 
-          {/* Human Handoff & Transfer Number Settings */}
+          {/* After-Hours & Human Handoff Column */}
           <div className="space-y-6">
+            {/* After-Hours Mode Panel */}
+            <section className="panel space-y-5 border-amber-500/30">
+              <div className="section-title">
+                <span className="bg-amber-500/10 text-amber-600">
+                  <Moon className="size-5" />
+                </span>
+                <div>
+                  <h2>After-Hours Mode</h2>
+                  <p>Custom handling when calling outside business hours.</p>
+                </div>
+              </div>
+
+              <label className="flex items-center justify-between rounded-2xl border border-[#dedfe6] bg-[#f9f9fc] p-4">
+                <span>
+                  <strong className="block text-sm text-[#202024]">Enable After-Hours Mode</strong>
+                  <small className="text-[#73757f]">
+                    Uses custom nighttime greeting & rules when business is closed.
+                  </small>
+                </span>
+                <input
+                  type="checkbox"
+                  checked={form.after_hours_enabled}
+                  onChange={(event) => update("after_hours_enabled", event.target.checked)}
+                  className="size-5 accent-[#7073aa]"
+                />
+              </label>
+
+              {form.after_hours_enabled && (
+                <div className="space-y-4 pt-1">
+                  <label className="field-label">
+                    Nighttime Greeting Message
+                    <textarea
+                      className="field-input min-h-24 resize-y"
+                      value={form.after_hours_greeting}
+                      onChange={(event) => update("after_hours_greeting", event.target.value)}
+                      placeholder="Thank you for calling after business hours..."
+                    />
+                  </label>
+
+                  <label className="field-label">
+                    After-Hours Transfer Behavior
+                    <select
+                      className="field-input"
+                      value={form.after_hours_behavior}
+                      onChange={(event) => update("after_hours_behavior", event.target.value)}
+                    >
+                      <option value="record_message">Record Voice Request / Message (No live staff transfer)</option>
+                      <option value="disallow_transfer">Explain staff are unavailable & continue answering</option>
+                      <option value="emergency_only">Allow staff transfer ONLY if caller indicates emergency</option>
+                    </select>
+                  </label>
+                </div>
+              )}
+            </section>
+
+            {/* Human Handoff Panel */}
             <section className="panel space-y-6">
               <div className="section-title">
                 <span>
