@@ -74,9 +74,25 @@ CREATE TABLE IF NOT EXISTS organizations (
   opening_hours jsonb NOT NULL DEFAULT '[{"day":0,"open":false,"from":"09:00","to":"17:00"},{"day":1,"open":false,"from":"09:00","to":"17:00"},{"day":2,"open":false,"from":"09:00","to":"17:00"},{"day":3,"open":false,"from":"09:00","to":"17:00"},{"day":4,"open":false,"from":"09:00","to":"17:00"},{"day":5,"open":false,"from":"09:00","to":"17:00"},{"day":6,"open":false,"from":"09:00","to":"17:00"}]'::jsonb,
   onboarding_step smallint NOT NULL DEFAULT 1 CHECK (onboarding_step BETWEEN 1 AND 4),
   onboarding_complete boolean NOT NULL DEFAULT false,
+  plan_tier varchar(30) NOT NULL DEFAULT 'trial',
+  trial_ends_at timestamptz NOT NULL DEFAULT (now() + interval '30 days'),
+  used_minutes integer NOT NULL DEFAULT 0,
+  extra_phone_numbers integer NOT NULL DEFAULT 0,
+  extra_workspaces integer NOT NULL DEFAULT 0,
+  active_addons jsonb NOT NULL DEFAULT '[]'::jsonb,
+  currency_code varchar(10) NOT NULL DEFAULT 'USD',
   created_at timestamptz NOT NULL DEFAULT now(),
   updated_at timestamptz NOT NULL DEFAULT now()
 );
+
+-- Safe to rerun against databases created before monetization migration.
+ALTER TABLE organizations ADD COLUMN IF NOT EXISTS plan_tier varchar(30) NOT NULL DEFAULT 'trial';
+ALTER TABLE organizations ADD COLUMN IF NOT EXISTS trial_ends_at timestamptz NOT NULL DEFAULT (now() + interval '30 days');
+ALTER TABLE organizations ADD COLUMN IF NOT EXISTS used_minutes integer NOT NULL DEFAULT 0;
+ALTER TABLE organizations ADD COLUMN IF NOT EXISTS extra_phone_numbers integer NOT NULL DEFAULT 0;
+ALTER TABLE organizations ADD COLUMN IF NOT EXISTS extra_workspaces integer NOT NULL DEFAULT 0;
+ALTER TABLE organizations ADD COLUMN IF NOT EXISTS active_addons jsonb NOT NULL DEFAULT '[]'::jsonb;
+ALTER TABLE organizations ADD COLUMN IF NOT EXISTS currency_code varchar(10) NOT NULL DEFAULT 'USD';
 
 CREATE TABLE IF NOT EXISTS memberships (
   organization_id uuid NOT NULL REFERENCES organizations(id) ON DELETE CASCADE,
