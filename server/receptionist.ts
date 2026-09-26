@@ -29,7 +29,7 @@ export type BuildReplyArgs = {
   org: OrgSummary;
   rec: RecSummary;
   kbEntries: KnowledgeEntry[];
-  conversationContext?: { last_topic?: string; last_business_type?: string };
+  conversationContext?: { last_topic?: string; last_business_type?: string; booking_stage?: string };
 };
 
 export function buildReceptionistReply({ message, simulateAfterHours, org, rec, kbEntries, conversationContext }: BuildReplyArgs) {
@@ -41,6 +41,7 @@ export function buildReceptionistReply({ message, simulateAfterHours, org, rec, 
     ? lowerMsg
     : "";
   const lastTopic = (conversationContext?.last_topic ?? inferredTopic)?.toLowerCase() ?? "";
+  const bookingStage = conversationContext?.booking_stage ?? "";
 
   const formatHours = () => org.opening_hours
     .map(entry => `${dayNames[entry.day]}: ${entry.open ? `${entry.from}-${entry.to}` : "Closed"}`)
@@ -68,6 +69,35 @@ export function buildReceptionistReply({ message, simulateAfterHours, org, rec, 
       response: emergencyReply,
       is_after_hours: isNight,
       matched_source: "Emergency Handling",
+    };
+  }
+
+  if ((org.business_type === "hotel" || org.business_type === "restaurant") && /(book|reserve|reservation|booking|want to book|i want to book|reserve a table|book a room|book room)/.test(lowerMsg)) {
+    const bookingReply = org.business_type === "hotel"
+      ? "I can help with that. What dates are you planning to stay, and which room type would you prefer—king, queen, or suite?"
+      : "I can help with that reservation. What day and time are you looking for, and how many guests will be joining?";
+    return {
+      response: bookingReply,
+      is_after_hours: isNight,
+      matched_source: org.business_type === "hotel" ? "Booking Flow" : "Reservation Handling",
+    };
+  }
+
+  if (bookingStage === "collecting_dates" && /(today|tomorrow|monday|tuesday|wednesday|thursday|friday|saturday|sunday|next week|\d{1,2}\/\d{1,2}|\d{1,2}-\d{1,2})/.test(lowerMsg)) {
+    return {
+      response: org.business_type === "hotel"
+        ? "Thanks—that helps. Which room type do you prefer, and how many guests will be staying?"
+        : "Thanks—that helps. What time would you prefer for the reservation, and how many guests will be joining?",
+      is_after_hours: isNight,
+      matched_source: "Booking Details",
+    };
+  }
+
+  if (bookingStage === "collecting_guests" && /(king|queen|suite|double|single|standard|party of|guest|guests|2 guests|3 guests|4 guests)/.test(lowerMsg)) {
+    return {
+      response: "Perfect. I’ve noted that request. I can either hold the request for follow-up or connect you with the front desk to confirm the final details.",
+      is_after_hours: isNight,
+      matched_source: "Reservation Confirmation",
     };
   }
 
@@ -142,24 +172,6 @@ export function buildReceptionistReply({ message, simulateAfterHours, org, rec, 
       response: emergencyReply,
       is_after_hours: isNight,
       matched_source: "Emergency Handling",
-    };
-  }
-
-  if (org.business_type === "restaurant" && /(reservation|reserve|table|book a table|book table|dinner|booking)/.test(lowerMsg)) {
-    const reservationReply = "I can help with reservations. Please share your preferred date, time, and party size, and I’ll guide you through the next step or connect you with the team.";
-    return {
-      response: reservationReply,
-      is_after_hours: isNight,
-      matched_source: "Reservation Handling",
-    };
-  }
-
-  if (org.business_type === "apartment" && /(apartment|unit|lease|availability|available|move-in|tenant|rent)/.test(lowerMsg)) {
-    const apartmentReply = "I can help with current unit availability and move-in details. Please share the preferred move-in date, bedroom count, and location, and I’ll guide you through the next step.";
-    return {
-      response: apartmentReply,
-      is_after_hours: isNight,
-      matched_source: "Apartment Availability",
     };
   }
 

@@ -12,7 +12,7 @@ export const POST = route(async request => {
   const userMsg = typeof rawBody.message === "string" ? rawBody.message.trim() : "";
   const simulateAfterHours = typeof rawBody.simulateAfterHours === "boolean" ? rawBody.simulateAfterHours : undefined;
   const conversationContext = typeof rawBody.conversationContext === "object" && rawBody.conversationContext !== null
-    ? rawBody.conversationContext as { last_topic?: string }
+    ? rawBody.conversationContext as { last_topic?: string; booking_stage?: string }
     : undefined;
 
   if (!userMsg) {

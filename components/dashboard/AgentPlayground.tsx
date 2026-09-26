@@ -48,7 +48,7 @@ export default function AgentPlayground({
   const [input, setInput] = useState("");
   const [loading, setLoading] = useState(false);
   const [simulateNight, setSimulateNight] = useState(false);
-  const [conversationContext, setConversationContext] = useState<{ last_topic?: string }>({});
+  const [conversationContext, setConversationContext] = useState<{ last_topic?: string; booking_stage?: string }>({});
 
   const quickPrompts = [
     "Say hello",
@@ -72,10 +72,16 @@ export default function AgentPlayground({
     setLoading(true);
 
     try {
+      const lowerText = text.toLowerCase();
       const nextContext = {
-        last_topic: /room|suite|availability|hotel room|reservation|table|apartment|unit|lease|emergency|urgent|payment|credit card|hours/.test(text.toLowerCase())
-          ? text.toLowerCase()
+        last_topic: /room|suite|availability|hotel room|reservation|table|apartment|unit|lease|emergency|urgent|payment|credit card|hours/.test(lowerText)
+          ? lowerText
           : conversationContext.last_topic,
+        booking_stage: /(book|reserve|reservation|booking)/.test(lowerText) && !/(today|tomorrow|monday|tuesday|wednesday|thursday|friday|saturday|sunday|next week|\d{1,2}[/-]\d{1,2})/.test(lowerText)
+          ? "collecting_dates"
+          : /(today|tomorrow|monday|tuesday|wednesday|thursday|friday|saturday|sunday|next week|\d{1,2}[/-]\d{1,2})/.test(lowerText)
+            ? "collecting_guests"
+            : conversationContext.booking_stage,
       };
       setConversationContext(nextContext);
 

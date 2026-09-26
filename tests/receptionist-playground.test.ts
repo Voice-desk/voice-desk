@@ -202,6 +202,73 @@ test('handles restaurant reservations and apartment availability with business-s
   assert.match(apartment.response, /apartment|availability|move-in|unit/i);
 });
 
+test('stages hotel booking questions in a more realistic conversation flow', () => {
+  const initial = buildReceptionistReply({
+    message: 'I want to book a room',
+    simulateAfterHours: false,
+    org: {
+      name: 'Riverside Hotel',
+      business_type: 'hotel',
+      description: 'Boutique hotel',
+      services: 'Standard king, double queen, suite, parking',
+      policies: 'We accept cards and require check-in at 3 PM.',
+      opening_hours: [
+        { day: 0, open: true, from: '09:00', to: '18:00' },
+        { day: 1, open: true, from: '09:00', to: '18:00' },
+        { day: 2, open: true, from: '09:00', to: '18:00' },
+        { day: 3, open: true, from: '09:00', to: '18:00' },
+        { day: 4, open: true, from: '09:00', to: '18:00' },
+        { day: 5, open: true, from: '09:00', to: '18:00' },
+        { day: 6, open: true, from: '09:00', to: '18:00' },
+      ],
+      timezone: 'UTC',
+    },
+    rec: {
+      name: 'Rina',
+      greeting_message: 'Hello, thanks for calling. How can I help you today?',
+      after_hours_enabled: true,
+      after_hours_greeting: 'Thank you for calling after hours. Please leave a message.',
+      after_hours_behavior: 'record_message',
+    },
+    kbEntries: [],
+  });
+
+  assert.match(initial.response, /dates|room type|king|queen|suite/i);
+
+  const second = buildReceptionistReply({
+    message: 'Friday to Sunday',
+    simulateAfterHours: false,
+    org: {
+      name: 'Riverside Hotel',
+      business_type: 'hotel',
+      description: 'Boutique hotel',
+      services: 'Standard king, double queen, suite, parking',
+      policies: 'We accept cards and require check-in at 3 PM.',
+      opening_hours: [
+        { day: 0, open: true, from: '09:00', to: '18:00' },
+        { day: 1, open: true, from: '09:00', to: '18:00' },
+        { day: 2, open: true, from: '09:00', to: '18:00' },
+        { day: 3, open: true, from: '09:00', to: '18:00' },
+        { day: 4, open: true, from: '09:00', to: '18:00' },
+        { day: 5, open: true, from: '09:00', to: '18:00' },
+        { day: 6, open: true, from: '09:00', to: '18:00' },
+      ],
+      timezone: 'UTC',
+    },
+    rec: {
+      name: 'Rina',
+      greeting_message: 'Hello, thanks for calling. How can I help you today?',
+      after_hours_enabled: true,
+      after_hours_greeting: 'Thank you for calling after hours. Please leave a message.',
+      after_hours_behavior: 'record_message',
+    },
+    kbEntries: [],
+    conversationContext: { booking_stage: 'collecting_dates' },
+  });
+
+  assert.match(second.response, /room type|guests|staying/i);
+});
+
 test('handles emergency after-hours calls and follow-up suggestions', () => {
   const emergency = buildReceptionistReply({
     message: 'This is an emergency, my guest is locked out.',
