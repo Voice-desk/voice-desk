@@ -142,14 +142,16 @@ export default function BillingTab() {
         body: JSON.stringify({
           plan_tier: newTier,
           currency_code: selectedCurrency,
+          gateway: "paystack",
         }),
       });
 
       const data = await res.json();
 
       if (res.ok) {
-        if (data.checkout_url) {
-          window.location.href = data.checkout_url;
+        const redirectUrl = data.checkout_url || data.redirect_url;
+        if (redirectUrl) {
+          window.location.href = redirectUrl;
           return;
         }
         setMessage(`Successfully activated ${newTier.toUpperCase()} plan!`);
@@ -304,9 +306,9 @@ export default function BillingTab() {
 
             <button
               onClick={() => saveBilling("starter")}
-              disabled={saving || billing.plan_tier === "starter"}
+              disabled={saving}
               className={`w-full ${
-                billing.plan_tier === "starter" ? "secondary-button text-xs opacity-60" : "primary-button text-xs"
+                billing.plan_tier === "starter" ? "secondary-button text-xs" : "primary-button text-xs"
               }`}
             >
               {billing.plan_tier === "starter" ? "Current Plan" : "Choose Starter"}
@@ -347,10 +349,10 @@ export default function BillingTab() {
 
             <button
               onClick={() => saveBilling("grow")}
-              disabled={saving || billing.plan_tier === "grow"}
+              disabled={saving}
               className={`w-full ${
                 billing.plan_tier === "grow"
-                  ? "secondary-button text-xs opacity-60"
+                  ? "secondary-button text-xs"
                   : "primary-button text-xs bg-amber-500 hover:bg-amber-600 text-slate-950 font-extrabold"
               }`}
             >
@@ -387,9 +389,9 @@ export default function BillingTab() {
 
             <button
               onClick={() => saveBilling("scale")}
-              disabled={saving || billing.plan_tier === "scale"}
+              disabled={saving}
               className={`w-full ${
-                billing.plan_tier === "scale" ? "secondary-button text-xs opacity-60" : "primary-button text-xs"
+                billing.plan_tier === "scale" ? "secondary-button text-xs" : "primary-button text-xs"
               }`}
             >
               {billing.plan_tier === "scale" ? "Current Plan" : "Choose Scale"}
@@ -425,9 +427,9 @@ export default function BillingTab() {
 
             <button
               onClick={() => saveBilling("agency")}
-              disabled={saving || billing.plan_tier === "agency"}
+              disabled={saving}
               className={`w-full ${
-                billing.plan_tier === "agency" ? "secondary-button text-xs opacity-60" : "primary-button text-xs"
+                billing.plan_tier === "agency" ? "secondary-button text-xs" : "primary-button text-xs"
               }`}
             >
               {billing.plan_tier === "agency" ? "Current Plan" : "Enable Agency Plan"}
