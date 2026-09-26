@@ -1,5 +1,6 @@
 export type OrgSummary = {
   name: string;
+  business_type?: string;
   description: string;
   services: string;
   policies: string;
@@ -83,6 +84,17 @@ export function buildReceptionistReply({ message, simulateAfterHours, org, rec, 
       response: cardAnswer,
       is_after_hours: isNight,
       matched_source: "Payment Policy",
+    };
+  }
+
+  if (/(room|suite|availability|available room|vacancy|hotel room|book a room|book room|room available)/.test(lowerMsg)) {
+    const hotelAvailability = org.business_type === "hotel"
+      ? "I can help with room availability. Please share your check-in date, check-out date, and room type, and I’ll guide you from there or connect you with the front desk."
+      : "I can help with availability and booking details. Please share the date and room or service you need, and I’ll guide you from there.";
+    return {
+      response: hotelAvailability,
+      is_after_hours: isNight,
+      matched_source: org.business_type === "hotel" ? "Room Availability" : "Booking Availability",
     };
   }
 

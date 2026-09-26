@@ -18,7 +18,7 @@ export const POST = route(async request => {
 
   const [orgRes, recRes, kbRes] = await Promise.all([
     query<OrgSummary>(
-      `SELECT name, description, services, policies, opening_hours, COALESCE(timezone, 'UTC') as timezone
+      `SELECT name, business_type, description, services, policies, opening_hours, COALESCE(timezone, 'UTC') as timezone
        FROM organizations WHERE id = $1`,
       [workspace.id],
     ),
