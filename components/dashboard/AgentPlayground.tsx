@@ -48,6 +48,7 @@ export default function AgentPlayground({
   const [input, setInput] = useState("");
   const [loading, setLoading] = useState(false);
   const [simulateNight, setSimulateNight] = useState(false);
+  const [conversationContext, setConversationContext] = useState<{ last_topic?: string }>({});
 
   const quickPrompts = [
     "Say hello",
@@ -71,12 +72,20 @@ export default function AgentPlayground({
     setLoading(true);
 
     try {
+      const nextContext = {
+        last_topic: /room|suite|availability|hotel room|reservation|table|apartment|unit|lease|emergency|urgent|payment|credit card|hours/.test(text.toLowerCase())
+          ? text.toLowerCase()
+          : conversationContext.last_topic,
+      };
+      setConversationContext(nextContext);
+
       const res = await fetch("/api/receptionist/playground", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           message: text,
           simulateAfterHours: simulateNight,
+          conversationContext: nextContext,
         }),
       });
 

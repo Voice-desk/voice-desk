@@ -11,6 +11,9 @@ export const POST = route(async request => {
   const rawBody = (await body(request)) as Record<string, unknown>;
   const userMsg = typeof rawBody.message === "string" ? rawBody.message.trim() : "";
   const simulateAfterHours = typeof rawBody.simulateAfterHours === "boolean" ? rawBody.simulateAfterHours : undefined;
+  const conversationContext = typeof rawBody.conversationContext === "object" && rawBody.conversationContext !== null
+    ? rawBody.conversationContext as { last_topic?: string }
+    : undefined;
 
   if (!userMsg) {
     return json({ error: "Message is required." }, 400);
@@ -42,5 +45,5 @@ export const POST = route(async request => {
     return json({ error: "Receptionist setup is incomplete. Add your business details first." }, 400);
   }
 
-  return json(buildReceptionistReply({ message: userMsg, simulateAfterHours, org, rec, kbEntries }));
+  return json(buildReceptionistReply({ message: userMsg, simulateAfterHours, org, rec, kbEntries, conversationContext }));
 });

@@ -37,7 +37,10 @@ export function buildReceptionistReply({ message, simulateAfterHours, org, rec, 
   const lowerMsg = userMsg.toLowerCase();
   const isNight = simulateAfterHours ?? (rec.after_hours_enabled && !isWithinHours(org.opening_hours, org.timezone));
   const dayNames = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
-  const lastTopic = conversationContext?.last_topic?.toLowerCase() ?? "";
+  const inferredTopic = /(room|suite|availability|hotel room|reservation|table|apartment|unit|lease|emergency|urgent|payment|credit card|hours)/.test(lowerMsg)
+    ? lowerMsg
+    : "";
+  const lastTopic = (conversationContext?.last_topic ?? inferredTopic)?.toLowerCase() ?? "";
 
   const formatHours = () => org.opening_hours
     .map(entry => `${dayNames[entry.day]}: ${entry.open ? `${entry.from}-${entry.to}` : "Closed"}`)
