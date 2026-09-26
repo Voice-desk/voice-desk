@@ -101,6 +101,41 @@ test('handles payment and staff transfer prompts with realistic business respons
   assert.match(transfer.response, /staff|team|transfer/i);
 });
 
+test('prioritizes hotel room availability over generic knowledge entries', () => {
+  const result = buildReceptionistReply({
+    message: 'Any available rooms?',
+    simulateAfterHours: false,
+    org: {
+      name: 'Riverside Hotel',
+      business_type: 'hotel',
+      description: 'Boutique hotel',
+      services: 'Standard king, double queen, suite, parking',
+      policies: 'We accept cards and require check-in at 3 PM.',
+      opening_hours: [
+        { day: 0, open: true, from: '09:00', to: '18:00' },
+        { day: 1, open: true, from: '09:00', to: '18:00' },
+        { day: 2, open: true, from: '09:00', to: '18:00' },
+        { day: 3, open: true, from: '09:00', to: '18:00' },
+        { day: 4, open: true, from: '09:00', to: '18:00' },
+        { day: 5, open: true, from: '09:00', to: '18:00' },
+        { day: 6, open: true, from: '09:00', to: '18:00' },
+      ],
+      timezone: 'UTC',
+    },
+    rec: {
+      name: 'Rina',
+      greeting_message: 'Hello, thanks for calling. How can I help you today?',
+      after_hours_enabled: true,
+      after_hours_greeting: 'Thank you for calling after hours. Please leave a message.',
+      after_hours_behavior: 'record_message',
+    },
+    kbEntries: [{ id: '1', title: 'Rooms available', content: 'Rooms available during business hours.', category: 'Hours' }],
+  });
+
+  assert.match(result.response, /room availability|check-in date|front desk|room/i);
+  assert.equal(result.matched_source, 'Room Availability');
+});
+
 test('handles restaurant reservations and apartment availability with business-specific replies', () => {
   const restaurant = buildReceptionistReply({
     message: 'Can I reserve a table for tonight?',

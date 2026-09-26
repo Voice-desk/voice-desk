@@ -57,17 +57,59 @@ export function buildReceptionistReply({ message, simulateAfterHours, org, rec, 
     };
   }
 
-  for (const entry of kbEntries) {
-    const titleWords = entry.title.toLowerCase().split(/\s+/).filter(word => word.length > 3);
-    const matchesTitle = titleWords.some(word => lowerMsg.includes(word));
-    if (matchesTitle || lowerMsg.includes(entry.title.toLowerCase())) {
-      return {
-        response: `Based on our ${entry.category} knowledge: ${entry.content}`,
-        is_after_hours: isNight,
-        matched_kb: entry.title,
-        category: entry.category,
-      };
-    }
+  if (/(emergency|urgent|danger|911|locked out|fire|medical|police|help now|active threat|safety)/.test(lowerMsg)) {
+    const emergencyReply = rec.after_hours_behavior === "emergency_only" || isNight
+      ? "For immediate danger or an active emergency, please call local emergency services now. If you are in the building and need immediate help, contact front desk staff or emergency response immediately."
+      : "For immediate danger or an active emergency, please call local emergency services now and then contact the property team as soon as possible.";
+    return {
+      response: emergencyReply,
+      is_after_hours: isNight,
+      matched_source: "Emergency Handling",
+    };
+  }
+
+  if (org.business_type === "restaurant" && /(reservation|reserve|table|book a table|book table|dinner|booking)/.test(lowerMsg)) {
+    const reservationReply = "I can help with reservations. Please share your preferred date, time, and party size, and I’ll guide you through the next step or connect you with the team.";
+    return {
+      response: reservationReply,
+      is_after_hours: isNight,
+      matched_source: "Reservation Handling",
+    };
+  }
+
+  if (org.business_type === "apartment" && /(apartment|unit|lease|availability|available|move-in|tenant|rent)/.test(lowerMsg)) {
+    const apartmentReply = "I can help with current unit availability and move-in details. Please share the preferred move-in date, bedroom count, and location, and I’ll guide you through the next step.";
+    return {
+      response: apartmentReply,
+      is_after_hours: isNight,
+      matched_source: "Apartment Availability",
+    };
+  }
+
+  if (lastTopic.includes("room availability") && /(king|queen|suite|double|single|room type|what about)/.test(lowerMsg)) {
+    const roomTypeReply = org.services
+      ? `I can help with room options. Available room types include: ${org.services}. Please share your check-in and check-out dates so I can narrow down the best available option.`
+      : "I can help with room options. Please share your preferred dates and room type so I can narrow down the best available option.";
+    return {
+      response: roomTypeReply,
+      is_after_hours: isNight,
+      matched_source: "Room Type Follow-up",
+    };
+  }
+
+  if (/(room|suite|availability|available room|vacancy|hotel room|book a room|book room|room available)/.test(lowerMsg)) {
+    const hotelAvailability = org.business_type === "hotel"
+      ? "I can help with room availability. Please share your check-in date, check-out date, and room type, and I’ll guide you from there or connect you with the front desk."
+      : org.business_type === "restaurant"
+        ? "I can help with reservations and table availability. Please share your date, time, and party size so I can guide you to the next step."
+        : org.business_type === "apartment"
+          ? "I can help with apartment availability and move-in timing. Please share the move-in date and preferred unit type so I can guide you to the next step."
+          : "I can help with availability and booking details. Please share the date and room or service you need, and I’ll guide you from there.";
+    return {
+      response: hotelAvailability,
+      is_after_hours: isNight,
+      matched_source: org.business_type === "hotel" ? "Room Availability" : org.business_type === "restaurant" ? "Reservation Handling" : org.business_type === "apartment" ? "Apartment Availability" : "Booking Availability",
+    };
   }
 
   if (/hour|open|close|schedule|business hours|when are you|when do you open|what time/.test(lowerMsg)) {
@@ -169,6 +211,19 @@ export function buildReceptionistReply({ message, simulateAfterHours, org, rec, 
       is_after_hours: isNight,
       matched_source: "Business Policies",
     };
+  }
+
+  for (const entry of kbEntries) {
+    const titleWords = entry.title.toLowerCase().split(/\s+/).filter(word => word.length > 3);
+    const matchesTitle = titleWords.some(word => lowerMsg.includes(word));
+    if (matchesTitle || lowerMsg.includes(entry.title.toLowerCase())) {
+      return {
+        response: `Based on our ${entry.category} knowledge: ${entry.content}`,
+        is_after_hours: isNight,
+        matched_kb: entry.title,
+        category: entry.category,
+      };
+    }
   }
 
   const fallback = isNight && rec.after_hours_enabled
