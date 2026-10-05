@@ -8,6 +8,7 @@ import {
 } from "lucide-react";
 import MarketingFooter from "@/components/marketing/MarketingFooter";
 import MarketingNav from "@/components/marketing/MarketingNav";
+import InteractivePhoneCallWidget from "@/components/marketing/InteractivePhoneCallWidget";
 
 const callMoments = [
   ["01", "Answer", "Ringlya picks up immediately with your greeting and voice."],
@@ -61,24 +62,8 @@ export default function HomePage() {
             </div>
           </div>
 
-          <div className="hero-visual reveal-three" aria-label="Illustration of Ringlya handling a business call">
-            <div className="hero-image-shell">
-              <Image src="/assets/ringlya-hero-v3.png" fill priority sizes="(max-width: 1024px) 100vw, 54vw" alt="3D AI receptionist connecting a phone call to calendar, message, and human handoff actions" />
-              <div className="hero-image-shade" />
-            </div>
-            <div className="hero-call-card float-slow">
-              <div className="caller-avatar"><PhoneCall aria-hidden="true" /></div>
-              <div><span>Incoming call</span><strong>Ringlya answered</strong></div>
-              <div className="hero-wave" aria-hidden="true">{[1,2,3,4,5,6,7].map(item => <i key={item} />)}</div>
-            </div>
-            <div className="hero-outcome-card float-reverse">
-              <span><CalendarCheck2 aria-hidden="true" /></span>
-              <div><small>Outcome saved</small><strong>Table request · Friday</strong></div>
-              <Check aria-hidden="true" />
-            </div>
-            <div className="hero-takeover-chip float-fast"><Headphones aria-hidden="true" /><span><small>Team control</small>Take over anytime</span></div>
-            <div className="orbit orbit-one" aria-hidden="true"><i /></div>
-            <div className="orbit orbit-two" aria-hidden="true"><i /></div>
+          <div className="hero-visual reveal-three" aria-label="Interactive Ringlya AI receptionist demo call">
+            <InteractivePhoneCallWidget />
           </div>
         </div>
         <div className="hero-scroll-cue"><span />Scroll to follow the call</div>
