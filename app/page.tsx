@@ -63,7 +63,7 @@ export default function HomePage() {
         <div className="sarah-hero-inner">
           <div className="sarah-hero-copy">
             <div className="sarah-kicker"><span /> Meet Sarah · AI receptionist</div>
-            <h1>Never miss a <em>call.</em></h1>
+            <h1><span>Never </span><span>miss a <em>call.</em></span></h1>
             <p>Sarah answers every call with a natural voice, qualifies each enquiry, and hands off to your team at exactly the right moment—24/7.</p>
             <div className="sarah-hero-actions">
               <Link href="/login" className="sarah-primary-cta">Sign In <ArrowUpRight /></Link>

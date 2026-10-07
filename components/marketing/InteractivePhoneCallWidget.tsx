@@ -237,7 +237,6 @@ export default function InteractivePhoneCallWidget() {
               <span className="connecting-orbit"><Phone /></span>
               <h2>Connecting…</h2>
               <p>{permissionNote}</p>
-              <small>Powered by Vapi web voice.</small>
             </div>
           )}
 
