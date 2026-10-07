@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import "@fontsource-variable/manrope";
+import "@fontsource-variable/plus-jakarta-sans/wght.css";
 import "./globals.css";
 
 export const metadata: Metadata = {
