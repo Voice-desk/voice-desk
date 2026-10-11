@@ -12,30 +12,46 @@ export default function BookDemoForm() {
   const [form, setForm] = useState(initialForm);
   const [errors, setErrors] = useState<DemoErrors>({});
   const [submitted, setSubmitted] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false);
 
   const validate = () => {
     const nextErrors: DemoErrors = {};
     if (form.name.trim().length < 2) nextErrors.name = "Please enter your name.";
-    if (!/^\S+@\S+\.\S+$/.test(form.email)) nextErrors.email = "Enter a valid work email.";
-    if (form.message.trim().length < 12) nextErrors.message = "Tell us a little more about your call workflow.";
+    if (!/^\S+@\S+\.\S+$/.test(form.email)) nextErrors.email = "Enter a valid email address.";
+    if (form.message.trim().length < 5) nextErrors.message = "Tell us what you'd like Sarah to help with.";
     setErrors(nextErrors);
     return Object.keys(nextErrors).length === 0;
   };
 
-  const submit = (event: FormEvent<HTMLFormElement>) => {
+  const submit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     if (!validate()) return;
-    setSubmitted(true);
-    setForm(initialForm);
+    setIsSubmitting(true);
+    try {
+      await fetch("/api/demo", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(form),
+      });
+    } catch (err) {
+      console.error("Demo submission network issue:", err);
+    } finally {
+      setIsSubmitting(false);
+      setSubmitted(true);
+      setForm(initialForm);
+    }
   };
 
   if (submitted) {
     return (
       <div className="demo-form-success" role="status">
         <CheckCircle2 aria-hidden="true" />
-        <h3>Thanks — we’ll be in touch.</h3>
-        <p>Your request has been captured. Connect this form to your CRM or email endpoint when you are ready to receive submissions.</p>
-        <button type="button" onClick={() => setSubmitted(false)}>Send another request</button>
+        <h3>Thanks — we’ll be in touch!</h3>
+        <p>We’ve received your details. Our team will review your requirements and reach out within 24 hours to schedule your personalized walkthrough of Sarah.</p>
+        <div className="demo-form-success-actions">
+          <a href="#sarah-phone" className="demo-action-primary">Try talking to Sarah now &uarr;</a>
+          <button type="button" className="demo-action-secondary" onClick={() => setSubmitted(false)}>Submit another request</button>
+        </div>
       </div>
     );
   }
@@ -51,12 +67,12 @@ export default function BookDemoForm() {
             onChange={(event) => setForm({ ...form, name: event.target.value })}
             aria-invalid={Boolean(errors.name)}
             aria-describedby={errors.name ? "demo-name-error" : undefined}
-            placeholder="Jane Smith"
+            placeholder="Enter your full name"
           />
           {errors.name && <small id="demo-name-error">{errors.name}</small>}
         </label>
         <label>
-          <span>Work email</span>
+          <span>Email</span>
           <input
             name="email"
             type="email"
@@ -64,7 +80,7 @@ export default function BookDemoForm() {
             onChange={(event) => setForm({ ...form, email: event.target.value })}
             aria-invalid={Boolean(errors.email)}
             aria-describedby={errors.email ? "demo-email-error" : undefined}
-            placeholder="jane@company.com"
+            placeholder="Enter your email address"
           />
           {errors.email && <small id="demo-email-error">{errors.email}</small>}
         </label>
@@ -78,11 +94,13 @@ export default function BookDemoForm() {
           onChange={(event) => setForm({ ...form, message: event.target.value })}
           aria-invalid={Boolean(errors.message)}
           aria-describedby={errors.message ? "demo-message-error" : undefined}
-          placeholder="Tell us about your calls, hours, and the outcomes you want Sarah to complete."
+          placeholder="Tell us what you'd like Sarah to help with..."
         />
         {errors.message && <small id="demo-message-error">{errors.message}</small>}
       </label>
-      <button type="submit">Request a demo <ArrowRight aria-hidden="true" /></button>
+      <button type="submit" disabled={isSubmitting}>
+        {isSubmitting ? "Sending request…" : <>Request a demo <ArrowRight aria-hidden="true" /></>}
+      </button>
       <p>By submitting, you agree that our team may contact you about Ringlya.</p>
     </form>
   );

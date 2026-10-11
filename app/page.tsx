@@ -113,7 +113,7 @@ export default function HomePage() {
         <div className="section-heading split-heading-new"><div><p className="section-eyebrow">Meet your team</p><h2>Digital teammates with a human touch.</h2></div><p>Start with Sarah at your front desk, then expand into focused agents for follow-up and operations.</p></div>
         <div className="agent-card-grid">
           <article className="agent-card agent-card-sarah">
-            <div className="agent-image"><Image src="/assets/avatar-sarah-v2.png" alt="Sarah, AI receptionist" fill sizes="(max-width: 760px) 92vw, 420px" /></div>
+            <div className="agent-image"><Image src="/assets/avatar-sarah-nigerian.png" alt="Sarah, AI receptionist" fill sizes="(max-width: 760px) 92vw, 420px" /></div>
             <div className="agent-card-copy"><span>Front desk</span><h3>Sarah</h3><p>Answers inbound calls, handles everyday questions, captures requests, and makes warm transfers.</p><a href="#sarah-phone">Talk to Sarah <ArrowUpRight /></a></div>
           </article>
           <article className="agent-card agent-card-abstract agent-card-marcus"><div className="agent-monogram">M</div><div className="agent-card-copy"><span>Outbound</span><h3>Marcus</h3><p>Follows up with leads, confirms appointments, and keeps outbound campaigns moving.</p><a href="#book-demo">Join the waitlist <ArrowUpRight /></a></div></article>

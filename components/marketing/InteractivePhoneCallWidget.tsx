@@ -217,8 +217,8 @@ export default function InteractivePhoneCallWidget() {
           <div className="iphone-dynamic-island" aria-hidden="true"><i /><span /></div>
           <div className="iphone-status"><span>9:41</span><span>5G&nbsp;&nbsp;●</span></div>
 
-          <video className="sarah-video-placeholder" autoPlay muted loop playsInline poster="/assets/avatar-sarah-v2.png" aria-label="Replaceable looping background for Sarah" />
-          <Image src="/assets/avatar-sarah-v2.png" alt="Sarah, Ringlya AI receptionist" fill priority sizes="(max-width: 760px) 82vw, 390px" className="sarah-phone-portrait" />
+          <video className="sarah-video-placeholder" autoPlay muted loop playsInline poster="/assets/avatar-sarah-nigerian.png" aria-label="Replaceable looping background for Sarah" />
+          <Image src="/assets/avatar-sarah-nigerian.png" alt="Sarah, Ringlya AI receptionist" fill priority sizes="(max-width: 760px) 82vw, 390px" className="sarah-phone-portrait" />
           <div className="sarah-screen-wash" aria-hidden="true" />
 
           {callState === "idle" && (
@@ -245,7 +245,7 @@ export default function InteractivePhoneCallWidget() {
               <div className="active-call-top"><span className="active-dot" /> Live with Sarah <strong>{formatTime(seconds)}</strong></div>
               <div className="sarah-active-identity"><h2>Sarah</h2><p>{isMuted ? "Microphone muted" : isThinking ? "Thinking…" : isSpeaking ? "Speaking" : activeSpeaker === "user" ? "Hearing you" : "Listening"}</p></div>
               <div className={`live-waveform ${isSpeaking ? "is-speaking" : ""}`} aria-label={isSpeaking ? "Sarah is speaking" : "Listening for your voice"}>
-                {[9,18,30,14,38,22,44,27,36,17,31,12,24,8].map((height, index) => <i key={index} style={{ height: Math.max(8, Math.round(height * (.55 + audioLevel))) }} />)}
+                {[9, 18, 30, 14, 38, 22, 44, 27, 36, 17, 31, 12, 24, 8].map((height, index) => <i key={index} style={{ height: Math.max(8, Math.round(height * (.55 + audioLevel))) }} />)}
               </div>
               <div className="live-captions" aria-label="Live captions">
                 <span className="caption-label">Live captions</span>
@@ -274,7 +274,7 @@ export default function InteractivePhoneCallWidget() {
           </div>
         </div>
       </div>
-      <div className="phone-trust-note"><ShieldCheck /> Live Vapi voice demo · No phone number required</div>
+      <div className="phone-trust-note"><ShieldCheck /> Take Sarah for a test drive · No app or dial-in required</div>
     </div>
   );
 }
