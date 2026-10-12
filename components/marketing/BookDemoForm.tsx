@@ -1,6 +1,6 @@
 "use client";
 
-import { FormEvent, useState } from "react";
+import { FormEvent, useEffect, useState } from "react";
 import { ArrowRight, CheckCircle2 } from "lucide-react";
 
 type DemoForm = { name: string; email: string; message: string };
@@ -13,6 +13,19 @@ export default function BookDemoForm() {
   const [errors, setErrors] = useState<DemoErrors>({});
   const [submitted, setSubmitted] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
+
+  useEffect(() => {
+    const handleFocusForm = () => {
+      setSubmitted(false);
+      setTimeout(() => {
+        const input = document.querySelector<HTMLInputElement>("#book-demo input[name='name']");
+        input?.focus({ preventScroll: true });
+      }, 350);
+    };
+
+    window.addEventListener("focus-demo-form", handleFocusForm);
+    return () => window.removeEventListener("focus-demo-form", handleFocusForm);
+  }, []);
 
   const validate = () => {
     const nextErrors: DemoErrors = {};
